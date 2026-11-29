@@ -43,7 +43,7 @@ Plan: `../20_work/plan_cierre_comerciales.md`. Tabla europea: CIQUAL (no se pide
 - [ ] T45 Recetario a unas 200 recetas con editor
   - [x] Lote 1: `data/recetas_ampliadas.json` con **109** recetas (33 base + 76 españolas, cobertura 100 %) y editor `receta calcular` / `recipe.calculate` (ADR-0011)
   - [x] Lote 2: **205** recetas (96 más, cobertura 100 %) y fallos de equivalencias de la v1.0 corregidos con tests (aguacate, queso fresco, atún en lata, habas, hígado, cardo, arándanos)
-- [ ] T46 Documentos para el paciente o participante
+- [x] T46 Documentos para el participante (ADR-0012): menú con medidas caseras, compra en crudo por secciones, cambios equivalentes (seguros en planes renales), pautas por fármaco en lenguaje llano; MD, HTML A4, DOCX/PDF
 - [ ] T47–T48 Interfaz e instalación (solo si el uso lo pide)
 - [ ] T51 Decidir si los aminoácidos esenciales (sobre todo lisina en ERC) pasan a mínimo duro o con más peso: con el catálogo ampliado el menú ERC puede quedar un día ~9 % por debajo de lisina (objetivo blando). Cambiarlo altera los menús de la v1.0 y obliga a recongelar la regresión T19 → decisión de SM
 - [ ] T52 Energía con un mismo convenio para todas las capas (p. ej. factores UE 1169/2011 desde los macros), a la vista del exploratorio de T35; cambia la v1.0 → decisión de SM

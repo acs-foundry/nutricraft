@@ -28,6 +28,7 @@ from . import (
     intercambios,
     objetivos,
     office,
+    participante,
     recetas,
 )
 from .sandbox import PathSandbox
@@ -260,6 +261,34 @@ def _cmd_household_generate(args: dict[str, Any], sandbox: PathSandbox) -> dict[
     return salida
 
 
+def _cmd_participant_documents(args: dict[str, Any], sandbox: PathSandbox) -> dict[str, Any]:
+    """Documentos para el participante (T46): menú semanal, lista de la compra, cambios, pautas por fármaco."""
+    out_dir_raw = args.get("output_dir")
+    if not out_dir_raw:
+        raise ValueError("`output_dir` es obligatorio.")
+    out_dir = sandbox.check_write(out_dir_raw)
+    clave = str(args.get("perfil", "uax_mediterranea"))
+    if clave not in objetivos.PERFILES:
+        raise ValueError(f"Perfil desconocido «{clave}».")
+    persona = _persona_from_args(args)
+    perfil = objetivos.PERFILES[clave]
+    if perfil.ambito == "hogar":
+        from .seguridad import objetivos_seguros
+
+        obj = objetivos_seguros(persona, perfil)
+    else:
+        obj = objetivos.calcular_objetivos(persona, perfil)
+    comp = composicion.cargar(catalogo=_catalogo(args))
+    menu = generador.generar(comp, obj, dias=max(1, min(int(args.get("dias", 7)), 7)),
+                             semilla=int(args.get("semilla", 0)), vetados=set(args.get("vetados", [])),
+                             tiempo_max=int(args.get("tiempo_max", 25)))
+    return participante.exportar(
+        menu, persona, comp, out_dir, medicamentos=list(args.get("medicamentos", [])),
+        erc_doble_coccion=bool(args.get("erc_doble_coccion", clave in ("erc_nd", "erc_hd"))),
+        cabecera=args.get("cabecera"), prefijo=args.get("prefijo"),
+        formatos=tuple(args.get("formatos", ["md", "html", "docx", "pdf"])))
+
+
 def _cmd_recipe_calculate(args: dict[str, Any], sandbox: PathSandbox) -> dict[str, Any]:
     """Editor de recetas (T45): calcula recetas propias (formato de data/recetas_base.json) por ración de adulto."""
     datos = args.get("recetas")
@@ -475,6 +504,38 @@ COMMANDS: dict[str, CommandSpec] = {
                 "additionalProperties": False,
             },
             handler=_cmd_diet_generate,
+        ),
+        CommandSpec(
+            id="participant.documents",
+            summary="Documentos para el participante en lenguaje llano: menú semanal con medidas caseras, lista de la compra por secciones, cambios equivalentes, pautas por fármaco y consejos (MD, HTML imprimible y DOCX/PDF vía WordCraft).",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "codigo": {"type": "string", "default": "P001"},
+                    "perfil": {"type": "string", "default": "uax_mediterranea"},
+                    "catalogo": {"type": "string", "enum": composicion.catalogos(), "default": "base"},
+                    "sexo": {"type": "string", "enum": ["H", "M"], "default": "M"},
+                    "edad": {"type": "integer", "default": 30},
+                    "peso": {"type": "number", "default": 70.0},
+                    "talla": {"type": "number", "default": 170.0},
+                    "actividad": {"type": "number", "default": 1.55},
+                    "masa_magra": {"type": "number"},
+                    "kcal_manual": {"type": "number"},
+                    "dias": {"type": "integer", "minimum": 1, "maximum": 7, "default": 7},
+                    "semilla": {"type": "integer", "default": 0},
+                    "vetados": {"type": "array", "items": {"type": "string"}},
+                    "medicamentos": {"type": "array", "items": {"type": "string"}},
+                    "erc_doble_coccion": {"type": "boolean"},
+                    "cabecera": {"type": "string", "description": "Texto libre de cabecera (p. ej. nombre del estudio)"},
+                    "output_dir": {"type": "string"},
+                    "prefijo": {"type": "string"},
+                    "formatos": {"type": "array", "items": {"type": "string", "enum": ["md", "html", "docx", "pdf"]}},
+                    "tiempo_max": {"type": "integer", "default": 25},
+                },
+                "required": ["output_dir"],
+                "additionalProperties": False,
+            },
+            handler=_cmd_participant_documents,
         ),
         CommandSpec(
             id="recipe.calculate",

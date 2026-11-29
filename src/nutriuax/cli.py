@@ -145,6 +145,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_enc.add_argument("--peso", type=float, default=70.0)
     p_enc.add_argument("--ventana", choices=("1_ano", "8_semanas"), default="1_ano")
 
+    p_par = sub.add_parser("participante", help="Documentos para el participante: menú, compra, cambios y pautas (T46)")
+    p_par.add_argument("--perfil", default="uax_mediterranea")
+    p_par.add_argument("--catalogo", default="base")
+    p_par.add_argument("--codigo", default="P001", help="Código seudonimizado (nunca el nombre)")
+    p_par.add_argument("--sexo", choices=("H", "M"), default="M")
+    p_par.add_argument("--edad", type=int, default=30)
+    p_par.add_argument("--peso", type=float, default=70.0)
+    p_par.add_argument("--talla", type=float, default=170.0)
+    p_par.add_argument("--dias", type=int, default=7)
+    p_par.add_argument("--semilla", type=int, default=0)
+    p_par.add_argument("--farmaco", action="append", default=[])
+    p_par.add_argument("--cabecera", default=None, help="Texto de cabecera (p. ej. nombre del estudio)")
+    p_par.add_argument("--salida-dir", type=Path, required=True)
+    p_par.add_argument("--formato", action="append", default=[], choices=("md", "html", "docx", "pdf"))
+
     p_rec = sub.add_parser("receta", help="Editor de recetas: calcula recetas propias desde un JSON (T45)")
     p_rec.add_argument("accion", choices=("calcular",))
     p_rec.add_argument("archivo", type=Path, help="JSON con una receta o una lista (formato de data/recetas_base.json)")
@@ -318,6 +333,17 @@ def main(argv: list[str] | None = None) -> int:
                 "efecto_enfermedad_aguda": a.enfermedad_aguda,
             }
             _emit(dispatch("clinical.anthropometry", payload, sb_local), True)
+            return 0
+
+        if a.orden == "participante":
+            sb_out = PathSandbox.from_args(write_roots=[str(a.salida_dir.resolve())])
+            payload = {"perfil": a.perfil, "catalogo": a.catalogo, "codigo": a.codigo, "sexo": a.sexo, "edad": a.edad,
+                       "peso": a.peso, "talla": a.talla, "dias": a.dias, "semilla": a.semilla,
+                       "medicamentos": a.farmaco, "output_dir": str(a.salida_dir.resolve()),
+                       "formatos": a.formato or ["md", "html", "docx", "pdf"]}
+            if a.cabecera:
+                payload["cabecera"] = a.cabecera
+            _emit(dispatch("participant.documents", payload, sb_out), True)
             return 0
 
         if a.orden == "receta":
