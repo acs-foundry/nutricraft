@@ -224,3 +224,135 @@ helado,,pendiente,sin helado de vainilla sencillo en CIQUAL
 arroz_leche,39212,claude-provisional,
 proteina_soja,20903,claude-provisional,
 gelatina,11007,claude-provisional,
+yogur_azucarado,19587,claude-provisional,yogur con frutas y azúcar
+leche_evaporada,,pendiente,sin leche evaporada en CIQUAL
+leche_condensada,19027,claude-provisional,
+bebida_almendra,18107,claude-provisional,sin azúcar ni enriquecer
+queso_azul,12520,claude-provisional,
+queso_brie,12020,claude-provisional,
+queso_emmental,12115,claude-provisional,emmental de verdad (FDC: queso suizo)
+queso_feta,12066,claude-provisional,
+queso_ricotta,,pendiente,ricotta sin energía en CIQUAL
+queso_lonchas,12300,claude-provisional,
+requeson_entero,,pendiente,sin cottage en CIQUAL
+huevo_crudo,22000,claude-provisional,
+yema_huevo,22002,claude-provisional,
+huevo_revuelto,22502,claude-provisional,con grasa añadida
+alitas_pollo,36033,claude-provisional,
+pollo_con_piel,36005,claude-provisional,
+codorniz,36101,claude-provisional,
+ternera_entrecot,6100,claude-provisional,
+costillas_cerdo,28401,claude-provisional,
+panceta_fresca,28002,claude-provisional,
+cerdo_picado,,pendiente,sin carne picada de cerdo cocinada en CIQUAL
+cordero_chuletas,21524,claude-provisional,
+cabrito,21801,claude-provisional,
+venado,14007,claude-provisional,ciervo asado
+jabali,14003,claude-provisional,
+rinones,40403,claude-provisional,
+lengua_ternera,40203,claude-provisional,
+callos,,pendiente,CIQUAL solo callos crudos o guisos preparados
+pavo_picado,,pendiente,sin carne picada de pavo en CIQUAL
+longaniza,,pendiente,sin salchicha fresca de cerdo cocinada en CIQUAL
+pechuga_pollo_fiambre,,pendiente,sin fiambre de pollo en CIQUAL
+pate,8305,claude-provisional,paté de hígado de cerdo
+fuet,30301,claude-provisional,embutido curado de cerdo (más cercano al fuet que el salami de cerdo y ternera de FDC)
+caballa_lata,26123,claude-provisional,filetes en salmuera
+atun_claro_aceite,26180,claude-provisional,
+salmon_plancha,,pendiente,CIQUAL sin salmón salvaje cocinado
+jurel,,pendiente,CIQUAL solo en crudo
+arenque,,pendiente,"CIQUAL solo crudo, frito o ahumado"
+bacaladilla,26022,claude-provisional,al vapor
+rodaballo,26094,claude-provisional,
+salmonete,26110,claude-provisional,salmonete real al vapor (FDC: lisa)
+anguila,,pendiente,sin anguila en CIQUAL
+cangrejo,10025,claude-provisional,
+bogavante,10009,claude-provisional,
+vieiras,10004,claude-provisional,
+ostras,10036,claude-provisional,ostra europea
+huevas,,pendiente,CIQUAL solo huevas en semiconserva o ahumadas
+garbanzos_bote,20532,claude-provisional,
+alubias_bote,20511,claude-provisional,
+judias_pintas,,pendiente,sin judía pinta en CIQUAL
+alubia_negra,,pendiente,sin alubia negra en CIQUAL
+judia_mungo,20531,claude-provisional,
+altramuces,,pendiente,CIQUAL solo en seco
+guisantes_secos,20506,claude-provisional,
+arroz_redondo,9104,claude-provisional,arroz blanco cocido sin distinguir grano
+arroz_salvaje,,pendiente,sin arroz salvaje en CIQUAL
+pasta_fresca,9816,claude-provisional,pasta fresca al huevo
+mijo,9331,claude-provisional,
+cebada,9322,claude-provisional,
+espelta,,pendiente,CIQUAL solo cruda o en harina
+pan_sin_gluten,7130,claude-provisional,
+brioche,7225,claude-provisional,
+tortilla_trigo,7815,claude-provisional,
+pan_pita,7180,claude-provisional,
+pan_hamburguesa,7259,claude-provisional,
+cereales_salvado,,pendiente,sin copos de salvado en CIQUAL
+gachas_avena,9313,claude-provisional,
+yuca,54031,claude-provisional,
+patata_piel,4003,claude-provisional,patata cocida sin distinguir piel
+patatas_chips,4004,claude-provisional,
+chirivia,20325,claude-provisional,braseada (FDC: hervida)
+espinacas_crudas,20059,claude-provisional,
+brocoli_crudo,20057,claude-provisional,
+coliflor_cruda,20016,claude-provisional,
+judias_verdes_crudas,20061,claude-provisional,
+pimiento_asado,20088,claude-provisional,
+cebolla_cocida,20035,claude-provisional,
+cebolleta,11003,claude-provisional,
+berros,20022,claude-provisional,
+col_rizada,20346,claude-provisional,
+grelos,,pendiente,sin grelos en CIQUAL
+cardo,20241,claude-provisional,
+alcachofa_congelada,20000,claude-provisional,alcachofa cocida (sin distinguir congelada)
+esparragos_blancos,20076,claude-provisional,
+pepinillos,11004,claude-provisional,
+aceitunas_verdes,13033,claude-provisional,
+champinon_cocido,20102,claude-provisional,
+shiitake,20212,claude-provisional,
+maiz_lata,20066,claude-provisional,
+pimientos_piquillo,20275,claude-provisional,escurridos (el dato de FDC incluye el líquido: 1.369 mg de Na)
+calabacin_crudo,20020,claude-provisional,
+brotes_soja,20183,claude-provisional,
+col_china,20340,claude-provisional,
+pomelo,13040,claude-provisional,
+lima,13067,claude-provisional,
+melocoton_almibar,,pendiente,sin melocotón en almíbar en CIQUAL
+pina_lata,13717,claude-provisional,
+macedonia,,pendiente,sin macedonia en almíbar en CIQUAL
+membrillo,13010,claude-provisional,
+nispero,13564,claude-provisional,
+lichi,,pendiente,CIQUAL solo en almíbar
+maracuya,13016,claude-provisional,
+guayaba,13083,claude-provisional,
+moras,13029,claude-provisional,
+grosellas,13019,claude-provisional,
+coco,15006,claude-provisional,
+platano_macho,53101,claude-provisional,
+zumo_manzana,2074,claude-provisional,
+zumo_pina,2073,claude-provisional,
+zumo_uva,2016,claude-provisional,
+castanas,15021,claude-provisional,
+macadamia,15027,claude-provisional,
+pecanas,15026,claude-provisional,
+cacahuetes_sal,15002,claude-provisional,
+almendras_crudas,15041,claude-provisional,
+mezcla_frutos_secos,,pendiente,CIQUAL con sal o con fruta desecada (FDC: con cacahuete sin sal)
+tahini,15203,claude-provisional,
+aceite_coco,16040,claude-provisional,
+aceite_colza,17130,claude-provisional,
+manteca_cerdo,16520,claude-provisional,
+mantequilla_sal,16403,claude-provisional,
+margarina_light,,pendiente,sin margarina ligera en CIQUAL
+nata_montada,19420,claude-provisional,
+azucar_moreno,31017,claude-provisional,
+chocolate_blanco,31010,claude-provisional,
+galletas_chocolate,24687,claude-provisional,
+galletas_rellenas,,pendiente,sin galleta rellena de crema en CIQUAL
+helado_chocolate,,pendiente,sin helado de chocolate sencillo en CIQUAL
+sorbete,39524,claude-provisional,
+gelatina_postre,,pendiente,sin gelatina de postre en CIQUAL
+crema_cacao_avellanas,31032,claude-provisional,
+barrita_cereales,31113,claude-provisional,barrita con fruta (FDC: barrita dura sencilla)

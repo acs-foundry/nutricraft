@@ -22,3 +22,10 @@
   por el redondeo de raciones a 5 g (objetivo blando).
 - Consecuencias: el ampliado no es el catálogo por defecto hasta T35. Los alimentos nuevos aún no tienen
   emparejamiento CIQUAL revisado (propuestas en `data/ciqual_revision.csv`).
+- Lote 2 (29-11-2026): 132 alimentos sueltos habituales en España → **357**. Especificación revisada en
+  `data/catalogos/lotes/lote2.csv` y `scripts/lote_catalogo.py`, que aplica las plantillas de T14, toma macros y minerales
+  de FDC y **se niega a añadir un alimento con huecos** salvo que la especificación dé el valor y lo explique (rodaballo,
+  espelta y pasta fresca). Fuera a propósito: bebidas, condimentos e ingredientes de receta (sal, cerveza o harina no son
+  alimentos de menú para el optimizador; están en las encuestas, que buscan en toda la base FDC, y en el recetario) y los
+  platos compuestos, que van al recetario (T45). Con los 9 perfiles: todos con solución; menú ERC con 76 alimentos
+  distintos. CIQUAL: 304/357 (menú ERC con la capa: 81 % de alimentos con CIQUAL).

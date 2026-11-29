@@ -30,7 +30,9 @@ Plan: `../20_work/plan_cierre_comerciales.md`. Tabla europea: CIQUAL (no se pide
 - [ ] T37 Catálogo activo de 69 a unos 600 alimentos (por lotes; revisión provisional de Claude marcada como tal hasta que haya dietista)
   - [x] Lote 1: catálogos con nombre (ADR-0010), `ampliado` con 225 alimentos (T14 revisada), elegible en CLI y MCP
   - [x] Lote 1b: emparejamiento CIQUAL de los nuevos → 200/225 alimentos con capa CIQUAL (`claude-provisional`), 25 pendientes con motivo; con el ampliado + CIQUAL, 91-94 % de los alimentos de cada menú salen de CIQUAL
-  - [ ] Lotes 2-3: hasta unos 600 (platos y alimentos habituales en España que faltan)
+  - [x] Lote 2: 132 alimentos sueltos más → **357** (`data/catalogos/lotes/lote2.csv`, `scripts/lote_catalogo.py`); 304/357 con CIQUAL; huecos de FDC rellenados solo de forma explícita y documentada
+  - [ ] Lote 3: hasta unos 600 alimentos sueltos
+  - Fuera del catálogo a propósito: bebidas, condimentos e ingredientes de receta (van a encuestas y recetario); los platos (cocido, gazpacho, tortilla de patata…) van a T45
 - [ ] T35 Validación frente a Odimet en 20 registros con criterio prefijado (±5 % energía y proteína; ±10 % Na, K, P; Bland-Altman)
 - [ ] T44 Edición manual del menú con reoptimización del resto
 - [ ] T41 Revisión clínica de perfiles y vademécum (cuando haya dietista)

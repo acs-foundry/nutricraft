@@ -199,3 +199,107 @@ flan,113,4.23,2.74,1.52,18.08,0.38,56,150,,86.3,19674,"Flan with eggs, refrigera
 arroz_leche,121,3,3.4,2.07,20.1,1.2,44,107,64.9,73.9,39212,"Rice pudding, vanilla, cinnamon or plain, refrigerated",claude-provisional,A
 proteina_soja,402,80.5,3.39,0.42,7.36,5.6,1010,81,776,178,20903,Soy protein,claude-provisional,C
 gelatina,348,86.9,0.1,0.036,0,0,298,14,32,280,11007,"Gelatin, dried",claude-provisional,D
+yogur_azucarado,88.9,3.23,2.41,1.58,13.2,0.6,38,163,86.4,118,19587,"Yogurt or fermented milk, with fruits, with sugar(s)",claude-provisional,A
+leche_condensada,327,7.7,7.87,5.23,56.5,0,85.2,371,253,290,19027,"Condensed milk, with sugar(s), whole",claude-provisional,A
+bebida_almendra,35.8,1.06,3.2,0.31,0.93,0.25,20.5,31,16,12,18107,"Almond drink, plain, no added sugars, not fortified, prepacked",claude-provisional,A
+queso_azul,361,16.8,32.5,22.5,0.743,0.063,850,129,320,391,12520,"Blue cheese, from cow's milk",claude-provisional,A
+queso_brie,345,17.6,30.4,21.5,0.736,0.056,655,142,274,420,12020,"Brie cheese, from cow's milk",claude-provisional,A
+queso_emmental,373,27.9,28.8,19.7,0,0,245,97.4,640,978,12115,"Emmental cheese, from cow's milk",claude-provisional,A
+queso_feta,284,15.1,24.3,16.8,0.65,0.2,908,66,190,220,12066,"Feta cheese, 70% min. from ewe's milk, 30% min. from goat's milk",claude-provisional,A
+queso_lonchas,246,14.1,18.5,12.3,5.34,0,983,370,840,436,12300,"Processed cheese, in slices, from cow's milk",claude-provisional,A
+huevo_crudo,140,12.8,9.83,2.64,0.06,0,124,138,198,76.8,22000,"Egg, raw",claude-provisional,A
+yema_huevo,307,15.5,26.7,9.55,1.09,0,19.1,43,141,50.2,22002,"Egg yolk, raw",claude-provisional,A
+huevo_revuelto,167,11.9,13,4.46,0.44,0,177,133,196,59.1,22502,"Egg, scrambled, with added fat",claude-provisional,D
+alitas_pollo,247,23.8,16.9,4.98,0,0,98,212,147,18,36033,"Chicken, wing, meat and skin, roasted/baked",claude-provisional,B
+pollo_con_piel,204,28.9,9.88,3.08,0,0,160,414,181,19.4,36005,"Chicken, meat and skin, roasted/baked",claude-provisional,A
+codorniz,128,21.8,4.53,1.32,0,0,51,237,307,13,36101,"Quail, meat, raw",claude-provisional,C
+ternera_entrecot,198,25.5,10.7,4.75,0,0,58,279,200,12,6100,"Beef, rib steak, lean, grilled/pan-fried",claude-provisional,C
+costillas_cerdo,332,23.1,26.6,10.8,0,0,48.8,226,149,30.4,28401,"Pork, spare-ribs, braised",claude-provisional,A
+panceta_fresca,253,17,20.5,7.89,0,0,56.1,293,382,6.68,28002,"Pork, belly, raw",claude-provisional,A
+cordero_chuletas,157,26.3,5.78,2.21,0,0,,,,,21524,"Lamb, chop, grilled/pan-fried (average)",claude-provisional,D
+cabrito,136,27.1,3.03,0.93,0,0,86,405,201,17,21801,"Kid meat, cooked",claude-provisional,C
+venado,150,30.2,3.19,1.25,0,0,54,335,226,7,14007,"Venison, hart, roasted/baked",claude-provisional,C
+jabali,153,28.3,4.38,1.3,0,0,60,396,134,16,14003,"Wild boar, roasted/baked",claude-provisional,C
+rinones,171,27,7,2.2,0,0,94,135,304,19,40403,"Kidney, beef, cooked",claude-provisional,B
+lengua_ternera,236,23.7,15.6,6.05,0.22,0,65,184,144,14.5,40203,"Tongue, beef, cooked",claude-provisional,A
+pate,355,10.8,33.3,11.6,3.11,0.2,671,144,153,17.6,8305,Pork liver pâté,claude-provisional,D
+fuet,417,28.7,32.3,12.2,1.79,0,1780,525,243,15.8,30301,"Dry sausage, pure pork",claude-provisional,A
+caballa_lata,221,18.8,16.2,3.74,0.018,0,337,200,170,38,26123,"Mackerel, fillet (grilled or not grilled), canned in brine, drained",claude-provisional,A
+atun_claro_aceite,206,23.3,12.2,1.34,0.76,0,373,220,180,12,26180,"Tuna, whole slice, in sunflower oil, canned, drained",claude-provisional,A
+bacaladilla,98.3,23,0.7,0.13,0,0,110,400,190,21,26022,"Whiting, steamed",claude-provisional,D
+rodaballo,121,21.3,3.64,0.9,0.83,0,192,323,213,42.5,26094,"Turbot, roasted/baked",claude-provisional,D
+salmonete,143,24.1,5.2,0.73,0,0,95.6,410,230,21,26110,"Surmullet or red mullet, steamed",claude-provisional,A
+cangrejo,124,19.5,4.29,0.55,1.79,0,478,248,302,53,10025,"Crab, boiled/cooked in water",claude-provisional,D
+bogavante,90.9,19.6,1.32,0.21,0.11,0,361,208,212,68.8,10009,"Lobster, boiled/cooked in water",claude-provisional,D
+vieiras,110,20.2,1.77,0.32,3.22,0,183,348,357,17.1,10004,"Scallop, with coral, cooked",claude-provisional,A
+ostras,53.5,10.2,0.9,0.17,1.16,0,510,260,267,186,10036,"European oyster, raw",claude-provisional,D
+garbanzos_bote,122,6.74,2.68,0.3,20.45,5.45,216,135,82.5,41.2,20532,"Chick pea, canned, drained",claude-provisional,C
+alubias_bote,85.5,5.88,0.5,0.15,17.9,7,270,362,91,70.7,20511,"Haricot bean, canned, drained",claude-provisional,C
+judia_mungo,95.7,7.54,0.55,0.038,18.3,6.4,7,231,156,53,20531,"Mung bean, fresh, boiled/cooked in water",claude-provisional,C
+guisantes_secos,129,8.6,1.49,0.16,24.25,7.95,4.5,327,134,24.7,20506,"Split pea, boiled/cooked in water",claude-provisional,B
+arroz_redondo,155,3.15,0.7,0.17,34.6,1.4,18,21.9,36.7,6.3,9104,"Rice, white, cooked, no added salt",claude-provisional,A
+pasta_fresca,168,5.76,1.3,,33.5,1.5,16.8,61,88,24.1,9816,"Pasta, fresh, with egg, cooked, no added salt",claude-provisional,A
+mijo,116,3.51,1,0.17,23.7,1.3,2,62,100,3,9331,"Millet, cooked, no added salt",claude-provisional,C
+cebada,119,2.26,0.44,0.093,28.2,3.8,3,93,54,11,9322,"Pearled barley, boiled/cooked in water, no added salt",claude-provisional,B
+pan_sin_gluten,249,4.58,6.6,0.92,47,9.9,432,170,93,51.6,7130,"Bread, French bread, gluten free, prepacked",claude-provisional,A
+brioche,338,8.89,11.2,6.25,50.5,1.9,454,156,113,47.8,7225,"Brioche or Vienna bread, from bakery",claude-provisional,A
+tortilla_trigo,320,8.01,7.48,1.39,55.89,2.89,650,150,360,45,7815,"Wheat tortilla wrap, to be filled",claude-provisional,A
+pan_pita,249,7.48,1.5,0.2,52.5,3.7,543,134,84,52.7,7180,"Bread, pita",claude-provisional,A
+pan_hamburguesa,283,8.21,4.9,0.84,50.7,3.5,450,130,92.3,62.7,7259,"Rolls for burger/hotdog (buns), prepacked",claude-provisional,A
+gachas_avena,69.1,2.54,1.52,0.31,12,1.7,4,70,77,9,9313,"Oat flakes, boiled/cooked in water",claude-provisional,B
+yuca,157,1.36,0.28,0.074,38.1,1.8,14,271,27,16,54031,"Cassava or manioc, root, raw",claude-provisional,B
+patata_piel,81,1.8,0.34,0.094,18.6,1.8,20.6,363,37.2,5.83,4003,"Potato, boiled/cooked in water",claude-provisional,A
+patatas_chips,532,6,32.7,2.92,55.7,4.7,652,1300,140,27,4004,"Potato, crisps, plain or flavoured, standard",claude-provisional,A
+chirivia,91.2,1.94,0.5,0.13,22.2,5.6,7,510,74,44,20325,"Parsnip, braised",claude-provisional,A
+espinacas_crudas,33.3,2.68,0.39,0.063,5.66,2.6,79.5,558,49,99,20059,"Spinach, raw",claude-provisional,C
+brocoli_crudo,31.9,2.9,0.36,0.047,4.75,2.6,30,321,66,47.5,20057,"Broccoli, raw",claude-provisional,C
+coliflor_cruda,24.9,1.81,0.7,0.24,4.33,2.2,6,270,40,23,20016,"Cauliflower, raw",claude-provisional,A
+judias_verdes_crudas,31.9,1.83,0.22,0.05,6.84,2.7,6,211,38,37,20061,"French bean, raw",claude-provisional,C
+pimiento_asado,37.9,1.17,0.35,0.1,8.61,2.2,,180,26,9,20088,"Sweet pepper, red, cooked",claude-provisional,D
+cebolla_cocida,34.6,1.3,0.2,0.024,7.6,1.4,8.4,220,44,29.2,20035,"Onion, cooked",claude-provisional,A
+cebolleta,30.8,2.55,0.46,0.089,5.4,2.55,9.5,286,47.5,82,11003,"Chive or spring onion, fresh",claude-provisional,C
+berros,15.5,2.3,0.1,0.027,1.61,0.5,41,330,60,120,20022,"Watercress, raw",claude-provisional,C
+col_rizada,34.6,2.92,1.49,0.18,4.42,4.1,53,348,55,254,20346,"Kale, raw",claude-provisional,C
+cardo,22,0.76,0.11,0.012,5.33,1.7,176,392,23,72,20241,"Cardoon, cooked",claude-provisional,C
+alcachofa_congelada,33.2,2.53,0.28,0.069,9.29,8.3,60,427,73,42.9,20000,"Artichoke, globe, cooked",claude-provisional,A
+esparragos_blancos,20.3,1.57,0.65,0.15,2.75,1.55,287,172,43,16,20076,"Asparagus, canned, drained",claude-provisional,C
+pepinillos,16,1.06,0.3,0.005,2.28,1.5,689,120,26,65,11004,"Gherkin, pickled in vinegar",claude-provisional,A
+aceitunas_verdes,164,1.13,16.6,2.25,4.21,3.6,1180,27.3,7.08,77.8,13033,"Olive, green, in brine",claude-provisional,A
+champinon_cocido,28.7,2.17,0.47,0.061,5.2,2.2,2,356,87,6,20102,"Button mushroom or cultivated mushroom, boiled/cooked in water",claude-provisional,C
+shiitake,60.9,1.56,0.22,0.05,14.4,2.1,4,117,29,3,20212,"Shiitake mushroom, cooked",claude-provisional,C
+maiz_lata,105,2.66,1.68,0.26,21.4,3.1,236,224,46,3.51,20066,"Corn, sweet, canned, drained",claude-provisional,A
+pimientos_piquillo,26.3,0.96,0.2,0.029,5.85,1.35,69,166,18,9,20275,"Sweet pepper, red, canned, drained",claude-provisional,C
+calabacin_crudo,16.7,1.21,0.32,0.084,2.75,1,8,261,38,16,20020,"Courgette or zucchini, flesh and skin, raw",claude-provisional,B
+brotes_soja,28.3,2.57,0.25,0.0001,5.1,1.7,17.1,120,43,16,20183,"Mung bean, sprouted, raw",claude-provisional,A
+col_china,14.6,1.5,0.2,0.027,2.2,1,65,252,37,105,20340,"Chinese cabbage, pak choï ou pak choy, raw",claude-provisional,C
+pomelo,33.5,0.84,0.25,0.075,7.02,1.1,1,171,19.7,23,13040,"Grapefruit, flesh without skin, without seeds, raw",claude-provisional,A
+lima,39.3,1.13,0.15,0.005,7.44,4.3,6,190,24,57,13067,"Lime, flesh without skin, without seeds, raw",claude-provisional,A
+pina_lata,55,0.25,0.25,,13.82,0.92,0.2,127,7.14,10.3,13717,"Pineapple, in pineapple juice, canned, solids and liquids",claude-provisional,A
+membrillo,59,0.4,0.1,0.01,14.4,1.9,4,197,17,11,13010,"Quince, raw",claude-provisional,C
+nispero,48.1,0.43,0.2,0.04,11.6,1.7,1,266,27,16,13564,"Loquat, flesh and skin, pitted, raw",claude-provisional,C
+maracuya,102,2.13,3,0.54,17.7,6.8,2.5,240,46,8.1,13016,"Passion fruit, flesh without skin, with seeds, raw",claude-provisional,A
+guayaba,68.3,2.55,0.95,0.27,14.42,5.4,2,417,40,18,13083,"Guava, flesh without skin, raw",claude-provisional,B
+moras,46,1.13,0.7,0.07,11.73,5.2,2.5,200,25,31,13029,"Blackberry, raw",claude-provisional,A
+grosellas,67.2,1.56,0.7,0.21,11.66,4.6,2.5,230,38,38,13019,"Red currant, raw",claude-provisional,A
+coco,369,3.47,34.7,30.3,15.29,10.6,18.5,363,104,13.5,15006,"Coconut, pulp, fresh",claude-provisional,D
+platano_macho,125,0.79,0.18,0.069,31.2,2.3,5,465,28,2,53101,"Plantain banana, cooked",claude-provisional,C
+zumo_manzana,48.9,0.17,0.14,0.046,11.63,0.23,13.3,113,6.59,4.32,2074,"Apple juice, pure juice",claude-provisional,A
+zumo_pina,52.9,0.41,0.074,0.031,12.32,0.22,5.2,134,9.8,8.08,2073,"Pineapple juice, pure juice",claude-provisional,A
+zumo_uva,69.2,0.25,0.057,0.031,16.44,0.14,3.81,114,12.5,8.29,2016,"Grape juice, pure juice",claude-provisional,A
+castanas,211,3.34,1.7,0.27,48.2,7.1,1,627,93.3,28.5,15021,"Chestnut, grilled",claude-provisional,A
+macadamia,757,7.91,75.8,12.1,13.82,8.6,5,368,188,85,15027,"Macadamia nut, no added salt",claude-provisional,B
+pecanas,727,9.17,72,6.18,13.85,9.6,0,410,277,70,15026,"Pecan nut, no added salt",claude-provisional,B
+cacahuetes_sal,635,22.9,50.8,8.63,22.28,8.08,501,531,244,47.4,15002,"Peanut, grilled, salted",claude-provisional,A
+almendras_crudas,631,21.4,52.5,3.95,18.66,9.9,19,659,481,236,15041,"Almond, peeled, no added salt",claude-provisional,B
+tahini,631,17.7,53.4,7.48,20.8,7,75,437,761,284,15203,Tahini (sesame paste),claude-provisional,C
+aceite_coco,897,0,99.5,84.5,0.41,0,0,0,0,1,16040,Coconut fat or oil,claude-provisional,C
+aceite_colza,900,0,100,7.26,0,0,0.555,0.405,0,1.285,17130,Rapeseed oil,claude-provisional,A
+manteca_cerdo,900,0,100,39.2,0,0,0,0,0,0,16520,Lard or pork fat,claude-provisional,C
+mantequilla_sal,732,0.5,80.8,52.9,0.68,0,1010,35,24,24,16403,"Butter, 80% fat minimum, salted",claude-provisional,A
+nata_montada,305,2.11,28.2,18.9,12.1,1.5,26,147,89,101,19420,"Whipped cream, aerosol, UHT",claude-provisional,A
+azucar_moreno,393,0.12,0,0,98.1,0,28,133,4,83,31017,"Sugar, brown",claude-provisional,B
+chocolate_blanco,563,6.16,34.2,21.3,58.1,1,88,350,230,281,31010,"White chocolate, bar",claude-provisional,A
+galletas_chocolate,519,5.93,29.8,16.3,59.35,4.85,,,,,24687,"Biscuit (cookie), with chocolate chips and coconut, prepacked",claude-provisional,A
+sorbete,122,0.41,0.56,0.33,29.69,0.99,8.54,56.9,23.7,19.7,39524,"Sorbet, in box",claude-provisional,D
+crema_cacao_avellanas,549,5.02,32.4,9.18,61.13,3.23,49.5,503,143,99.5,31032,Chocolate spread with hazelnuts,claude-provisional,A
+barrita_cereales,379,5.49,7.07,3.44,77.9,3.8,249,392,241,84,31113,Cereal bar with fruit,claude-provisional,A

@@ -45,11 +45,13 @@ def test_alimentos_nuevos_con_composicion_fdc(base, ampliado):
 # Datos oficiales que no cuadran con Atwater general, documentados en lugar de corregidos.
 EXCEPCIONES_ATWATER = {
     "salvado_avena": "USDA SR 20033 da 246 kcal con factores específicos; CIQUAL (9640) da 361",
+    "lima": "buena parte de los hidratos son ácidos orgánicos (cítrico), con menos energía (USDA 09159)",
 }
 
 
 def test_catalogo_coherente(ampliado):
     t = ampliado.tabla
+    assert not t[c.NUTRIENTES].isna().any().any(), t.index[t[c.NUTRIENTES].isna().any(axis=1)].tolist()
     assert not t.index.duplicated().any()
     assert ((t["min_g"] <= t["porcion_g"]) & (t["porcion_g"] <= t["max_g"])).all()
     assert set(t["rol"]) <= set(c.ROLES)

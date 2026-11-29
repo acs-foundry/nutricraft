@@ -107,3 +107,21 @@ def test_la_busqueda_usa_la_descripcion_fdc_del_ndb():
     out = ic.con_descripcion_fdc(cat)
     assert out.loc[0, "busqueda_fdc"].startswith("Milk, nonfat")
     assert out.loc[1, "busqueda_fdc"] == "chickpeas cooked"
+
+
+def test_emparejamiento_del_repo_completo_y_bien_formado():
+    """Cada alimento del catálogo ampliado tiene exactamente una fila (revisada o `pendiente` con motivo) y la capa
+    publicada coincide con las filas revisadas."""
+    import csv
+
+    filas = list(csv.reader(open(DATA / "ciqual_emparejamiento.csv", encoding="utf-8")))
+    assert all(len(f) == 4 for f in filas), [f for f in filas if len(f) != 4]
+    emp = pd.read_csv(DATA / "ciqual_emparejamiento.csv", dtype={"alim_code": "Int64"}, keep_default_na=False)
+    cat = pd.read_csv(DATA / "catalogos" / "ampliado.csv")
+    assert not emp["id"].duplicated().any()
+    assert set(emp["id"]) == set(cat["id"])
+    assert set(emp["revision"]) <= {"claude-provisional", "dietista", "pendiente"}
+    pend = emp[emp["revision"] == "pendiente"]
+    assert (pend["nota"].str.len() > 0).all() and pend["alim_code"].isna().all()
+    capa = pd.read_csv(DATA / "capas" / "ciqual.csv")
+    assert set(capa["id"]) == set(emp.loc[emp["revision"] != "pendiente", "id"])
