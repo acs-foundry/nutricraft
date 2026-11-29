@@ -27,3 +27,8 @@
   25 pendientes con su motivo (preparación distinta, solo en crudo, valor dudoso o sin equivalente). `proponer` usa
   ahora la descripción USDA del NDB como texto de búsqueda. Con el ampliado y la capa activa, el 91-94 % de los
   alimentos de los menús ERC, mediterráneo y BCAA de 7 días toma valores de CIQUAL.
+- Actualización (29-11-2026, T35): frente a CoFID 2021 (enmiendas 1 y 2 del protocolo), ni la composición de la v1.0
+  (A) ni la capa CIQUAL (B) cumplen el criterio de energía (+6,4 % y +8,0 %), y B además falla en sodio (+10,8 %).
+  **Decisión prefijada: la capa CIQUAL sigue fuera de la prioridad por defecto.** El exploratorio atribuye el desvío de
+  energía al convenio de cálculo (con factores comunes: +0,7 % en A) y el peor resultado de B a los cereales cocidos de
+  CIQUAL, que absorben menos agua (T52).

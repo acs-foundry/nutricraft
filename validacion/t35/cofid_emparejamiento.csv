@@ -1,0 +1,59 @@
+alimento_id,codigo,revision,nota
+queso_fresco,,pendiente,sin queso fresco tipo Burgos en CoFID
+avena,11-788,claude-provisional,copos de avena sin enriquecer
+aove,17-038,claude-provisional,
+almendras,14-896,claude-provisional,
+uvas,14-350,claude-provisional,
+miel,17-050,claude-provisional,
+garbanzos,13-662,claude-provisional,cocidos sin sal
+arroz_blanco,11-862,claude-provisional,grano largo cocido sin sal
+coliflor,13-513,claude-provisional,
+sandia,14-296,claude-provisional,
+clara_huevo,12-938,claude-provisional,
+patata,13-490,claude-provisional,cocida sin sal
+lechuga,13-520,claude-provisional,
+pera,14-321,claude-provisional,
+aguacate,14-386,claude-provisional,Hass
+leche_entera,12-596,claude-provisional,
+pan_integral,11-981,claude-provisional,
+kiwi,14-371,claude-provisional,
+mermelada,17-073,claude-provisional,mermelada de frutas con semillas
+berenjena,13-651,claude-provisional,
+melocoton,14-299,claude-provisional,
+huevo,12-940,claude-provisional,
+quinoa,,pendiente,CoFID solo cruda (FDC: cocida)
+cebolla,13-499,claude-provisional,
+platano,14-318,claude-provisional,
+yogur_natural,12-184,claude-provisional,
+chocolate_negro,,pendiente,CoFID solo chocolate negro sin porcentaje (FDC: 70-85 % de cacao)
+boniato,13-672,claude-provisional,
+calabacin,13-628,claude-provisional,
+aceitunas,,pendiente,CoFID solo aceitunas verdes (FDC: negras en conserva)
+arroz_integral,11-869,claude-provisional,
+tomate,13-517,claude-provisional,
+naranja,14-327,claude-provisional,
+queso_curado,,pendiente,sin manchego en CoFID
+brocoli,13-503,claude-provisional,
+manzana,14-319,claude-provisional,
+proteina_suero,,pendiente,sin aislado de suero en CoFID
+nueces,14-879,claude-provisional,
+conejo,18-388,claude-provisional,guisado (FDC: asado)
+alubias,13-087,claude-provisional,
+zanahoria,13-496,claude-provisional,
+lomo_cerdo,18-534,claude-provisional,chuleta de lomo magra a la parrilla
+yogur_griego,,pendiente,el griego de CoFID no está colado (5.7 g de proteína frente a 9 g)
+leche_semi,12-313,claude-provisional,
+sardinas,16-440,claude-provisional,en aceite de oliva escurridas (como en FDC)
+salmon,16-359,claude-provisional,de piscifactoría al horno
+cuscus,11-902,claude-provisional,
+espinacas,13-573,claude-provisional,
+pasta_integral,11-723,claude-provisional,
+pina,14-376,claude-provisional,
+pan_blanco,11-978,claude-provisional,barra tipo francesa
+requeson,12-550,claude-provisional,cottage reducido en grasa (como en FDC)
+fresas,14-324,claude-provisional,
+tofu,,pendiente,el tofu de CoFID es otro producto (73 frente a 144 kcal del firme de FDC)
+merluza,16-071,claude-provisional,a la parrilla
+bacalao,16-373,claude-provisional,al horno
+lentejas,13-661,claude-provisional,
+pimiento_rojo,13-524,claude-provisional,

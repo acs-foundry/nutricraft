@@ -79,3 +79,17 @@ CIQUAL. Esta enmienda se registra en git antes de descargar CoFID.
   Se informa el número de registros de cada variable.
 - **Criterio y regla de decisión**: sin cambios.
 - Odimet, u otra herramienta española, queda como segunda referencia si en el futuro hay acceso (`odimet_resultados.csv`).
+
+## Enmienda 2 (29-11-2026), posterior a ver un resultado: se declara como tal
+
+Con la regla de la enmienda 1 (excluir el registro entero si un alimento no tiene equivalente) solo quedó **1 de los
+20 registros**: 8 de los 58 alimentos no tienen equivalente honesto en CoFID y aparecen en 19 registros. Ese análisis
+(n = 1, en `informe_cofid_enmienda1.md`) no es informativo y se conserva tal cual.
+
+- **Cambio**: la comparación se hace sobre las **líneas emparejadas** de cada registro. Para cada registro y variable,
+  NutriUAX (A y B) y CoFID se calculan sobre exactamente los mismos alimentos: los emparejados y con valor de CoFID para
+  esa variable. Se informa la cobertura (porcentaje de la energía de NutriUAX A del registro que entra en la
+  comparación).
+- **Sin cambios**: variables, criterio, regla de decisión y emparejamiento (fijado antes de ver ningún resultado).
+- **Riesgo declarado**: la enmienda se decidió tras ver el resultado de un registro (sodio +31 % en A y +40 % en B,
+  energía +7 % y +9 %). Cualquier comunicación debe mencionar ambas enmiendas.

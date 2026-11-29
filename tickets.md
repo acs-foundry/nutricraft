@@ -35,13 +35,16 @@ Plan: `../20_work/plan_cierre_comerciales.md`. Tabla europea: CIQUAL (no se pide
   - Fuera del catálogo a propósito: bebidas, condimentos e ingredientes de receta (van a encuestas y recetario); los platos (cocido, gazpacho, tortilla de patata…) van a T45
 - [ ] T35 Validación frente a Odimet en 20 registros con criterio prefijado (±5 % energía y proteína; ±10 % Na, K, P; Bland-Altman)
   - [x] Protocolo congelado (`validacion/t35/protocolo.md`), 20 registros sintéticos, cálculo de NutriUAX A (FDC) y B (CIQUAL), plantilla y análisis automático (`python -m nutriuax.validacion`)
-  - [ ] SM: introducir los 20 registros en Odimet y rellenar `odimet_resultados.csv`; después `analizar`
+  - [x] Enmienda 1 (sin acceso a Odimet): referencia CoFID 2021; enmienda 2 (declarada posterior): comparación sobre líneas emparejadas, cobertura media 90 % de la energía
+  - [x] Resultado (resultado negativo, se conserva): ni A ni B cumplen por la energía (+6,4 % y +8,0 %); B además falla en sodio. **Decisión prefijada: no activar CIQUAL por defecto.** Exploratorio: con factores de energía comunes la diferencia de A baja a +0,7 % → T52
+  - [ ] Segunda referencia española (Odimet u otra) si hay acceso
 - [ ] T44 Edición manual del menú con reoptimización del resto
 - [ ] T41 Revisión clínica de perfiles y vademécum (cuando haya dietista)
 - [ ] T45 Recetario a unas 200 recetas con editor
 - [ ] T46 Documentos para el paciente o participante
 - [ ] T47–T48 Interfaz e instalación (solo si el uso lo pide)
 - [ ] T51 Decidir si los aminoácidos esenciales (sobre todo lisina en ERC) pasan a mínimo duro o con más peso: con el catálogo ampliado el menú ERC puede quedar un día ~9 % por debajo de lisina (objetivo blando). Cambiarlo altera los menús de la v1.0 y obliga a recongelar la regresión T19 → decisión de SM
+- [ ] T52 Energía con un mismo convenio para todas las capas (p. ej. factores UE 1169/2011 desde los macros), a la vista del exploratorio de T35; cambia la v1.0 → decisión de SM
 - [ ] T49 Cambio de nombre a **NutriCraft** con la v1.1 (paquete, CLI, MCP, servicio, menú, icono y repositorio público; redirección desde el nombre anterior)
 - [x] T50 Registro en la pasarela `craft` con el prefijo `nutri` (craft_gateway.py y craft_box.py de plataforma-creativa; lanzadores de ~/.local/bin con la ruta ~/Projects, visible dentro de la caja)
 
