@@ -35,5 +35,5 @@ Plan: `../20_work/plan_cierre_comerciales.md`. Tabla europea: CIQUAL (no se pide
 - [ ] T46 Documentos para el paciente o participante
 - [ ] T47–T48 Interfaz e instalación (solo si el uso lo pide)
 - [ ] T49 Cambio de nombre a **NutriCraft** con la v1.1 (paquete, CLI, MCP, servicio, menú, icono y repositorio público; redirección desde el nombre anterior)
-- [ ] T50 Registro en la pasarela `craft` con el prefijo `nutri`
+- [x] T50 Registro en la pasarela `craft` con el prefijo `nutri` (craft_gateway.py y craft_box.py de plataforma-creativa; lanzadores de ~/.local/bin con la ruta ~/Projects, visible dentro de la caja)
 
