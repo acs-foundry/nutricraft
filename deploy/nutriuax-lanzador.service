@@ -3,6 +3,8 @@
 # Instalar (una vez):
 #   cp deploy/nutriuax-*.service ~/.config/systemd/user/
 #   systemctl --user daemon-reload && systemctl --user enable --now nutriuax-lanzador
+#   cp deploy/nutriuax.desktop ~/.local/share/applications/
+#   cp deploy/nutriuax.svg ~/.local/share/icons/hicolor/scalable/apps/
 [Unit]
 Description=NutriUAX - lanzador web local (127.0.0.1:8771)
 
