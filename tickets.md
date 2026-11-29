@@ -19,7 +19,7 @@
 - [x] T30–T32 Lanzador web local endurecido, hogares locales (0600) e intercambio JSON
 - [x] T33 Sistema español de intercambios (`intercambios.py`), vademécum de 24 fármacos (`farmacos.py`), antropometría/5 ecuaciones/MUST/MNA-SF/PRAL/AAS (`clinica.py`)
 - [x] T34 Compatibilidad completa Anything-Craft: `nutriuax-cli`, servidor MCP STDIO aislado (`mcp.py`, `sandbox.py`), puente ArtCraft Office (`office.py`) y publicación abierta v1.0.0
-- [ ] T35 Validación externa prospectiva frente a tablas españolas/Odimet y revisión dietética del catálogo ampliado (T15)
+- [x] T35 Validación externa (ver más abajo: hecha frente a CoFID 2021; revisión dietética en T41)
 
 ## v1.1–v1.3 · Cerrar distancia con los comerciales (orientación: investigación y docencia)
 
@@ -27,23 +27,24 @@ Plan: `../20_work/plan_cierre_comerciales.md`. Tabla europea: CIQUAL (no se pide
 
 - [x] T36 Composición por capas con procedencia por nutriente (ADR-0008): capas en `data/capas/` y `$NUTRIUAX_TABLAS`, prioridad por grupo o nutriente, hojas «Procedencia» y «Fuentes» en el Excel; regresión T19 intacta
 - [x] T38 Importador CIQUAL 2025 → capa `ciqual` (ADR-0009): 64/69 alimentos emparejados (`claude-provisional`), macros en bloque, hidratos por diferencia; capa fuera de la prioridad por defecto hasta T35
-- [ ] T37 Catálogo activo de 69 a unos 600 alimentos (por lotes; revisión provisional de Claude marcada como tal hasta que haya dietista)
+- [x] T37 Catálogo activo de 69 a 530 alimentos (por lotes; revisión provisional de Claude marcada como tal hasta que haya dietista)
   - [x] Lote 1: catálogos con nombre (ADR-0010), `ampliado` con 225 alimentos (T14 revisada), elegible en CLI y MCP
   - [x] Lote 1b: emparejamiento CIQUAL de los nuevos → 200/225 alimentos con capa CIQUAL (`claude-provisional`), 25 pendientes con motivo; con el ampliado + CIQUAL, 91-94 % de los alimentos de cada menú salen de CIQUAL
   - [x] Lote 2: 132 alimentos sueltos más → **357** (`data/catalogos/lotes/lote2.csv`, `scripts/lote_catalogo.py`); 304/357 con CIQUAL; huecos de FDC rellenados solo de forma explícita y documentada
   - [x] Lote 3: 173 alimentos más → **530** (`data/catalogos/lotes/lote3.csv`); 416/530 con CIQUAL. Descartados los que no tienen dato honrado (sin código USDA completo ni hermano del que deducirlo)
   - Fuera del catálogo a propósito: bebidas, condimentos e ingredientes de receta (van a encuestas y recetario); los platos (cocido, gazpacho, tortilla de patata…) van a T45
-- [ ] T35 Validación frente a Odimet en 20 registros con criterio prefijado (±5 % energía y proteína; ±10 % Na, K, P; Bland-Altman)
+- [x] T35 Validación en 20 registros con criterio prefijado (±5 % energía y proteína; ±10 % Na, K, P; Bland-Altman)
   - [x] Protocolo congelado (`validacion/t35/protocolo.md`), 20 registros sintéticos, cálculo de NutriUAX A (FDC) y B (CIQUAL), plantilla y análisis automático (`python -m nutriuax.validacion`)
   - [x] Enmienda 1 (sin acceso a Odimet): referencia CoFID 2021; enmienda 2 (declarada posterior): comparación sobre líneas emparejadas, cobertura media 90 % de la energía
   - [x] Resultado (resultado negativo, se conserva): ni A ni B cumplen por la energía (+6,4 % y +8,0 %); B además falla en sodio. **Decisión prefijada: no activar CIQUAL por defecto.** Exploratorio: con factores de energía comunes la diferencia de A baja a +0,7 % → T52
   - [ ] Segunda referencia española (Odimet u otra) si hay acceso
 - [x] T44 Edición manual del menú con reoptimización del resto (ADR-0013): fijar, quitar, cambiar; estable (premia mantener alimentos y gramos); app, `diet.reoptimize` y `nutriuax-cli reoptimizar`
 - [ ] T41 Revisión clínica de perfiles y vademécum (cuando haya dietista)
-- [ ] T45 Recetario a unas 200 recetas con editor
+- [x] T45 Recetario de 205 recetas con editor
   - [x] Lote 1: `data/recetas_ampliadas.json` con **109** recetas (33 base + 76 españolas, cobertura 100 %) y editor `receta calcular` / `recipe.calculate` (ADR-0011)
   - [x] Lote 2: **205** recetas (96 más, cobertura 100 %) y fallos de equivalencias de la v1.0 corregidos con tests (aguacate, queso fresco, atún en lata, habas, hígado, cardo, arándanos)
 - [x] T46 Documentos para el participante (ADR-0012): menú con medidas caseras, compra en crudo por secciones, cambios equivalentes (seguros en planes renales), pautas por fármaco en lenguaje llano; MD, HTML A4, DOCX/PDF
+- [ ] T54 Llevar a la app (Streamlit) lo nuevo de la v1.1: elegir catálogo (base/ampliado), recetario ampliado en el modo hogar y descarga de los documentos para el participante
 - [ ] T47–T48 Interfaz e instalación (solo si el uso lo pide)
 - [ ] T51 Decidir si los aminoácidos esenciales (sobre todo lisina en ERC) pasan a mínimo duro o con más peso: con el catálogo ampliado el menú ERC puede quedar un día ~9 % por debajo de lisina (objetivo blando). Cambiarlo altera los menús de la v1.0 y obliga a recongelar la regresión T19 → decisión del responsable del estudio
 - [ ] T52 Energía con un mismo convenio para todas las capas (p. ej. factores UE 1169/2011 desde los macros), a la vista del exploratorio de T35; cambia la v1.0 → decisión del responsable del estudio
