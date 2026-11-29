@@ -23,3 +23,7 @@
   capa activa: 100 % de alimentos con valores CIQUAL, energía y potasio casi iguales y sodio un 30 % mayor.
 - Consecuencias: el criterio de la fase 1 se cumple. Antes de activar la capa por defecto: T35 y la revisión por una
   dietista de las filas `claude-provisional`.
+- Actualización (29-11-2026, T37 lote 1b): emparejamiento ampliado al catálogo `ampliado`: **200 de 225** alimentos,
+  25 pendientes con su motivo (preparación distinta, solo en crudo, valor dudoso o sin equivalente). `proponer` usa
+  ahora la descripción USDA del NDB como texto de búsqueda. Con el ampliado y la capa activa, el 91-94 % de los
+  alimentos de los menús ERC, mediterráneo y BCAA de 7 días toma valores de CIQUAL.

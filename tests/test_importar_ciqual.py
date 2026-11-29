@@ -99,3 +99,11 @@ def test_macros_en_bloque_y_confianza_modal():
     assert k.loc["leche_entera", "sodio"] == 40  # los minerales van uno a uno
     assert k.loc["garbanzos", c.MACROS].notna().all()
     assert ic.leer(FIX).loc[19024, "confianza"] == "A"
+
+
+def test_la_busqueda_usa_la_descripcion_fdc_del_ndb():
+    cat = pd.DataFrame({"id": ["leche_desnatada", "sin_ndb"], "ndb": ["01085", None],
+                        "busqueda_fdc": ["01085", "chickpeas cooked"]})
+    out = ic.con_descripcion_fdc(cat)
+    assert out.loc[0, "busqueda_fdc"].startswith("Milk, nonfat")
+    assert out.loc[1, "busqueda_fdc"] == "chickpeas cooked"

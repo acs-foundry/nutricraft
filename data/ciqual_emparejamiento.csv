@@ -68,3 +68,159 @@ proteina_suero,,pendiente,sin aislado de suero en CIQUAL
 miel,31008,claude-provisional,
 mermelada,31006,claude-provisional,media de mermeladas no reducidas en azúcar
 chocolate_negro,31074,claude-provisional,70 % cacao
+leche_desnatada,19051,claude-provisional,
+yogur_desnatado,19594,claude-provisional,
+kefir,19865,claude-provisional,kéfir de leche entera (FDC: bajo en grasa)
+bebida_soja,18900,claude-provisional,sin enriquecer
+batido_cacao,,pendiente,sin leche con cacao en CIQUAL
+queso_semicurado,12726,claude-provisional,cheddar (igual que en FDC)
+queso_mozzarella,19590,claude-provisional,
+queso_parmesano,12120,claude-provisional,
+queso_cabra,12810,claude-provisional,semiseco
+queso_untar,,pendiente,sin queso crema para untar tipo Philadelphia
+huevo_frito,,pendiente,CIQUAL solo sin grasa añadida (FDC: frito con grasa)
+tortilla_francesa,22500,claude-provisional,
+huevo_poche,22011,claude-provisional,
+pollo_muslo,36006,claude-provisional,contramuslo y muslo sin piel asados
+pollo_asado,,pendiente,CIQUAL sin carne de pollo asada sin piel (solo con piel)
+pavo_muslo,36302,claude-provisional,carne de pavo asada (sin distinguir muslo)
+pato,36202,claude-provisional,
+conejo_asado,34002,claude-provisional,
+ternera_filete,6110,claude-provisional,
+ternera_picada,6259,claude-provisional,
+hamburguesa_ternera,6259,claude-provisional,picada cocinada (media)
+solomillo_cerdo,28202,claude-provisional,
+chuleta_cerdo,28101,claude-provisional,
+cordero_pierna,21503,claude-provisional,
+higado_ternera,40107,claude-provisional,hígado de ternera lechal cocinado
+ternera_guisada,6271,claude-provisional,
+jamon_cocido,28910,claude-provisional,calidad «choice» (FDC: regular 11 % grasa)
+pavo_fiambre,28964,claude-provisional,
+chorizo,30316,claude-provisional,embutido curado de cerdo con pimentón (más cercano al chorizo que el pepperoni de FDC)
+salchichon,30351,claude-provisional,
+lomo_embuchado,,pendiente,sin lomo curado en CIQUAL
+mortadela,30790,claude-provisional,
+salchicha,30134,claude-provisional,
+bacon,,pendiente,CIQUAL solo bacon magro sin cocinar
+morcilla,8703,claude-provisional,
+lubina,,pendiente,sin lubina en CIQUAL
+dorada,27031,claude-provisional,dorada real asada (mejor que el scup de FDC)
+lenguado,26060,claude-provisional,
+rape,26081,claude-provisional,
+mero,,pendiente,CIQUAL solo en crudo
+abadejo,26126,claude-provisional,
+caballa,26019,claude-provisional,
+trucha,27014,claude-provisional,
+boqueron,26079,claude-provisional,
+anchoas_lata,26177,claude-provisional,
+atun_fresco,26041,claude-provisional,
+bonito,26077,claude-provisional,bonito del norte = albacora (FDC: listado)
+pez_espada,,pendiente,el asado de CIQUAL triplica la grasa del crudo: valor dudoso
+salmon_ahumado,26037,claude-provisional,
+atun_aceite,26180,claude-provisional,
+calamar,10001,claude-provisional,
+pulpo,10079,claude-provisional,
+sepia,,pendiente,CIQUAL solo en crudo
+almejas,10027,claude-provisional,
+langostinos,10007,claude-provisional,
+surimi,26046,claude-provisional,
+alubia_roja,20503,claude-provisional,
+habas,20500,claude-provisional,
+guisantes,20037,claude-provisional,
+lentejas_rojas,20535,claude-provisional,en crudo como en FDC
+hummus,25621,claude-provisional,
+edamame,,pendiente,sin edamame en CIQUAL
+soja_cocida,,pendiente,CIQUAL solo grano seco
+tempeh,20917,claude-provisional,
+soja_texturizada,,pendiente,CIQUAL solo rehidratada (FDC: seca)
+fideos,9811,claude-provisional,pasta de sémola cocida (FDC: fideos de huevo)
+arroz_basmati,9105,claude-provisional,
+bulgur,9691,claude-provisional,
+maiz_dulce,20049,claude-provisional,mazorca cocida
+trigo_sarraceno,,pendiente,CIQUAL sin trigo sarraceno cocido
+pan_molde,7200,claude-provisional,
+pan_molde_integral,7111,claude-provisional,
+pan_centeno,7125,claude-provisional,pan de centeno y trigo
+pan_tostado,7300,claude-provisional,
+tortitas_arroz,7352,claude-provisional,pan de arroz inflado integral
+copos_maiz,32014,claude-provisional,sin enriquecer
+muesli,,pendiente,granola en FDC frente a muesli en CIQUAL: no son lo mismo
+salvado_avena,9640,claude-provisional,
+patata_asada,4002,claude-provisional,
+patatas_fritas,4030,claude-provisional,congeladas al horno
+pure_patata,4018,claude-provisional,con leche y mantequilla sin sal (FDC: con sal)
+acelgas,20301,claude-provisional,
+alcachofa,20000,claude-provisional,
+esparragos,20299,claude-provisional,
+puerro,20327,claude-provisional,
+repollo,20308,claude-provisional,
+coles_bruselas,20309,claude-provisional,
+calabaza,20096,claude-provisional,
+remolacha,20003,claude-provisional,
+pimiento_verde,20085,claude-provisional,
+setas,20114,claude-provisional,
+tomate_triturado,20137,claude-provisional,
+nabo,20321,claude-provisional,
+verduras_menestra,,pendiente,sin menestra cocida en CIQUAL
+pepino,20019,claude-provisional,
+rucula,20217,claude-provisional,
+canonigos,20099,claude-provisional,canónigos (FDC: lechuga de hoja verde)
+endibia,20026,claude-provisional,
+lombarda,20014,claude-provisional,
+apio,20023,claude-provisional,
+zanahoria_rallada,20009,claude-provisional,
+ajo,11000,claude-provisional,
+rabanos,20045,claude-provisional,
+mandarina,13024,claude-provisional,
+melon,13742,claude-provisional,
+cerezas,13008,claude-provisional,
+albaricoque,13000,claude-provisional,
+ciruela,13100,claude-provisional,
+nectarina,13399,claude-provisional,
+mango,13025,claude-provisional,
+higos,13012,claude-provisional,
+granada,13018,claude-provisional,
+arandanos,13028,claude-provisional,
+frambuesas,13015,claude-provisional,
+caqui,13066,claude-provisional,
+chirimoya,13056,claude-provisional,
+papaya,13035,claude-provisional,
+limon,2007,claude-provisional,
+zumo_naranja,2013,claude-provisional,
+compota_manzana,13151,claude-provisional,reducida en azúcar (FDC: sin azúcar)
+pasas,13046,claude-provisional,
+datiles,13011,claude-provisional,
+orejones,13001,claude-provisional,
+ciruelas_pasas,13042,claude-provisional,
+higos_secos,13013,claude-provisional,
+avellanas,15033,claude-provisional,
+pistachos,15044,claude-provisional,
+anacardos,15055,claude-provisional,
+pinones,15025,claude-provisional,
+pipas_girasol,15011,claude-provisional,
+pipas_calabaza,15064,claude-provisional,
+chia,15047,claude-provisional,
+lino,15034,claude-provisional,
+sesamo,15010,claude-provisional,
+crema_cacahuete,,pendiente,CIQUAL con sal (426 mg Na) y FDC sin sal
+almendras_tostadas,,pendiente,CIQUAL solo tostadas con sal
+aceite_girasol,17440,claude-provisional,
+mantequilla,16400,claude-provisional,
+margarina,,pendiente,CIQUAL solo grasa vegetal para freír
+mayonesa,11054,claude-provisional,
+nata_cocinar,19436,claude-provisional,nata ligera 12-20 % (más cercana a la nata para cocinar española que la de FDC)
+azucar_blanco,31016,claude-provisional,
+galletas_maria,24001,claude-provisional,galleta sencilla
+galletas_integrales,7349,claude-provisional,
+magdalena,24632,claude-provisional,magdalena tipo madeleine (mejor que el muffin de FDC)
+croissant,7619,claude-provisional,
+bizcocho,23082,claude-provisional,
+donut,23880,claude-provisional,
+chocolate_leche,31004,claude-provisional,
+cacao_soluble,18101,claude-provisional,
+natillas,19684,claude-provisional,natillas de huevo
+flan,19674,claude-provisional,
+helado,,pendiente,sin helado de vainilla sencillo en CIQUAL
+arroz_leche,39212,claude-provisional,
+proteina_soja,20903,claude-provisional,
+gelatina,11007,claude-provisional,

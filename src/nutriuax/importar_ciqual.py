@@ -161,6 +161,21 @@ def proponer(tabla: pd.DataFrame, catalogo: pd.DataFrame, n: int = 3) -> pd.Data
     return pd.DataFrame(filas)
 
 
+def con_descripcion_fdc(catalogo: pd.DataFrame, data_dir: Path | None = None) -> pd.DataFrame:
+    """Usa como texto de búsqueda la descripción USDA del NDB, que es la referencia del alimento; sin NDB conocido,
+    se queda la búsqueda que hubiera."""
+    from .base_fdc import cargar_completa
+
+    full = cargar_completa(data_dir)
+    if full is None or "ndb" not in catalogo.columns:
+        return catalogo
+    desc = full.set_index("ndb")["descripcion"]
+    out = catalogo.copy()
+    con_ndb = out["ndb"].isin(desc.index)
+    out.loc[con_ndb, "busqueda_fdc"] = out.loc[con_ndb, "ndb"].map(desc)
+    return out
+
+
 def capa(tabla: pd.DataFrame, emparejamiento: pd.DataFrame) -> pd.DataFrame:
     """Filas de la capa `ciqual` para los emparejamientos revisados (dietista o claude-provisional)."""
     emp = emparejamiento.copy()
@@ -209,7 +224,7 @@ def main(argv: list[str] | None = None) -> None:
     a = ap.parse_args(argv)
     tabla = leer(a.ciqual)
     if a.orden == "proponer":
-        proponer(tabla, pd.read_csv(a.catalogo, dtype=str), n=a.n).to_csv(a.salida, index=False)
+        proponer(tabla, con_descripcion_fdc(pd.read_csv(a.catalogo, dtype=str)), n=a.n).to_csv(a.salida, index=False)
         print(f"candidatos en {a.salida}")
     else:
         filas = capa(tabla, pd.read_csv(a.emparejamiento, dtype={"alim_code": "Int64"}, keep_default_na=False))

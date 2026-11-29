@@ -1,25 +1,25 @@
 id,busqueda_fdc,rango,alim_code,nombre_en,nombre_fr,puntuacion,confianza
-leche_entera,"Milk, whole, 3.25%",1,19010,"Milk, whole, raw","Lait entier, cru",1.3,D
-leche_entera,"Milk, whole, 3.25%",2,19016,"Milk, whole (average)",Lait entier (aliment moyen),1.3,D
-leche_entera,"Milk, whole, 3.25%",3,19021,"Milk powder, whole","Lait en poudre, entier",0.9667,D
-leche_semi,"Milk, reduced fat",1,19038,"Milk, 1,2% fat, UHT, fortified with vitamins","Lait à 1,2% MG, UHT, enrichi en vitamines",0.7,A
-leche_semi,"Milk, reduced fat",2,19039,"Milk, fat content unknown, UHT (average)","Lait, sans précision sur la teneur en matière grasse, UHT (aliment moyen)",0.6333,D
-leche_semi,"Milk, reduced fat",3,19060,"Milk, semi-skimmed, UHT, reduced lactose","Lait demi-écrémé (ou à teneur en matière grasse légèrement inférieure), UHT,  à teneur réduite en lactose",0.5857,A
+leche_entera,"Milk, whole, 3.25% milkfat, with added vitamin D",1,19010,"Milk, whole, raw","Lait entier, cru",0.8,D
+leche_entera,"Milk, whole, 3.25% milkfat, with added vitamin D",2,19016,"Milk, whole (average)",Lait entier (aliment moyen),0.8,D
+leche_entera,"Milk, whole, 3.25% milkfat, with added vitamin D",3,19021,"Milk powder, whole","Lait en poudre, entier",0.7,D
+leche_semi,"Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",1,19038,"Milk, 1,2% fat, UHT, fortified with vitamins","Lait à 1,2% MG, UHT, enrichi en vitamines",0.7286,A
+leche_semi,"Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",2,19037,"Milk,  semi-skimmed, UHT, fortified with vitamin D","Lait demi-écrémé, UHT, enrichi en vitamine D",0.5222,A
+leche_semi,"Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",3,19039,"Milk, fat content unknown, UHT (average)","Lait, sans précision sur la teneur en matière grasse, UHT (aliment moyen)",0.5222,D
 yogur_natural,"Yogurt, plain, whole milk",1,19556,"Yogurt, goat's milk, plain","Yaourt au lait de chèvre, nature",0.9,A
 yogur_natural,"Yogurt, plain, whole milk",2,19593,"Yogurt or fermented milk, plain","Yaourt ou lait fermenté, nature",0.9,A
 yogur_natural,"Yogurt, plain, whole milk",3,19594,"Yogurt or fermented milk, plain, 0% fat","Yaourt ou lait fermenté, nature, 0% MG",0.8,A
-yogur_griego,"Yogurt, Greek, plain, whole milk",1,19556,"Yogurt, goat's milk, plain","Yaourt au lait de chèvre, nature",0.8,A
-yogur_griego,"Yogurt, Greek, plain, whole milk",2,19593,"Yogurt or fermented milk, plain","Yaourt ou lait fermenté, nature",0.8,A
-yogur_griego,"Yogurt, Greek, plain, whole milk",3,19860,"Yogurt, Greek-style, plain",Yaourt à la grecque nature,0.8,A
+yogur_griego,"Yogurt, Greek, plain, lowfat",1,19860,"Yogurt, Greek-style, plain",Yaourt à la grecque nature,0.9,A
+yogur_griego,"Yogurt, Greek, plain, lowfat",2,19556,"Yogurt, goat's milk, plain","Yaourt au lait de chèvre, nature",0.6333,A
+yogur_griego,"Yogurt, Greek, plain, lowfat",3,19593,"Yogurt or fermented milk, plain","Yaourt ou lait fermenté, nature",0.6333,A
 queso_fresco,"Cheese, fresh, queso fresco",1,12999,Cheese (average),Fromage (aliment moyen),0.6333,D
 queso_fresco,"Cheese, fresh, queso fresco",2,25020,Cheese soufflé,Soufflé au fromage,0.55,D
 queso_fresco,"Cheese, fresh, queso fresco",3,12805,"Cheese, fresh, from goat's milk,","Fromage de chèvre frais, type palet, crottin ou bûchette",0.4667,A
-queso_curado,"Cheese, manchego",1,12999,Cheese (average),Fromage (aliment moyen),0.8,D
-queso_curado,"Cheese, manchego",2,25020,Cheese soufflé,Soufflé au fromage,0.6333,D
-queso_curado,"Cheese, manchego",3,12805,"Cheese, fresh, from goat's milk,","Fromage de chèvre frais, type palet, crottin ou bûchette",0.5,A
-requeson,"Cheese, cottage, lowfat",1,12999,Cheese (average),Fromage (aliment moyen),0.6333,D
-requeson,"Cheese, cottage, lowfat",2,25020,Cheese soufflé,Soufflé au fromage,0.55,D
-requeson,"Cheese, cottage, lowfat",3,12805,"Cheese, fresh, from goat's milk,","Fromage de chèvre frais, type palet, crottin ou bûchette",0.4667,A
+queso_curado,"Cheese, romano",1,12999,Cheese (average),Fromage (aliment moyen),0.8,D
+queso_curado,"Cheese, romano",2,25020,Cheese soufflé,Soufflé au fromage,0.6333,D
+queso_curado,"Cheese, romano",3,12805,"Cheese, fresh, from goat's milk,","Fromage de chèvre frais, type palet, crottin ou bûchette",0.5,A
+requeson,"Cheese, cottage, lowfat, 2% milkfat",1,12999,Cheese (average),Fromage (aliment moyen),0.55,D
+requeson,"Cheese, cottage, lowfat, 2% milkfat",2,25020,Cheese soufflé,Soufflé au fromage,0.5,D
+requeson,"Cheese, cottage, lowfat, 2% milkfat",3,12805,"Cheese, fresh, from goat's milk,","Fromage de chèvre frais, type palet, crottin ou bûchette",0.4429,A
 huevo,"Egg, whole, cooked, hard-boiled",1,22010,"Egg, hard-boiled",Oeuf dur,1.2167,A
 huevo,"Egg, whole, cooked, hard-boiled",2,22011,"Egg, poached",Oeuf poché,0.8833,D
 huevo,"Egg, whole, cooked, hard-boiled",3,22008,"Egg white, cooked","Oeuf, blanc (blanc d'oeuf), cuit",0.8,D
@@ -29,39 +29,39 @@ clara_huevo,"Egg, white, raw, fresh",3,22004,"Egg white, powder","Oeuf, blanc (b
 pollo_pechuga,"Chicken, broilers or fryers, breast, meat only, cooked, roasted",1,36032,"Chicken, breast, meat and skin, roasted/baked","Poulet, poitrine, viande et peau rôties/cuites au four",1.55,B
 pollo_pechuga,"Chicken, broilers or fryers, breast, meat only, cooked, roasted",2,36018,"Chicken, breast, without skin, grilled/pan-fried","Poulet, filet sans peau grillé/poêlé",1.2167,A
 pollo_pechuga,"Chicken, broilers or fryers, breast, meat only, cooked, roasted",3,36005,"Chicken, meat and skin, roasted/baked","Poulet, viande et peau rôties/cuites au four",1.05,A
-pavo_pechuga,"Turkey, breast, meat only, cooked, roasted",1,36302,"Turkey, meat, roasted/baked","Dinde, viande rôtie/cuite au four",1.05,C
-pavo_pechuga,"Turkey, breast, meat only, cooked, roasted",2,36308,"Turkey, escalope, roasted/baked","Dinde, escalope rôtie/cuite au four",0.8833,B
-pavo_pechuga,"Turkey, breast, meat only, cooked, roasted",3,36306,"Turkey, escalope, grilled/pan-fried","Dinde, escalope grillée/poêlée",0.8,A
-ternera_magra,"Beef, round, lean only, cooked, grilled",1,6101,"Beef, braised",Boeuf braisé,1.55,D
-ternera_magra,"Beef, round, lean only, cooked, grilled",2,6104,"Beef, round, cooked","Boeuf, gîte à la noix cuit",1.55,D
-ternera_magra,"Beef, round, lean only, cooked, grilled",3,6141,"Beef, cheek, braised or boiled","Boeuf, joue, braisée ou bouillie/cuite à l'eau",1.05,A
-lomo_cerdo,"Pork, fresh, loin, lean only, cooked, broiled",1,28451,"Pork, loin, roasted/baked","Porc, échine rôtie/cuite au four",1.55,C
-lomo_cerdo,"Pork, fresh, loin, lean only, cooked, broiled",2,28205,"Pork, meat, cooked (average)","Porc, viande, cuite (aliment moyen)",1.05,D
-lomo_cerdo,"Pork, fresh, loin, lean only, cooked, broiled",3,28010,"Pork, shoulder, cooked","Porc, épaule cuite",0.8833,A
+pavo_pechuga,"Turkey, whole, breast, meat only, cooked, roasted",1,36302,"Turkey, meat, roasted/baked","Dinde, viande rôtie/cuite au four",0.8833,C
+pavo_pechuga,"Turkey, whole, breast, meat only, cooked, roasted",2,36308,"Turkey, escalope, roasted/baked","Dinde, escalope rôtie/cuite au four",0.8,B
+pavo_pechuga,"Turkey, whole, breast, meat only, cooked, roasted",3,36306,"Turkey, escalope, grilled/pan-fried","Dinde, escalope grillée/poêlée",0.75,A
+ternera_magra,"Beef, round, top round steak, boneless, separable lean only, trimmed to 0"" fat, choice, cooked, grilled",1,6251,"Beef, minced steak, 5% fat, cooked","Boeuf, steak haché 5% MG cuit",0.85,C
+ternera_magra,"Beef, round, top round steak, boneless, separable lean only, trimmed to 0"" fat, choice, cooked, grilled",2,6253,"Beef, minced steak, 10% fat, cooked","Boeuf, steak haché 10% MG cuit",0.85,C
+ternera_magra,"Beef, round, top round steak, boneless, separable lean only, trimmed to 0"" fat, choice, cooked, grilled",3,6255,"Beef, minced steak, 15% fat, cooked","Boeuf, steak haché 15% MG cuit",0.85,C
+lomo_cerdo,"Pork, fresh, loin, whole, separable lean only, cooked, broiled",1,28451,"Pork, loin, roasted/baked","Porc, échine rôtie/cuite au four",1.05,C
+lomo_cerdo,"Pork, fresh, loin, whole, separable lean only, cooked, broiled",2,28205,"Pork, meat, cooked (average)","Porc, viande, cuite (aliment moyen)",0.8,D
+lomo_cerdo,"Pork, fresh, loin, whole, separable lean only, cooked, broiled",3,28010,"Pork, shoulder, cooked","Porc, épaule cuite",0.75,A
 conejo,"Game meat, rabbit, domesticated, composite of cuts, cooked, roasted",1,14008,"Game, cooked (average)","Gibier à poil, cuit (aliment moyen)",0.8833,D
 conejo,"Game meat, rabbit, domesticated, composite of cuts, cooked, roasted",2,34000,"Rabbit, meat, braised","Lapin, viande braisée",0.5833,C
 conejo,"Game meat, rabbit, domesticated, composite of cuts, cooked, roasted",3,34002,"Rabbit, meat, cooked","Lapin, viande cuite",0.5833,A
-jamon_serrano,"Ham, cured, dry",1,28812,Dry-cured ham,Jambon sec,1.25,A
-jamon_serrano,"Ham, cured, dry",2,28917,"Round of ham, cooked",Rond de jambon cuit,1.05,D
-jamon_serrano,"Ham, cured, dry",3,28800,Cured ham,Jambon cru,1.0,A
-merluza,"Fish, hake, cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),1.05,D
-merluza,"Fish, hake, cooked, dry heat",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.8,A
-merluza,"Fish, hake, cooked, dry heat",3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.7167,A
+jamon_serrano,"Pork, cured, ham, whole, separable lean only, unheated",1,28460,"Pork, ham escalope, raw","Porc, escalope de jambon crue",0.5857,A
+jamon_serrano,"Pork, cured, ham, whole, separable lean only, unheated",2,28461,"Pork, ham escalope, cooked","Porc, escalope de jambon cuite",0.5857,A
+jamon_serrano,"Pork, cured, ham, whole, separable lean only, unheated",3,8429,Pork ham with parsley and jelly,Jambon persillé en gelée,0.55,A
+merluza,"Fish, cusk, cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),1.05,D
+merluza,"Fish, cusk, cooked, dry heat",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.8,A
+merluza,"Fish, cusk, cooked, dry heat",3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.7167,A
 salmon,"Fish, salmon, Atlantic, farmed, cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8,D
 salmon,"Fish, salmon, Atlantic, farmed, cooked, dry heat",2,26230,"Salmon, farmed, roasted/baked","Saumon, élevage, rôti/cuit au four",0.75,C
 salmon,"Fish, salmon, Atlantic, farmed, cooked, dry heat",3,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.7167,A
-sardinas,"Fish, sardine, Atlantic, cooked",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8833,D
-sardinas,"Fish, sardine, Atlantic, cooked",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.75,A
-sardinas,"Fish, sardine, Atlantic, cooked",3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.6929,A
-atun_lata,"Fish, tuna, light, canned in water, drained solids",1,8932,"Fish quenelle, with sauce, canned","Quenelle de poisson en sauce, appertisée",0.5857,A
-atun_lata,"Fish, tuna, light, canned in water, drained solids",2,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.5,D
-atun_lata,"Fish, tuna, light, canned in water, drained solids",3,8933,"Fish quenelle, raw","Quenelle de poisson, à cuire",0.4667,D
+sardinas,"Fish, sardine, Atlantic, canned in oil, drained solids with bone",1,8932,"Fish quenelle, with sauce, canned","Quenelle de poisson en sauce, appertisée",0.55,A
+sardinas,"Fish, sardine, Atlantic, canned in oil, drained solids with bone",2,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.4667,D
+sardinas,"Fish, sardine, Atlantic, canned in oil, drained solids with bone",3,8933,"Fish quenelle, raw","Quenelle de poisson, à cuire",0.4429,D
+atun_lata,"Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",1,8932,"Fish quenelle, with sauce, canned","Quenelle de poisson en sauce, appertisée",0.4818,A
+atun_lata,"Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",2,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.4111,D
+atun_lata,"Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",3,8933,"Fish quenelle, raw","Quenelle de poisson, à cuire",0.4,D
 bacalao,"Fish, cod, Atlantic, cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8833,D
 bacalao,"Fish, cod, Atlantic, cooked, dry heat",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.75,A
 bacalao,"Fish, cod, Atlantic, cooked, dry heat",3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.6929,A
-gambas,"Crustaceans, shrimp, cooked",1,10043,Crustacean or mollusc (average),Fruits de mer (aliment moyen),0.6333,D
-gambas,"Crustaceans, shrimp, cooked",2,10006,"Grey shrimp, boiled","Crevette grise, cuite",0.5833,A
-gambas,"Crustaceans, shrimp, cooked",3,10007,"Shrimp or prawn, boiled","Crevette, cuite",0.5833,A
+gambas,"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",1,10043,Crustacean or mollusc (average),Fruits de mer (aliment moyen),0.3909,D
+gambas,"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",2,20271,"Mixed diced vegetables, pre-cooked, to be recooked, frozen","Macédoine de légumes, précuite, à finir de cuire, surgelée",0.375,C
+gambas,"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",3,10006,"Grey shrimp, boiled","Crevette grise, cuite",0.3409,A
 mejillones,"Mollusks, mussel, blue, cooked, moist heat",1,10013,"Mussel, boiled/cooked in water","Moule, bouillie/cuite à l'eau",0.5,A
 mejillones,"Mollusks, mussel, blue, cooked, moist heat",2,4002,"Potato, peeled, roasted/baked","Pomme de terre, sans peau, rôtie/cuite au four",0.25,B
 mejillones,"Mollusks, mussel, blue, cooked, moist heat",3,4003,"Potato, boiled/cooked in water","Pomme de terre, bouillie/cuite à l'eau",0.25,A
@@ -74,24 +74,24 @@ garbanzos,"Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled
 alubias,"Beans, white, mature seeds, cooked, boiled, without salt",1,6584,"Meat, white, cooked (average)","Viande blanche, cuite (aliment moyen)",0.75,D
 alubias,"Beans, white, mature seeds, cooked, boiled, without salt",2,5215,"Wine, white, dry",Vin blanc sec,0.5833,A
 alubias,"Beans, white, mature seeds, cooked, boiled, without salt",3,20030,"French bean, cooked","Haricot vert, cuit",0.5833,A
-tofu,"Tofu, firm, prepared with calcium sulfate",1,20904,"Tofu, plain, prepacked","Tofu nature, préemballé",0.4667,A
-tofu,"Tofu, firm, prepared with calcium sulfate",2,20906,"Tofu, silky, prepacked","Tofu soyeux, préemballé",0.4667,A
-tofu,"Tofu, firm, prepared with calcium sulfate",3,20912,"Tofu, smoked, prepacked","Tofu fumé, préemballé",0.4667,A
+tofu,"Tofu, raw, firm, prepared with calcium sulfate",1,20904,"Tofu, plain, prepacked","Tofu nature, préemballé",0.4667,A
+tofu,"Tofu, raw, firm, prepared with calcium sulfate",2,20906,"Tofu, silky, prepacked","Tofu soyeux, préemballé",0.4667,A
+tofu,"Tofu, raw, firm, prepared with calcium sulfate",3,20912,"Tofu, smoked, prepacked","Tofu fumé, préemballé",0.4667,A
 arroz_blanco,"Rice, white, long-grain, regular, enriched, cooked",1,9104,"Rice, white, cooked, no added salt","Riz blanc, cuit, sans sel ajouté",0.95,A
 arroz_blanco,"Rice, white, long-grain, regular, enriched, cooked",2,9105,"Rice, white, parboiled, cooked, no added salt","Riz blanc étuvé, cuit, sans sel ajouté",0.8833,A
 arroz_blanco,"Rice, white, long-grain, regular, enriched, cooked",3,9107,"Rice, white, pre-cooked or instant, cooked, no added salt","Riz blanc, précuit, cuit, sans sel ajouté",0.8357,D
-arroz_integral,"Rice, brown, long-grain, cooked",1,9900,"Rice vermicelli, dry, raw","Vermicelles de riz sèches, crues",0.75,A
-arroz_integral,"Rice, brown, long-grain, cooked",2,9103,"Rice, wholegrain, cooked, no added salt","Riz complet, cuit, sans sel ajouté",0.7167,A
-arroz_integral,"Rice, brown, long-grain, cooked",3,9104,"Rice, white, cooked, no added salt","Riz blanc, cuit, sans sel ajouté",0.7167,A
+arroz_integral,"Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",1,9900,"Rice vermicelli, dry, raw","Vermicelles de riz sèches, crues",0.6611,A
+arroz_integral,"Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",2,9103,"Rice, wholegrain, cooked, no added salt","Riz complet, cuit, sans sel ajouté",0.65,A
+arroz_integral,"Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",3,9104,"Rice, white, cooked, no added salt","Riz blanc, cuit, sans sel ajouté",0.65,A
 pasta,"Pasta, cooked, enriched, without added salt",1,9810,"Pasta, dry, regular, raw","Pâtes sèches, standard, crues",1.55,C
 pasta,"Pasta, cooked, enriched, without added salt",2,9811,"Pasta, dry, regular, cooked, no added salt","Pâtes sèches, standard, cuites, sans sel ajouté",1.05,A
 pasta,"Pasta, cooked, enriched, without added salt",3,9821,"Pasta, dry, with egg, raw","Pâtes sèches, aux oeufs, crues",1.05,C
-pasta_integral,"Pasta, whole-wheat, cooked",1,9810,"Pasta, dry, regular, raw","Pâtes sèches, standard, crues",0.8833,C
-pasta_integral,"Pasta, whole-wheat, cooked",2,9811,"Pasta, dry, regular, cooked, no added salt","Pâtes sèches, standard, cuites, sans sel ajouté",0.8,A
-pasta_integral,"Pasta, whole-wheat, cooked",3,9821,"Pasta, dry, with egg, raw","Pâtes sèches, aux oeufs, crues",0.8,C
-pan_blanco,"Bread, french or vienna",1,7001,"Bread, French bread, baguette","Pain blanc (par ex. : baguette, boule…)",0.8,A
-pan_blanco,"Bread, french or vienna",2,7002,"Bread, French bread, with yeast",Pain au levain,0.8,D
-pan_blanco,"Bread, french or vienna",3,7004,"Bread, French bread, toasted","Pain blanc, passé au grille-pain",0.8,A
+pasta_integral,"Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",1,9810,"Pasta, dry, regular, raw","Pâtes sèches, standard, crues",0.6929,C
+pasta_integral,"Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",2,9811,"Pasta, dry, regular, cooked, no added salt","Pâtes sèches, standard, cuites, sans sel ajouté",0.675,A
+pasta_integral,"Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",3,9821,"Pasta, dry, with egg, raw","Pâtes sèches, aux oeufs, crues",0.675,C
+pan_blanco,"Bread, french or vienna (includes sourdough)",1,7001,"Bread, French bread, baguette","Pain blanc (par ex. : baguette, boule…)",0.7,A
+pan_blanco,"Bread, french or vienna (includes sourdough)",2,7002,"Bread, French bread, with yeast",Pain au levain,0.7,D
+pan_blanco,"Bread, french or vienna (includes sourdough)",3,7004,"Bread, French bread, toasted","Pain blanc, passé au grille-pain",0.7,A
 pan_integral,"Bread, whole-wheat, commercially prepared",1,7000,Bread (average),Pain (aliment moyen),0.55,D
 pan_integral,"Bread, whole-wheat, commercially prepared",2,7170,"Bread, panini",Pain panini,0.5,D
 pan_integral,"Bread, whole-wheat, commercially prepared",3,7180,"Bread, pita",Pain pita,0.5,A
@@ -146,9 +146,9 @@ coliflor,"Cauliflower, cooked, boiled, drained, without salt",3,20016,"Cauliflow
 champinon,"Mushrooms, white, raw",1,20010,"Mushroom, all types, raw","Champignon, tout type, cru",1.05,C
 champinon,"Mushrooms, white, raw",2,20011,"Mushroom, all types, canned, drained","Champignon, tout type, appertisé, égoutté",0.6333,C
 champinon,"Mushrooms, white, raw",3,9100,"Rice, white, raw","Riz blanc, cru",0.5833,C
-manzana,"Apples, raw, with skin",1,13039,"Apple, flesh and skin, raw","Pomme, chair et peau, crue",1.55,A
-manzana,"Apples, raw, with skin",2,13111,"Apple, dried","Pomme, sèche",1.55,C
-manzana,"Apples, raw, with skin",3,13396,"Apple, flesh without skin, raw (average)","Pomme, chair sans peau, crue (aliment moyen)",1.55,D
+manzana,"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",1,13039,"Apple, flesh and skin, raw","Pomme, chair et peau, crue",0.75,A
+manzana,"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",2,13111,"Apple, dried","Pomme, sèche",0.75,C
+manzana,"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",3,13396,"Apple, flesh without skin, raw (average)","Pomme, chair sans peau, crue (aliment moyen)",0.75,D
 naranja,"Oranges, raw, all commercial varieties",1,13034,"Orange, flesh without skin, without seeds, raw","Orange, chair sans peau, sans pépins, crue",1.55,A
 naranja,"Oranges, raw, all commercial varieties",2,2013,"Orange juice, fresh","Jus d'orange, frais",0.8,C
 naranja,"Oranges, raw, all commercial varieties",3,2375,Orange nectar,Nectar d'orange,0.8,A
@@ -167,9 +167,9 @@ kiwi,"Kiwifruit, green, raw",3,20163,"Green endive, raw","Chicorée verte, crue"
 melocoton,"Peaches, yellow, raw",1,13179,"Grapefruit, yellow, flesh without skin, without seeds, raw","Pomelo (dit Pamplemousse) jaune, chair sans peau, sans pépins, cru",0.5833,C
 melocoton,"Peaches, yellow, raw",2,20239,"Yellow onion, raw","Oignon jaune, cru",0.5833,A
 melocoton,"Peaches, yellow, raw",3,13148,"Nectarine, yellow, flesh and skin, pitted, raw","Nectarine ou brugnon, jaune, chair et peau, sans noyau, crue",0.5,A
-uvas,"Grapes, red or green (European type), raw",1,13045,"Grape, red, raw","Raisin noir, cru",1.05,D
-uvas,"Grapes, red or green (European type), raw",2,13621,"Grape, red, Muscat, raw","Raisin noir Muscat, cru",0.95,A
-uvas,"Grapes, red or green (European type), raw",3,13395,"Grape, raw (average)",Raisin cru (aliment moyen),0.8,D
+uvas,"Grapes, red or green (European type, such as Thompson seedless), raw",1,13045,"Grape, red, raw","Raisin noir, cru",0.8,D
+uvas,"Grapes, red or green (European type, such as Thompson seedless), raw",2,13621,"Grape, red, Muscat, raw","Raisin noir Muscat, cru",0.7722,A
+uvas,"Grapes, red or green (European type, such as Thompson seedless), raw",3,13395,"Grape, raw (average)",Raisin cru (aliment moyen),0.675,D
 sandia,"Watermelon, raw",1,13036,"Watermelon, flesh without skin, without seeds, raw","Pastèque, chair sans peau, sans pépins, crue",1.55,A
 sandia,"Watermelon, raw",2,13433,"Watermelon, flesh without skin, without seeds, raw, sampled in the island of La Martinique","Pastèque, chair sans peau, sans pépins, crue, prélevée à la Martinique",0.75,A
 sandia,"Watermelon, raw",3,4000,"Tapioca, raw","Tapioca ou perles du Japon, cru",0.25,C
@@ -191,9 +191,9 @@ cacahuetes,"Peanuts, all types, raw",3,15001,"Peanut, no added salt","Cacahuète
 aguacate,"Avocados, raw, all commercial varieties",1,13004,"Avocado, flesh without skin, pitted, raw","Avocat, chair sans peau, sans noyau, cru",1.05,A
 aguacate,"Avocados, raw, all commercial varieties",2,17100,Avocado oil,Huile d'avocat,0.8,C
 aguacate,"Avocados, raw, all commercial varieties",3,4000,"Tapioca, raw","Tapioca ou perles du Japon, cru",0.25,C
-aceitunas,"Olives, ripe, canned",1,13184,Olive (average),Olive (aliment moyen),0.6333,D
-aceitunas,"Olives, ripe, canned",2,13186,"Olives, black (average food)",Olive noire (aliment moyen),0.55,D
-aceitunas,"Olives, ripe, canned",3,13032,"Olive, black, in brine","Olive noire, en saumure, égouttée",0.5,A
+aceitunas,"Olives, ripe, canned (small-extra large)",1,17270,"Olive oil, extra virgin",Huile d'olive vierge extra,0.55,A
+aceitunas,"Olives, ripe, canned (small-extra large)",2,13184,Olive (average),Olive (aliment moyen),0.4667,D
+aceitunas,"Olives, ripe, canned (small-extra large)",3,13186,"Olives, black (average food)",Olive noire (aliment moyen),0.4429,D
 proteina_suero,"Beverages, Whey protein powder isolate",1,42501,Cocoa powder for baby beverage,Poudre cacaotée pour bébé,0.25,A
 proteina_suero,"Beverages, Whey protein powder isolate",2,18101,"Cocoa or chocolate powder, for beverages, with sugar(s)","Poudre cacaotée ou au chocolat pour boisson, sucrée",0.2222,A
 proteina_suero,"Beverages, Whey protein powder isolate",3,18168,"Cocoa or chocolate powder, for beverages, with sugar(s), fortified with vitamins","Poudre cacaotée ou au chocolat pour boisson, sucrée, enrichie en vitamines",0.2,A
@@ -206,471 +206,471 @@ mermelada,Jams and preserves,3,30993,"Jam, peach",Confiture de pêche (extra ou 
 chocolate_negro,"Chocolate, dark, 70-85% cacao solids",1,31120,"Chocolate, bar (average)","Chocolat, tablette (aliment moyen)",0.55,D
 chocolate_negro,"Chocolate, dark, 70-85% cacao solids",2,7733,"Chocolate croissant, prepacked","Pain au chocolat, préemballé",0.5,A
 chocolate_negro,"Chocolate, dark, 70-85% cacao solids",3,11300,"Chocolate sauce, prepacked","Sauce au chocolat, préemballée",0.5,A
-leche_desnatada,01085,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-leche_desnatada,01085,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-leche_desnatada,01085,3,1002,Gin,Gin,0.0,C
-yogur_desnatado,01118,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-yogur_desnatado,01118,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-yogur_desnatado,01118,3,1002,Gin,Gin,0.0,C
-kefir,kefir plain,1,8937,"Quenelle, plain, raw","Quenelle nature, à cuire",0.3333,A
-kefir,kefir plain,2,19865,Milk kefir,Kéfir de lait,0.3333,D
-kefir,kefir plain,3,28501,"Lardoons, plain, raw","Lardon nature, cru",0.3333,A
-bebida_soja,soymilk original unfortified,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-bebida_soja,soymilk original unfortified,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-bebida_soja,soymilk original unfortified,3,1002,Gin,Gin,0.0,C
-batido_cacao,01104,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-batido_cacao,01104,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-batido_cacao,01104,3,1002,Gin,Gin,0.0,C
-queso_semicurado,01009,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-queso_semicurado,01009,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-queso_semicurado,01009,3,1002,Gin,Gin,0.0,C
-queso_mozzarella,01026,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-queso_mozzarella,01026,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-queso_mozzarella,01026,3,1002,Gin,Gin,0.0,C
-queso_parmesano,01033,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-queso_parmesano,01033,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-queso_parmesano,01033,3,1002,Gin,Gin,0.0,C
-queso_cabra,cheese goat semisoft,1,12805,"Cheese, fresh, from goat's milk,","Fromage de chèvre frais, type palet, crottin ou bûchette",0.7,A
-queso_cabra,cheese goat semisoft,2,12807,"Cheese, from goat's milk, from raw milk",Sainte-Maure de Touraine (fromage de chèvre),0.7,A
-queso_cabra,cheese goat semisoft,3,12815,"Cheese, dry, from goat's milk",Fromage de chèvre sec,0.7,B
-queso_untar,cheese cream,1,12999,Cheese (average),Fromage (aliment moyen),0.8,D
-queso_untar,cheese cream,2,25020,Cheese soufflé,Soufflé au fromage,0.6333,D
-queso_untar,cheese cream,3,12805,"Cheese, fresh, from goat's milk,","Fromage de chèvre frais, type palet, crottin ou bûchette",0.5,A
-huevo_frito,01128,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-huevo_frito,01128,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-huevo_frito,01128,3,1002,Gin,Gin,0.0,C
-tortilla_francesa,01130,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-tortilla_francesa,01130,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-tortilla_francesa,01130,3,1002,Gin,Gin,0.0,C
-huevo_poche,01131,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-huevo_poche,01131,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-huevo_poche,01131,3,1002,Gin,Gin,0.0,C
-pollo_muslo,chicken broilers thigh meat only cooked roasted,1,36005,"Chicken, meat and skin, roasted/baked","Poulet, viande et peau rôties/cuites au four",1.05,A
-pollo_muslo,chicken broilers thigh meat only cooked roasted,2,36004,"Chicken, leg, meat and skin, roasted/baked","Poulet, cuisse, viande et peau rôtie/cuite au four",0.8833,A
-pollo_muslo,chicken broilers thigh meat only cooked roasted,3,36006,"Chicken leg, meat, roasted/baked","Poulet, cuisse, viande rôtie/cuite au four",0.8833,B
-pollo_asado,chicken broilers meat only cooked roasted,1,36005,"Chicken, meat and skin, roasted/baked","Poulet, viande et peau rôties/cuites au four",1.55,A
-pollo_asado,chicken broilers meat only cooked roasted,2,36004,"Chicken, leg, meat and skin, roasted/baked","Poulet, cuisse, viande et peau rôtie/cuite au four",1.05,A
-pollo_asado,chicken broilers meat only cooked roasted,3,36006,"Chicken leg, meat, roasted/baked","Poulet, cuisse, viande rôtie/cuite au four",1.05,B
-pavo_muslo,turkey dark meat cooked roasted,1,36302,"Turkey, meat, roasted/baked","Dinde, viande rôtie/cuite au four",1.05,C
-pavo_muslo,turkey dark meat cooked roasted,2,36308,"Turkey, escalope, roasted/baked","Dinde, escalope rôtie/cuite au four",0.8833,B
-pavo_muslo,turkey dark meat cooked roasted,3,36306,"Turkey, escalope, grilled/pan-fried","Dinde, escalope grillée/poêlée",0.8,A
-pato,duck domesticated meat only cooked roasted,1,36200,"Duck, meat and skin, roasted/baked","Canard, viande et peau rôties/cuites au four",1.05,C
-pato,duck domesticated meat only cooked roasted,2,36202,"Duck, meat, roasted/baked","Canard, viande rôtie/cuite au four",1.05,A
-pato,duck domesticated meat only cooked roasted,3,36205,"Duck, magret, grilled/pan-fried","Canard, magret grillé/poêlé",0.8,A
-conejo_asado,rabbit domesticated composite cooked roasted,1,34000,"Rabbit, meat, braised","Lapin, viande braisée",1.05,C
-conejo_asado,rabbit domesticated composite cooked roasted,2,34002,"Rabbit, meat, cooked","Lapin, viande cuite",1.05,A
-conejo_asado,rabbit domesticated composite cooked roasted,3,34004,"Rabbit, wild, meat, cooked","Lapin de garenne, viande cuite",0.8833,C
-ternera_filete,beef top sirloin steak lean cooked broiled,1,6105,"Beef, sirloin steak, roasted/baked","Boeuf, faux-filet rôti/cuit au four",1.3,A
-ternera_filete,beef top sirloin steak lean cooked broiled,2,6110,"Beef, sirloin steak, grilled/pan-fried","Boeuf, faux-filet grillé/poêlé",1.15,C
-ternera_filete,beef top sirloin steak lean cooked broiled,3,6200,"Beef, steak or beef steak, grilled/pan-fried","Boeuf, steak ou bifteck grillé/poêlé",0.95,A
-ternera_picada,beef ground 90% lean cooked pan-browned,1,6259,"Beef, ground, cooked (average)","Boeuf, steak haché, cuit (aliment moyen)",1.05,D
-ternera_picada,beef ground 90% lean cooked pan-browned,2,6161,"Beef, topside, grilled/pan-fried","Boeuf, tende de tranche grillée/poêlée",0.95,A
-ternera_picada,beef ground 90% lean cooked pan-browned,3,6200,"Beef, steak or beef steak, grilled/pan-fried","Boeuf, steak ou bifteck grillé/poêlé",0.95,A
-hamburguesa_ternera,beef ground 85% lean patty cooked broiled,1,6259,"Beef, ground, cooked (average)","Boeuf, steak haché, cuit (aliment moyen)",1.2167,D
-hamburguesa_ternera,beef ground 85% lean patty cooked broiled,2,6101,"Beef, braised",Boeuf braisé,0.8833,D
-hamburguesa_ternera,beef ground 85% lean patty cooked broiled,3,6104,"Beef, round, cooked","Boeuf, gîte à la noix cuit",0.8833,D
-solomillo_cerdo,pork fresh loin tenderloin lean cooked roasted,1,28451,"Pork, loin, roasted/baked","Porc, échine rôtie/cuite au four",1.2167,C
-solomillo_cerdo,pork fresh loin tenderloin lean cooked roasted,2,28202,"Pork, tenderloin roast, cooked","Porc, filet maigre, en rôti, cuit",1.05,B
-solomillo_cerdo,pork fresh loin tenderloin lean cooked roasted,3,28205,"Pork, meat, cooked (average)","Porc, viande, cuite (aliment moyen)",0.8833,D
-chuleta_cerdo,pork fresh loin chops lean cooked broiled,1,28451,"Pork, loin, roasted/baked","Porc, échine rôtie/cuite au four",1.2167,C
-chuleta_cerdo,pork fresh loin chops lean cooked broiled,2,28101,"Pork, chop, grilled/pan-fried","Porc, côte grillée/poêlée",1.05,A
-chuleta_cerdo,pork fresh loin chops lean cooked broiled,3,28205,"Pork, meat, cooked (average)","Porc, viande, cuite (aliment moyen)",0.8833,D
-cordero_pierna,lamb leg whole lean cooked roasted,1,21503,"Lamb, leg, roasted/baked","Agneau, gigot rôti/cuit au four",1.2167,A
-cordero_pierna,lamb leg whole lean cooked roasted,2,21519,"Lamb, leg, braised","Agneau, gigot braisé",1.2167,A
-cordero_pierna,lamb leg whole lean cooked roasted,3,21518,"Lamb, leg, grilled/pan-fried","Agneau, gigot grillé/poêlé",1.05,A
-higado_ternera,beef variety meats liver cooked pan-fried,1,6161,"Beef, topside, grilled/pan-fried","Boeuf, tende de tranche grillée/poêlée",1.05,A
-higado_ternera,beef variety meats liver cooked pan-fried,2,6200,"Beef, steak or beef steak, grilled/pan-fried","Boeuf, steak ou bifteck grillé/poêlé",1.05,A
-higado_ternera,beef variety meats liver cooked pan-fried,3,6100,"Beef, rib steak, lean, grilled/pan-fried","Boeuf, entrecôte, partie maigre grillée/poêlée",0.95,C
-ternera_guisada,beef chuck lean cooked braised,1,6271,"Beef, chuck, braised or boiled","Boeuf, paleron, braisé ou bouilli/cuit à l'eau",1.55,C
-ternera_guisada,beef chuck lean cooked braised,2,6101,"Beef, braised",Boeuf braisé,1.05,D
-ternera_guisada,beef chuck lean cooked braised,3,6104,"Beef, round, cooked","Boeuf, gîte à la noix cuit",1.05,D
-jamon_cocido,07029,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-jamon_cocido,07029,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-jamon_cocido,07029,3,1002,Gin,Gin,0.0,C
-pavo_fiambre,07046,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-pavo_fiambre,07046,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-pavo_fiambre,07046,3,1002,Gin,Gin,0.0,C
-chorizo,pepperoni beef and pork sliced,1,30052,"Sausage meat, pork and beef, raw",Farce porc et boeuf crue,0.4,D
-chorizo,pepperoni beef and pork sliced,2,30791,"Mortadella, pork and beef","Mortadelle, porc et boeuf",0.4,B
-chorizo,pepperoni beef and pork sliced,3,30153,"Merguez sausage, pork and beef, raw","Merguez, boeuf et porc, crue",0.3333,D
-salchichon,salami dry or hard pork,1,30351,"Salami, pure pork",Salami pur porc,0.8,A
-salchichon,salami dry or hard pork,2,30350,Salami,Salami,0.6333,A
-salchichon,salami dry or hard pork,3,28205,"Pork, meat, cooked (average)","Porc, viande, cuite (aliment moyen)",0.5833,D
-lomo_embuchado,canadian bacon,1,28727,"Bacon, back",Filet de bacon,0.3333,A
-lomo_embuchado,canadian bacon,2,10048,"American or Canadian sea scallop, without coral, raw","Pecten d'Amérique ou peigne du Canada, noix, crue",0.1667,D
-lomo_embuchado,canadian bacon,3,25220,"Sauerkraut, seasoned and cooked with bacon bits, without garnish, drained, cooked","Choucroute cuisinée aux lardons, sans garniture, égouttée, cuite",0.1667,A
-mortadela,bologna pork,1,28205,"Pork, meat, cooked (average)","Porc, viande, cuite (aliment moyen)",0.5,D
-mortadela,bologna pork,2,8000,Rillettes of pork,Rillettes traditionnelles de porc,0.3333,A
-mortadela,bologna pork,3,16530,"Pork fat, raw","Lard gras, cru",0.3333,C
-salchicha,frankfurter pork,1,30134,Frankfurter sausage,Saucisse de Francfort,0.6333,A
-salchicha,frankfurter pork,2,28205,"Pork, meat, cooked (average)","Porc, viande, cuite (aliment moyen)",0.5,D
-salchicha,frankfurter pork,3,8000,Rillettes of pork,Rillettes traditionnelles de porc,0.3333,A
-bacon,10860,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-bacon,10860,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-bacon,10860,3,1002,Gin,Gin,0.0,C
-morcilla,blood sausage,1,40600,"Blood, beef, raw","Sang, boeuf, cru",0.6333,D
-morcilla,blood sausage,2,2377,"Blood orange juice, pure juice","Jus d'orange sanguine, pur jus",0.5,A
-morcilla,blood sausage,3,30050,"Sausage meat, raw",Chair à saucisse crue,0.5,D
-lubina,fish sea bass mixed species cooked dry heat,1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.75,D
-lubina,fish sea bass mixed species cooked dry heat,2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.6929,A
-lubina,fish sea bass mixed species cooked dry heat,3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.6611,A
-dorada,fish scup cooked dry heat,1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),1.05,D
-dorada,fish scup cooked dry heat,2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.8,A
-dorada,fish scup cooked dry heat,3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.7167,A
-lenguado,fish flatfish flounder sole cooked dry heat,1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8,D
-lenguado,fish flatfish flounder sole cooked dry heat,2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.7167,A
-lenguado,fish flatfish flounder sole cooked dry heat,3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.675,A
-rape,fish monkfish cooked dry heat,1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),1.05,D
-rape,fish monkfish cooked dry heat,2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.8,A
-rape,fish monkfish cooked dry heat,3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.7167,A
-mero,fish grouper mixed species cooked dry heat,1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8,D
-mero,fish grouper mixed species cooked dry heat,2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.7167,A
-mero,fish grouper mixed species cooked dry heat,3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.675,A
-abadejo,15034,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-abadejo,15034,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-abadejo,15034,3,1002,Gin,Gin,0.0,C
-caballa,fish mackerel atlantic cooked dry heat,1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8833,D
-caballa,fish mackerel atlantic cooked dry heat,2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.75,A
-caballa,fish mackerel atlantic cooked dry heat,3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.6929,A
-trucha,fish trout rainbow farmed cooked dry heat,1,27014,"Rainbow trout, farmed, roasted/baked","Truite arc en ciel, élevage, rôtie/cuite au four",1.0,D
-trucha,fish trout rainbow farmed cooked dry heat,2,27015,"Rainbow trout, farmed, steamed","Truite arc en ciel, élevage, cuite à la vapeur",1.0,D
-trucha,fish trout rainbow farmed cooked dry heat,3,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8,D
-boqueron,fish anchovy european raw,1,8933,"Fish quenelle, raw","Quenelle de poisson, à cuire",0.8,D
-boqueron,fish anchovy european raw,2,26029,"Fish, breaded, frozen, raw","Poisson pané, surgelé, cru",0.75,D
-boqueron,fish anchovy european raw,3,26079,"Anchovy, raw","Anchois, cru",0.5833,D
-anchoas_lata,fish anchovy european canned in oil,1,8932,"Fish quenelle, with sauce, canned","Quenelle de poisson en sauce, appertisée",0.5857,A
-anchoas_lata,fish anchovy european canned in oil,2,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.5,D
-anchoas_lata,fish anchovy european canned in oil,3,8933,"Fish quenelle, raw","Quenelle de poisson, à cuire",0.4667,D
-atun_fresco,fish tuna fresh yellowfin cooked dry heat,1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8833,D
-atun_fresco,fish tuna fresh yellowfin cooked dry heat,2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.75,A
-atun_fresco,fish tuna fresh yellowfin cooked dry heat,3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.6929,A
-bonito,fish tuna skipjack fresh cooked dry heat,1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8833,D
-bonito,fish tuna skipjack fresh cooked dry heat,2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.75,A
-bonito,fish tuna skipjack fresh cooked dry heat,3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.6929,A
-pez_espada,fish swordfish cooked dry heat,1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),1.05,D
-pez_espada,fish swordfish cooked dry heat,2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.8,A
-pez_espada,fish swordfish cooked dry heat,3,26093,"Swordfish, roasted/baked","Espadon, rôti/cuit au four",0.75,D
-salmon_ahumado,fish salmon chinook smoked,1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.55,D
-salmon_ahumado,fish salmon chinook smoked,2,8933,"Fish quenelle, raw","Quenelle de poisson, à cuire",0.5,D
-salmon_ahumado,fish salmon chinook smoked,3,26037,"Salmon, smoked",Saumon fumé,0.5,A
-atun_aceite,15124,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-atun_aceite,15124,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-atun_aceite,15124,3,1002,Gin,Gin,0.0,C
-calamar,mollusks squid mixed species raw,1,10001,"Squid, raw","Calmar ou calamar ou encornet, cru",0.5,A
-calamar,mollusks squid mixed species raw,2,20101,"Mixed vegetables, frozen, raw","Légumes, mélange surgelé, crus",0.4167,D
-calamar,mollusks squid mixed species raw,3,20263,"Mixed vegetables for soups, frozen, raw","Légumes pour potages, surgelés, crus",0.375,C
-pulpo,mollusks octopus common cooked moist heat,1,10079,"Octopus, common, cooked","Poulpe, cuit",0.9167,C
-pulpo,mollusks octopus common cooked moist heat,2,26059,"Common sole, steamed","Sole, cuite à la vapeur",0.5,D
-pulpo,mollusks octopus common cooked moist heat,3,26060,"Common sole, roasted/baked","Sole, rôtie/cuite au four",0.5,D
-sepia,mollusks cuttlefish mixed species cooked moist heat,1,20497,"Mixed vegetables for couscous, cooked","Légumes pour couscous, cuits",0.3929,D
-sepia,mollusks cuttlefish mixed species cooked moist heat,2,13214,"Stewed fruits, no added sugars (pulp or mixed fruits,), prepacked (average)","Purée de fruits, tout type de fruits, type ""compote sans sucres ajoutés"", sans précision sur le rayon (aliment moyen)",0.3611,D
-sepia,mollusks cuttlefish mixed species cooked moist heat,3,13210,"Stewed fruits, no added sugars (pulp or mixed fruits,), prepacked, refrigerated","Purée de fruits, tout type de fruits, type ""compote sans sucres ajoutés"", préemballée, rayon frais",0.35,A
-almejas,mollusks clam mixed species cooked moist heat,1,10027,"Clam, boiled/cooked in water","Clam, praire ou palourde, bouilli/cuit à l'eau",0.45,D
-almejas,mollusks clam mixed species cooked moist heat,2,20497,"Mixed vegetables for couscous, cooked","Légumes pour couscous, cuits",0.3929,D
-almejas,mollusks clam mixed species cooked moist heat,3,13214,"Stewed fruits, no added sugars (pulp or mixed fruits,), prepacked (average)","Purée de fruits, tout type de fruits, type ""compote sans sucres ajoutés"", sans précision sur le rayon (aliment moyen)",0.3611,D
-langostinos,crustaceans shrimp mixed species cooked moist heat,1,10043,Crustacean or mollusc (average),Fruits de mer (aliment moyen),0.5,D
-langostinos,crustaceans shrimp mixed species cooked moist heat,2,10006,"Grey shrimp, boiled","Crevette grise, cuite",0.45,A
-langostinos,crustaceans shrimp mixed species cooked moist heat,3,10007,"Shrimp or prawn, boiled","Crevette, cuite",0.45,A
-surimi,crustaceans crab imitation surimi,1,10043,Crustacean or mollusc (average),Fruits de mer (aliment moyen),0.5,D
-surimi,crustaceans crab imitation surimi,2,10039,"Crab, raw","Crabe, cru",0.25,D
-surimi,crustaceans crab imitation surimi,3,26046,"Surimi, on sticks, in slices or grated, crab flavour","Surimi, bâtonnets, tranche ou râpé saveur crabe",0.2222,A
-alubia_roja,beans kidney red mature seeds cooked boiled without salt,1,20503,"Red kidney bean, boiled/cooked in water","Haricot rouge, bouilli/cuit à l'eau",1.0,A
-alubia_roja,beans kidney red mature seeds cooked boiled without salt,2,20524,"Red kidney bean, canned, drained","Haricot rouge, appertisé, égoutté",0.75,C
-alubia_roja,beans kidney red mature seeds cooked boiled without salt,3,6585,"Red meat, cooked (average)","Viande rouge, cuite (aliment moyen)",0.5833,D
-habas,broadbeans fava mature seeds cooked boiled without salt,1,4002,"Potato, peeled, roasted/baked","Pomme de terre, sans peau, rôtie/cuite au four",0.25,B
-habas,broadbeans fava mature seeds cooked boiled without salt,2,4003,"Potato, boiled/cooked in water","Pomme de terre, bouillie/cuite à l'eau",0.25,A
-habas,broadbeans fava mature seeds cooked boiled without salt,3,4007,"Potato, new, boiled/cooked in water","Pomme de terre nouvelle ou primeur, bouillie/cuite à l'eau",0.25,D
-guisantes,peas green cooked boiled drained without salt,1,20015,"Green cabbage, cooked","Chou vert, cuit",0.5833,A
-guisantes,peas green cooked boiled drained without salt,2,20037,"Garden peas, cooked","Petits pois, cuits",0.5833,A
-guisantes,peas green cooked boiled drained without salt,3,20243,"Snow pea, cooked","Pois mange-tout ou pois gourmands, cuits",0.5833,C
-lentejas_rojas,lentils pink or red raw,1,20535,"Lentil, pink or red, dried","Lentille corail, sèche",1.55,A
-lentejas_rojas,lentils pink or red raw,2,20359,"Lentil, dried (average)","Lentille, sèche (aliment moyen)",0.8833,D
-lentejas_rojas,lentils pink or red raw,3,20521,"Lentils seeds, sprouted, fresh, raw","Graine germée de lentille, fraîche, crue",0.8,B
-hummus,hummus commercial,1,25621,"Hummus, prepacked","Houmous, préemballé",0.8,A
-hummus,hummus commercial,2,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-hummus,hummus commercial,3,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-edamame,edamame frozen prepared,1,10080,"Seafood, cooked, frozen","Fruits de mer, mélange ou cocktail, surgelés, cuits",0.3333,D
-edamame,edamame frozen prepared,2,13132,"Blueberry, frozen, raw","Myrtille, surgelée, crue",0.3333,C
-edamame,edamame frozen prepared,3,13136,"Raspberry, frozen, raw","Framboise, surgelée, crue",0.3333,C
-soja_cocida,soybeans mature seeds cooked boiled without salt,1,20901,"Soybean, seed, whole","Soja, graine entière",0.8,C
-soja_cocida,soybeans mature seeds cooked boiled without salt,2,25226,"Soybean and wheat-based nuggets, breaded croquette (not vegan), prepacked","Nuggets ou croquette panée de soja et blé (ne convient pas aux véganes ou végétaliens), préemballé",0.425,A
-soja_cocida,soybeans mature seeds cooked boiled without salt,3,25227,"Soybean and wheat-based nuggets, breaded croquette (vegan), prepacked","Nuggets ou croquette panée de soja et blé (convient aux véganes ou végétaliens), préemballé",0.425,A
-tempeh,tempeh,1,20917,Tempeh,Tempeh,1.3,A
-tempeh,tempeh,2,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-tempeh,tempeh,3,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
+leche_desnatada,"Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",1,19038,"Milk, 1,2% fat, UHT, fortified with vitamins","Lait à 1,2% MG, UHT, enrichi en vitamines",0.675,A
+leche_desnatada,"Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",2,19037,"Milk,  semi-skimmed, UHT, fortified with vitamin D","Lait demi-écrémé, UHT, enrichi en vitamine D",0.5,A
+leche_desnatada,"Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",3,19039,"Milk, fat content unknown, UHT (average)","Lait, sans précision sur la teneur en matière grasse, UHT (aliment moyen)",0.5,D
+yogur_desnatado,"Yogurt, plain, skim milk",1,19556,"Yogurt, goat's milk, plain","Yaourt au lait de chèvre, nature",0.9,A
+yogur_desnatado,"Yogurt, plain, skim milk",2,19593,"Yogurt or fermented milk, plain","Yaourt ou lait fermenté, nature",0.9,A
+yogur_desnatado,"Yogurt, plain, skim milk",3,19594,"Yogurt or fermented milk, plain, 0% fat","Yaourt ou lait fermenté, nature, 0% MG",0.8,A
+kefir,"Kefir, lowfat, plain, LIFEWAY",1,8937,"Quenelle, plain, raw","Quenelle nature, à cuire",0.2,A
+kefir,"Kefir, lowfat, plain, LIFEWAY",2,19865,Milk kefir,Kéfir de lait,0.2,D
+kefir,"Kefir, lowfat, plain, LIFEWAY",3,28501,"Lardoons, plain, raw","Lardon nature, cru",0.2,A
+bebida_soja,"Soymilk, original and vanilla, unfortified",1,11057,"Vanilla, pod","Vanille, gousse",0.2,D
+bebida_soja,"Soymilk, original and vanilla, unfortified",2,11065,"Vanilla, alcoholic extract","Vanille, extrait alcoolique",0.1667,C
+bebida_soja,"Soymilk, original and vanilla, unfortified",3,11098,"Vanilla, aqueous extract","Vanille, extrait aqueux",0.1667,C
+batido_cacao,"Milk, chocolate, lowfat, with added vitamin A and vitamin D",1,31004,"Milk chocolate, bar","Chocolat au lait, tablette",0.7,A
+batido_cacao,"Milk, chocolate, lowfat, with added vitamin A and vitamin D",2,19038,"Milk, 1,2% fat, UHT, fortified with vitamins","Lait à 1,2% MG, UHT, enrichi en vitamines",0.6333,A
+batido_cacao,"Milk, chocolate, lowfat, with added vitamin A and vitamin D",3,19037,"Milk,  semi-skimmed, UHT, fortified with vitamin D","Lait demi-écrémé, UHT, enrichi en vitamine D",0.5857,A
+queso_semicurado,"Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",1,11189,"Cheese sauce for risotto or pasta, prepacked","Sauce au fromage pour risotto ou pâtes, préemballée",0.5,A
+queso_semicurado,"Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",2,12999,Cheese (average),Fromage (aliment moyen),0.4667,D
+queso_semicurado,"Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",3,12053,"Cheese for tartiflette, soft with mixed rind, from cow's milk",Fromage pour tartiflette (pâte molle et croûte mixte),0.4538,A
+queso_mozzarella,"Cheese, mozzarella, whole milk",1,12805,"Cheese, fresh, from goat's milk,","Fromage de chèvre frais, type palet, crottin ou bûchette",0.6333,A
+queso_mozzarella,"Cheese, mozzarella, whole milk",2,12807,"Cheese, from goat's milk, from raw milk",Sainte-Maure de Touraine (fromage de chèvre),0.6333,A
+queso_mozzarella,"Cheese, mozzarella, whole milk",3,12815,"Cheese, dry, from goat's milk",Fromage de chèvre sec,0.6333,B
+queso_parmesano,"Cheese, parmesan, hard",1,12100,Hard cheese (average),Fromage à pâte pressée cuite (aliment moyen),0.6667,D
+queso_parmesano,"Cheese, parmesan, hard",2,12999,Cheese (average),Fromage (aliment moyen),0.6333,D
+queso_parmesano,"Cheese, parmesan, hard",3,25020,Cheese soufflé,Soufflé au fromage,0.55,D
+queso_cabra,"Cheese, goat, semisoft type",1,12805,"Cheese, fresh, from goat's milk,","Fromage de chèvre frais, type palet, crottin ou bûchette",0.7,A
+queso_cabra,"Cheese, goat, semisoft type",2,12807,"Cheese, from goat's milk, from raw milk",Sainte-Maure de Touraine (fromage de chèvre),0.7,A
+queso_cabra,"Cheese, goat, semisoft type",3,12815,"Cheese, dry, from goat's milk",Fromage de chèvre sec,0.7,B
+queso_untar,"Cheese, cream",1,12999,Cheese (average),Fromage (aliment moyen),0.8,D
+queso_untar,"Cheese, cream",2,25020,Cheese soufflé,Soufflé au fromage,0.6333,D
+queso_untar,"Cheese, cream",3,12805,"Cheese, fresh, from goat's milk,","Fromage de chèvre frais, type palet, crottin ou bûchette",0.5,A
+huevo_frito,"Egg, whole, cooked, fried",1,22011,"Egg, poached",Oeuf poché,1.05,D
+huevo_frito,"Egg, whole, cooked, fried",2,22008,"Egg white, cooked","Oeuf, blanc (blanc d'oeuf), cuit",0.8833,D
+huevo_frito,"Egg, whole, cooked, fried",3,22009,"Egg yolk, cooked","Oeuf, jaune (jaune d'oeuf), cuit",0.8833,A
+tortilla_francesa,"Egg, whole, cooked, omelet",1,22011,"Egg, poached",Oeuf poché,0.8833,D
+tortilla_francesa,"Egg, whole, cooked, omelet",2,22008,"Egg white, cooked","Oeuf, blanc (blanc d'oeuf), cuit",0.8,D
+tortilla_francesa,"Egg, whole, cooked, omelet",3,22009,"Egg yolk, cooked","Oeuf, jaune (jaune d'oeuf), cuit",0.8,A
+huevo_poche,"Egg, whole, cooked, poached",1,22011,"Egg, poached",Oeuf poché,1.05,D
+huevo_poche,"Egg, whole, cooked, poached",2,22008,"Egg white, cooked","Oeuf, blanc (blanc d'oeuf), cuit",0.8833,D
+huevo_poche,"Egg, whole, cooked, poached",3,22009,"Egg yolk, cooked","Oeuf, jaune (jaune d'oeuf), cuit",0.8833,A
+pollo_muslo,"Chicken, broilers or fryers, thigh, meat only, cooked, roasted",1,36005,"Chicken, meat and skin, roasted/baked","Poulet, viande et peau rôties/cuites au four",1.05,A
+pollo_muslo,"Chicken, broilers or fryers, thigh, meat only, cooked, roasted",2,36004,"Chicken, leg, meat and skin, roasted/baked","Poulet, cuisse, viande et peau rôtie/cuite au four",0.8833,A
+pollo_muslo,"Chicken, broilers or fryers, thigh, meat only, cooked, roasted",3,36006,"Chicken leg, meat, roasted/baked","Poulet, cuisse, viande rôtie/cuite au four",0.8833,B
+pollo_asado,"Chicken, broilers or fryers, meat only, cooked, roasted",1,36005,"Chicken, meat and skin, roasted/baked","Poulet, viande et peau rôties/cuites au four",1.55,A
+pollo_asado,"Chicken, broilers or fryers, meat only, cooked, roasted",2,36004,"Chicken, leg, meat and skin, roasted/baked","Poulet, cuisse, viande et peau rôtie/cuite au four",1.05,A
+pollo_asado,"Chicken, broilers or fryers, meat only, cooked, roasted",3,36006,"Chicken leg, meat, roasted/baked","Poulet, cuisse, viande rôtie/cuite au four",1.05,B
+pavo_muslo,"Turkey, whole, dark meat, cooked, roasted",1,36302,"Turkey, meat, roasted/baked","Dinde, viande rôtie/cuite au four",0.8833,C
+pavo_muslo,"Turkey, whole, dark meat, cooked, roasted",2,36308,"Turkey, escalope, roasted/baked","Dinde, escalope rôtie/cuite au four",0.8,B
+pavo_muslo,"Turkey, whole, dark meat, cooked, roasted",3,36306,"Turkey, escalope, grilled/pan-fried","Dinde, escalope grillée/poêlée",0.75,A
+pato,"Duck, domesticated, meat only, cooked, roasted",1,36200,"Duck, meat and skin, roasted/baked","Canard, viande et peau rôties/cuites au four",1.05,C
+pato,"Duck, domesticated, meat only, cooked, roasted",2,36202,"Duck, meat, roasted/baked","Canard, viande rôtie/cuite au four",1.05,A
+pato,"Duck, domesticated, meat only, cooked, roasted",3,36205,"Duck, magret, grilled/pan-fried","Canard, magret grillé/poêlé",0.8,A
+conejo_asado,"Game meat, rabbit, domesticated, composite of cuts, cooked, roasted",1,14008,"Game, cooked (average)","Gibier à poil, cuit (aliment moyen)",0.8833,D
+conejo_asado,"Game meat, rabbit, domesticated, composite of cuts, cooked, roasted",2,34000,"Rabbit, meat, braised","Lapin, viande braisée",0.5833,C
+conejo_asado,"Game meat, rabbit, domesticated, composite of cuts, cooked, roasted",3,34002,"Rabbit, meat, cooked","Lapin, viande cuite",0.5833,A
+ternera_filete,"Beef, top sirloin, steak, separable lean and fat, trimmed to 0"" fat, select, cooked, broiled",1,6105,"Beef, sirloin steak, roasted/baked","Boeuf, faux-filet rôti/cuit au four",0.8833,A
+ternera_filete,"Beef, top sirloin, steak, separable lean and fat, trimmed to 0"" fat, select, cooked, broiled",2,6110,"Beef, sirloin steak, grilled/pan-fried","Boeuf, faux-filet grillé/poêlé",0.85,C
+ternera_filete,"Beef, top sirloin, steak, separable lean and fat, trimmed to 0"" fat, select, cooked, broiled",3,6251,"Beef, minced steak, 5% fat, cooked","Boeuf, steak haché 5% MG cuit",0.85,C
+ternera_picada,"Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",1,6259,"Beef, ground, cooked (average)","Boeuf, steak haché, cuit (aliment moyen)",0.8833,D
+ternera_picada,"Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",2,6161,"Beef, topside, grilled/pan-fried","Boeuf, tende de tranche grillée/poêlée",0.8357,A
+ternera_picada,"Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",3,6200,"Beef, steak or beef steak, grilled/pan-fried","Boeuf, steak ou bifteck grillé/poêlé",0.8357,A
+hamburguesa_ternera,"Beef, ground, 85% lean meat / 15% fat, patty, cooked, broiled",1,6259,"Beef, ground, cooked (average)","Boeuf, steak haché, cuit (aliment moyen)",1.05,D
+hamburguesa_ternera,"Beef, ground, 85% lean meat / 15% fat, patty, cooked, broiled",2,6251,"Beef, minced steak, 5% fat, cooked","Boeuf, steak haché 5% MG cuit",0.8833,C
+hamburguesa_ternera,"Beef, ground, 85% lean meat / 15% fat, patty, cooked, broiled",3,6253,"Beef, minced steak, 10% fat, cooked","Boeuf, steak haché 10% MG cuit",0.8833,C
+solomillo_cerdo,"Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",1,28451,"Pork, loin, roasted/baked","Porc, échine rôtie/cuite au four",1.05,C
+solomillo_cerdo,"Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",2,28202,"Pork, tenderloin roast, cooked","Porc, filet maigre, en rôti, cuit",0.95,B
+solomillo_cerdo,"Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",3,28205,"Pork, meat, cooked (average)","Porc, viande, cuite (aliment moyen)",0.8,D
+chuleta_cerdo,"Pork, fresh, loin, top loin (chops), boneless, separable lean only, cooked, broiled",1,28451,"Pork, loin, roasted/baked","Porc, échine rôtie/cuite au four",0.8833,C
+chuleta_cerdo,"Pork, fresh, loin, top loin (chops), boneless, separable lean only, cooked, broiled",2,28101,"Pork, chop, grilled/pan-fried","Porc, côte grillée/poêlée",0.8357,A
+chuleta_cerdo,"Pork, fresh, loin, top loin (chops), boneless, separable lean only, cooked, broiled",3,28205,"Pork, meat, cooked (average)","Porc, viande, cuite (aliment moyen)",0.7167,D
+cordero_pierna,"Lamb, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/4"" fat, choice, cooked, roasted",1,21503,"Lamb, leg, roasted/baked","Agneau, gigot rôti/cuit au four",0.75,A
+cordero_pierna,"Lamb, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/4"" fat, choice, cooked, roasted",2,21519,"Lamb, leg, braised","Agneau, gigot braisé",0.75,A
+cordero_pierna,"Lamb, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/4"" fat, choice, cooked, roasted",3,21518,"Lamb, leg, grilled/pan-fried","Agneau, gigot grillé/poêlé",0.7318,A
+higado_ternera,"Beef, variety meats and by-products, liver, cooked, pan-fried",1,6161,"Beef, topside, grilled/pan-fried","Boeuf, tende de tranche grillée/poêlée",0.95,A
+higado_ternera,"Beef, variety meats and by-products, liver, cooked, pan-fried",2,6200,"Beef, steak or beef steak, grilled/pan-fried","Boeuf, steak ou bifteck grillé/poêlé",0.95,A
+higado_ternera,"Beef, variety meats and by-products, liver, cooked, pan-fried",3,6100,"Beef, rib steak, lean, grilled/pan-fried","Boeuf, entrecôte, partie maigre grillée/poêlée",0.8833,C
+ternera_guisada,"Beef, chuck for stew, separable lean and fat, select, cooked, braised",1,6271,"Beef, chuck, braised or boiled","Boeuf, paleron, braisé ou bouilli/cuit à l'eau",0.8357,C
+ternera_guisada,"Beef, chuck for stew, separable lean and fat, select, cooked, braised",2,6251,"Beef, minced steak, 5% fat, cooked","Boeuf, steak haché 5% MG cuit",0.7722,C
+ternera_guisada,"Beef, chuck for stew, separable lean and fat, select, cooked, braised",3,6253,"Beef, minced steak, 10% fat, cooked","Boeuf, steak haché 10% MG cuit",0.7722,C
+jamon_cocido,"Ham, sliced, regular (approximately 11% fat)",1,28917,"Round of ham, cooked",Rond de jambon cuit,0.55,D
+jamon_cocido,"Ham, sliced, regular (approximately 11% fat)",2,8206,Ham pâté,Pâté au jambon,0.5,A
+jamon_cocido,"Ham, sliced, regular (approximately 11% fat)",3,28803,"Cooked ham, smoked","Jambon cuit, fumé",0.5,A
+pavo_fiambre,"Turkey breast, low salt, prepackaged or deli, luncheon meat",1,36300,"Turkey, meat and skin, raw","Dinde, viande et peau crues",0.4667,C
+pavo_fiambre,"Turkey breast, low salt, prepackaged or deli, luncheon meat",2,36301,"Turkey, meat, raw","Dinde, viande crue",0.4667,C
+pavo_fiambre,"Turkey breast, low salt, prepackaged or deli, luncheon meat",3,36302,"Turkey, meat, roasted/baked","Dinde, viande rôtie/cuite au four",0.4667,C
+chorizo,"Pepperoni, beef and pork, sliced",1,30052,"Sausage meat, pork and beef, raw",Farce porc et boeuf crue,0.4,D
+chorizo,"Pepperoni, beef and pork, sliced",2,30791,"Mortadella, pork and beef","Mortadelle, porc et boeuf",0.4,B
+chorizo,"Pepperoni, beef and pork, sliced",3,30153,"Merguez sausage, pork and beef, raw","Merguez, boeuf et porc, crue",0.3333,D
+salchichon,"Salami, dry or hard, pork",1,30351,"Salami, pure pork",Salami pur porc,0.8,A
+salchichon,"Salami, dry or hard, pork",2,30350,Salami,Salami,0.6333,A
+salchichon,"Salami, dry or hard, pork",3,28205,"Pork, meat, cooked (average)","Porc, viande, cuite (aliment moyen)",0.5833,D
+lomo_embuchado,"Canadian bacon, cooked, pan-fried",1,6161,"Beef, topside, grilled/pan-fried","Boeuf, tende de tranche grillée/poêlée",0.45,A
+lomo_embuchado,"Canadian bacon, cooked, pan-fried",2,6200,"Beef, steak or beef steak, grilled/pan-fried","Boeuf, steak ou bifteck grillé/poêlé",0.45,A
+lomo_embuchado,"Canadian bacon, cooked, pan-fried",3,6511,"Veal, chop, grilled/pan-fried","Veau, côte grillée/poêlée",0.45,A
+mortadela,"Bologna, pork",1,28205,"Pork, meat, cooked (average)","Porc, viande, cuite (aliment moyen)",0.5,D
+mortadela,"Bologna, pork",2,8000,Rillettes of pork,Rillettes traditionnelles de porc,0.3333,A
+mortadela,"Bologna, pork",3,16530,"Pork fat, raw","Lard gras, cru",0.3333,C
+salchicha,"Frankfurter, pork",1,30134,Frankfurter sausage,Saucisse de Francfort,0.6333,A
+salchicha,"Frankfurter, pork",2,28205,"Pork, meat, cooked (average)","Porc, viande, cuite (aliment moyen)",0.5,D
+salchicha,"Frankfurter, pork",3,8000,Rillettes of pork,Rillettes traditionnelles de porc,0.3333,A
+bacon,"Pork, cured, bacon, cooked, baked",1,28205,"Pork, meat, cooked (average)","Porc, viande, cuite (aliment moyen)",0.8833,D
+bacon,"Pork, cured, bacon, cooked, baked",2,28010,"Pork, shoulder, cooked","Porc, épaule cuite",0.8,A
+bacon,"Pork, cured, bacon, cooked, baked",3,28103,"Pork, round steak, cooked","Porc, rouelle de jambon cuite",0.8,A
+morcilla,Blood sausage,1,40600,"Blood, beef, raw","Sang, boeuf, cru",0.6333,D
+morcilla,Blood sausage,2,2377,"Blood orange juice, pure juice","Jus d'orange sanguine, pur jus",0.5,A
+morcilla,Blood sausage,3,30050,"Sausage meat, raw",Chair à saucisse crue,0.5,D
+lubina,"Fish, sea bass, mixed species, cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.75,D
+lubina,"Fish, sea bass, mixed species, cooked, dry heat",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.6929,A
+lubina,"Fish, sea bass, mixed species, cooked, dry heat",3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.6611,A
+dorada,"Fish, scup, cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),1.05,D
+dorada,"Fish, scup, cooked, dry heat",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.8,A
+dorada,"Fish, scup, cooked, dry heat",3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.7167,A
+lenguado,"Fish, flatfish (flounder and sole species), cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.75,D
+lenguado,"Fish, flatfish (flounder and sole species), cooked, dry heat",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.6929,A
+lenguado,"Fish, flatfish (flounder and sole species), cooked, dry heat",3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.6611,A
+rape,"Fish, monkfish, cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),1.05,D
+rape,"Fish, monkfish, cooked, dry heat",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.8,A
+rape,"Fish, monkfish, cooked, dry heat",3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.7167,A
+mero,"Fish, grouper, mixed species, cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8,D
+mero,"Fish, grouper, mixed species, cooked, dry heat",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.7167,A
+mero,"Fish, grouper, mixed species, cooked, dry heat",3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.675,A
+abadejo,"Fish, haddock, cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),1.05,D
+abadejo,"Fish, haddock, cooked, dry heat",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.8,A
+abadejo,"Fish, haddock, cooked, dry heat",3,26008,"Haddock, steamed","Églefin, cuit à la vapeur",0.75,D
+caballa,"Fish, mackerel, Atlantic, cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8833,D
+caballa,"Fish, mackerel, Atlantic, cooked, dry heat",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.75,A
+caballa,"Fish, mackerel, Atlantic, cooked, dry heat",3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.6929,A
+trucha,"Fish, trout, rainbow, farmed, cooked, dry heat",1,27014,"Rainbow trout, farmed, roasted/baked","Truite arc en ciel, élevage, rôtie/cuite au four",1.0,D
+trucha,"Fish, trout, rainbow, farmed, cooked, dry heat",2,27015,"Rainbow trout, farmed, steamed","Truite arc en ciel, élevage, cuite à la vapeur",1.0,D
+trucha,"Fish, trout, rainbow, farmed, cooked, dry heat",3,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8,D
+boqueron,"Fish, anchovy, european, raw",1,8933,"Fish quenelle, raw","Quenelle de poisson, à cuire",0.8,D
+boqueron,"Fish, anchovy, european, raw",2,26029,"Fish, breaded, frozen, raw","Poisson pané, surgelé, cru",0.75,D
+boqueron,"Fish, anchovy, european, raw",3,26079,"Anchovy, raw","Anchois, cru",0.5833,D
+anchoas_lata,"Fish, anchovy, european, canned in oil, drained solids",1,8932,"Fish quenelle, with sauce, canned","Quenelle de poisson en sauce, appertisée",0.5857,A
+anchoas_lata,"Fish, anchovy, european, canned in oil, drained solids",2,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.5,D
+anchoas_lata,"Fish, anchovy, european, canned in oil, drained solids",3,8933,"Fish quenelle, raw","Quenelle de poisson, à cuire",0.4667,D
+atun_fresco,"Fish, tuna, yellowfin, fresh, cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8833,D
+atun_fresco,"Fish, tuna, yellowfin, fresh, cooked, dry heat",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.75,A
+atun_fresco,"Fish, tuna, yellowfin, fresh, cooked, dry heat",3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.6929,A
+bonito,"Fish, tuna, skipjack, fresh, cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.8833,D
+bonito,"Fish, tuna, skipjack, fresh, cooked, dry heat",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.75,A
+bonito,"Fish, tuna, skipjack, fresh, cooked, dry heat",3,25038,"Fish and shrimp au gratin, prepacked, cooked","Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",0.6929,A
+pez_espada,"Fish, swordfish, cooked, dry heat",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),1.05,D
+pez_espada,"Fish, swordfish, cooked, dry heat",2,26030,"Fish, breaded, fried, prepacked","Poisson pané, frit",0.8,A
+pez_espada,"Fish, swordfish, cooked, dry heat",3,26093,"Swordfish, roasted/baked","Espadon, rôti/cuit au four",0.75,D
+salmon_ahumado,"Fish, salmon, chinook, smoked",1,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.55,D
+salmon_ahumado,"Fish, salmon, chinook, smoked",2,8933,"Fish quenelle, raw","Quenelle de poisson, à cuire",0.5,D
+salmon_ahumado,"Fish, salmon, chinook, smoked",3,26037,"Salmon, smoked",Saumon fumé,0.5,A
+atun_aceite,"Fish, tuna, white, canned in oil, drained solids",1,8932,"Fish quenelle, with sauce, canned","Quenelle de poisson en sauce, appertisée",0.5857,A
+atun_aceite,"Fish, tuna, white, canned in oil, drained solids",2,26140,"Fish, cooked (average)",Poisson cuit (aliment moyen),0.5,D
+atun_aceite,"Fish, tuna, white, canned in oil, drained solids",3,8933,"Fish quenelle, raw","Quenelle de poisson, à cuire",0.4667,D
+calamar,"Mollusks, squid, mixed species, raw",1,10001,"Squid, raw","Calmar ou calamar ou encornet, cru",0.5,A
+calamar,"Mollusks, squid, mixed species, raw",2,20101,"Mixed vegetables, frozen, raw","Légumes, mélange surgelé, crus",0.4167,D
+calamar,"Mollusks, squid, mixed species, raw",3,20263,"Mixed vegetables for soups, frozen, raw","Légumes pour potages, surgelés, crus",0.375,C
+pulpo,"Mollusks, octopus, common, cooked, moist heat",1,10079,"Octopus, common, cooked","Poulpe, cuit",0.9167,C
+pulpo,"Mollusks, octopus, common, cooked, moist heat",2,26059,"Common sole, steamed","Sole, cuite à la vapeur",0.5,D
+pulpo,"Mollusks, octopus, common, cooked, moist heat",3,26060,"Common sole, roasted/baked","Sole, rôtie/cuite au four",0.5,D
+sepia,"Mollusks, cuttlefish, mixed species, cooked, moist heat",1,20497,"Mixed vegetables for couscous, cooked","Légumes pour couscous, cuits",0.3929,D
+sepia,"Mollusks, cuttlefish, mixed species, cooked, moist heat",2,13214,"Stewed fruits, no added sugars (pulp or mixed fruits,), prepacked (average)","Purée de fruits, tout type de fruits, type ""compote sans sucres ajoutés"", sans précision sur le rayon (aliment moyen)",0.3611,D
+sepia,"Mollusks, cuttlefish, mixed species, cooked, moist heat",3,13210,"Stewed fruits, no added sugars (pulp or mixed fruits,), prepacked, refrigerated","Purée de fruits, tout type de fruits, type ""compote sans sucres ajoutés"", préemballée, rayon frais",0.35,A
+almejas,"Mollusks, clam, mixed species, cooked, moist heat",1,10027,"Clam, boiled/cooked in water","Clam, praire ou palourde, bouilli/cuit à l'eau",0.45,D
+almejas,"Mollusks, clam, mixed species, cooked, moist heat",2,20497,"Mixed vegetables for couscous, cooked","Légumes pour couscous, cuits",0.3929,D
+almejas,"Mollusks, clam, mixed species, cooked, moist heat",3,13214,"Stewed fruits, no added sugars (pulp or mixed fruits,), prepacked (average)","Purée de fruits, tout type de fruits, type ""compote sans sucres ajoutés"", sans précision sur le rayon (aliment moyen)",0.3611,D
+langostinos,"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",1,10043,Crustacean or mollusc (average),Fruits de mer (aliment moyen),0.3909,D
+langostinos,"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",2,20271,"Mixed diced vegetables, pre-cooked, to be recooked, frozen","Macédoine de légumes, précuite, à finir de cuire, surgelée",0.375,C
+langostinos,"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",3,10006,"Grey shrimp, boiled","Crevette grise, cuite",0.3409,A
+surimi,"Crustaceans, crab, alaska king, imitation, made from surimi",1,10043,Crustacean or mollusc (average),Fruits de mer (aliment moyen),0.4111,D
+surimi,"Crustaceans, crab, alaska king, imitation, made from surimi",2,38405,"Salty snacks, crackers, made from potato","Biscuit ou cracker apéritif, tuile, à base de pomme de terre",0.1667,A
+surimi,"Crustaceans, crab, alaska king, imitation, made from surimi",3,26046,"Surimi, on sticks, in slices or grated, crab flavour","Surimi, bâtonnets, tranche ou râpé saveur crabe",0.1538,A
+alubia_roja,"Beans, kidney, red, mature seeds, cooked, boiled, without salt",1,20503,"Red kidney bean, boiled/cooked in water","Haricot rouge, bouilli/cuit à l'eau",1.0,A
+alubia_roja,"Beans, kidney, red, mature seeds, cooked, boiled, without salt",2,20524,"Red kidney bean, canned, drained","Haricot rouge, appertisé, égoutté",0.75,C
+alubia_roja,"Beans, kidney, red, mature seeds, cooked, boiled, without salt",3,6585,"Red meat, cooked (average)","Viande rouge, cuite (aliment moyen)",0.5833,D
+habas,"Broadbeans (fava beans), mature seeds, cooked, boiled, without salt",1,20030,"French bean, cooked","Haricot vert, cuit",0.5,A
+habas,"Broadbeans (fava beans), mature seeds, cooked, boiled, without salt",2,20071,"French bean, frozen, cooked","Haricot vert, surgelé, cuit",0.45,C
+habas,"Broadbeans (fava beans), mature seeds, cooked, boiled, without salt",3,20293,"Coco bean, boiled/cooked in water","Haricot coco, bouilli/cuit à l'eau",0.45,A
+guisantes,"Peas, green, cooked, boiled, drained, without salt",1,20015,"Green cabbage, cooked","Chou vert, cuit",0.5833,A
+guisantes,"Peas, green, cooked, boiled, drained, without salt",2,20037,"Garden peas, cooked","Petits pois, cuits",0.5833,A
+guisantes,"Peas, green, cooked, boiled, drained, without salt",3,20243,"Snow pea, cooked","Pois mange-tout ou pois gourmands, cuits",0.5833,C
+lentejas_rojas,"Lentils, pink or red, raw",1,20535,"Lentil, pink or red, dried","Lentille corail, sèche",1.55,A
+lentejas_rojas,"Lentils, pink or red, raw",2,20359,"Lentil, dried (average)","Lentille, sèche (aliment moyen)",0.8833,D
+lentejas_rojas,"Lentils, pink or red, raw",3,20521,"Lentils seeds, sprouted, fresh, raw","Graine germée de lentille, fraîche, crue",0.8,B
+hummus,"Hummus, commercial",1,25621,"Hummus, prepacked","Houmous, préemballé",0.8,A
+hummus,"Hummus, commercial",2,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
+hummus,"Hummus, commercial",3,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
+edamame,"Edamame, frozen, prepared",1,10080,"Seafood, cooked, frozen","Fruits de mer, mélange ou cocktail, surgelés, cuits",0.3333,D
+edamame,"Edamame, frozen, prepared",2,13132,"Blueberry, frozen, raw","Myrtille, surgelée, crue",0.3333,C
+edamame,"Edamame, frozen, prepared",3,13136,"Raspberry, frozen, raw","Framboise, surgelée, crue",0.3333,C
+soja_cocida,"Soybeans, mature cooked, boiled, without salt",1,20901,"Soybean, seed, whole","Soja, graine entière",0.8,C
+soja_cocida,"Soybeans, mature cooked, boiled, without salt",2,25226,"Soybean and wheat-based nuggets, breaded croquette (not vegan), prepacked","Nuggets ou croquette panée de soja et blé (ne convient pas aux véganes ou végétaliens), préemballé",0.425,A
+soja_cocida,"Soybeans, mature cooked, boiled, without salt",3,25227,"Soybean and wheat-based nuggets, breaded croquette (vegan), prepacked","Nuggets ou croquette panée de soja et blé (convient aux véganes ou végétaliens), préemballé",0.425,A
+tempeh,Tempeh,1,20917,Tempeh,Tempeh,1.3,A
+tempeh,Tempeh,2,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
+tempeh,Tempeh,3,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
 soja_texturizada,"Soy flour, defatted",1,9902,"Soy vermicelli, dry, raw","Vermicelles de soja sèches, crues",0.55,A
 soja_texturizada,"Soy flour, defatted",2,11214,"Soy ""cream""","Préparation culinaire à base de soja, type ""crème de soja""",0.55,A
 soja_texturizada,"Soy flour, defatted",3,17420,Soy oil,Huile de soja,0.55,C
-fideos,noodles egg cooked enriched,1,22011,"Egg, poached",Oeuf poché,0.75,D
-fideos,noodles egg cooked enriched,2,25243,"Noodles, asian style, instant, flavoured, cooked","Nouilles asiatiques instantanées, aromatisées, cuites",0.7167,A
-fideos,noodles egg cooked enriched,3,25183,"Noodles with shrimps, prepacked, sautéed/pan-fried, without added fat","Nouilles aux crevettes, préemballées, sautées/poêlées",0.6929,A
-arroz_basmati,rice white long-grain parboiled enriched cooked,1,9105,"Rice, white, parboiled, cooked, no added salt","Riz blanc étuvé, cuit, sans sel ajouté",1.05,A
-arroz_basmati,rice white long-grain parboiled enriched cooked,2,9104,"Rice, white, cooked, no added salt","Riz blanc, cuit, sans sel ajouté",0.8833,A
-arroz_basmati,rice white long-grain parboiled enriched cooked,3,9107,"Rice, white, pre-cooked or instant, cooked, no added salt","Riz blanc, précuit, cuit, sans sel ajouté",0.8,D
-bulgur,bulgur cooked,1,9691,"Wheat bulgur, cooked, no added salt","Boulgour de blé, cuit, sans sel ajouté",0.5833,A
-bulgur,bulgur cooked,2,4002,"Potato, peeled, roasted/baked","Pomme de terre, sans peau, rôtie/cuite au four",0.25,B
-bulgur,bulgur cooked,3,4003,"Potato, boiled/cooked in water","Pomme de terre, bouillie/cuite à l'eau",0.25,A
-maiz_dulce,corn sweet yellow cooked boiled drained without salt,1,20066,"Corn, sweet, canned, drained","Maïs doux, appertisé, égoutté",0.8,A
-maiz_dulce,corn sweet yellow cooked boiled drained without salt,2,20049,"Corn, on the cob, cooked","Maïs doux, en épis, cuit",0.75,C
-maiz_dulce,corn sweet yellow cooked boiled drained without salt,3,19999,"Sweet pepper, green , yellow or red, cooked (average)","Poivron, vert, jaune ou rouge, cuit (aliment moyen)",0.5833,D
-trigo_sarraceno,buckwheat groats roasted cooked,1,9540,Buckwheat flour,Farine de sarrasin,0.6333,A
-trigo_sarraceno,buckwheat groats roasted cooked,2,23801,"Buckwheat crepe, plain,  to be filled, prepacked","Galette de sarrasin, nature, souple (à garnir) préemballée",0.425,A
-trigo_sarraceno,buckwheat groats roasted cooked,3,25581,"Crepe or buckwheat pancake, filled with mushrooms and béchamel sauce, prepacked, cooked","Crêpe ou galette béchamel et champignon, préemballée, cuite",0.3611,A
-pan_molde,18069,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-pan_molde,18069,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-pan_molde,18069,3,1002,Gin,Gin,0.0,C
-pan_molde_integral,18075,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-pan_molde_integral,18075,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-pan_molde_integral,18075,3,1002,Gin,Gin,0.0,C
-pan_centeno,bread rye,1,7000,Bread (average),Pain (aliment moyen),0.8,D
-pan_centeno,bread rye,2,7125,Rye and wheat bread,Pain de seigle et froment,0.6667,A
-pan_centeno,bread rye,3,7170,"Bread, panini",Pain panini,0.6333,D
-pan_tostado,toast melba plain,1,8937,"Quenelle, plain, raw","Quenelle nature, à cuire",0.25,A
-pan_tostado,toast melba plain,2,28501,"Lardoons, plain, raw","Lardon nature, cru",0.25,A
-pan_tostado,toast melba plain,3,28504,"Lardoons, plain, cooked","Lardon nature, cuit",0.25,A
-tortitas_arroz,snacks rice cakes brown rice plain,1,18904,"Rice drink, plain, prepacked","Boisson au riz, nature, préemballée",0.2857,A
-tortitas_arroz,snacks rice cakes brown rice plain,2,23935,"Soft cake, plain, prepacked","Gâteau moelleux nature, préemballé",0.2857,A
-tortitas_arroz,snacks rice cakes brown rice plain,3,38420,"Puffed salty snacks, plain","Biscuit ou cracker apéritif, soufflé, nature",0.2857,A
-copos_maiz,cereals ready-to-eat corn flakes,1,32029,"Cereal flakes with fruits, not fortified","Pétales de céréales aux fruits, non enrichis en vitamines et minéraux",0.5857,A
-copos_maiz,cereals ready-to-eat corn flakes,2,32028,"Cereal flakes with chocolate, with or without nuts, not fortified","Pétales de céréales au chocolat, avec ou sans fruits à coque, non enrichis en vitamines et minéraux",0.55,A
-copos_maiz,cereals ready-to-eat corn flakes,3,32042,"Cereal flakes, plain, with sugar(s), not fortified","Pétales de céréales, nature, sucrées, non enrichies en vitamines et minéraux",0.55,A
-muesli,08037,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-muesli,08037,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-muesli,08037,3,1002,Gin,Gin,0.0,C
-salvado_avena,oat bran raw,1,9640,Oat bran,Son d'avoine,1.3,C
-salvado_avena,oat bran raw,2,9310,"Oat, raw","Avoine, crue",1.05,C
-salvado_avena,oat bran raw,3,32140,Oat flakes,Flocons d'avoine,0.6333,A
-patata_asada,potatoes baked flesh without salt,1,4047,Mashed potatoes (average),Purée de pomme de terre (aliment moyen),0.5,D
-patata_asada,potatoes baked flesh without salt,2,25124,Stewed lamb garnished with potatoes and other vegetables,Navarin d'agneau aux légumes,0.45,D
-patata_asada,potatoes baked flesh without salt,3,20832,"Sweet potatoes, pulp, steamed, sampled in the island of La Martinique","Patate douce, pulpe, cuite à la vapeur, prélevée à la Martinique",0.3929,A
-patatas_fritas,potatoes french fried home-prepared,1,20030,"French bean, cooked","Haricot vert, cuit",0.5,A
-patatas_fritas,potatoes french fried home-prepared,2,25559,"Fritter, filled with potatoes (filo pastry), home-made, cooked","Brick à la pomme de terre, fait maison, cuit",0.5,D
-patatas_fritas,potatoes french fried home-prepared,3,20071,"French bean, frozen, cooked","Haricot vert, surgelé, cuit",0.45,C
-pure_patata,potatoes mashed home-prepared whole milk,1,4018,"Mashed potatoes, prepared with milk and butter, no added salt","Purée de pomme de terre, avec lait et beurre, sans sel ajouté",0.4286,C
-pure_patata,potatoes mashed home-prepared whole milk,2,4040,"Mashed potatoes, prepared with milk and butter, salted","Purée de pomme de terre, avec lait et beurre, salée",0.4286,A
-pure_patata,potatoes mashed home-prepared whole milk,3,4017,"Mashed potatoes, made from flakes, reconstituted with whole milk, with added fat","Purée de pomme de terre, à base de flocons, reconstituée avec lait entier et matière grasse",0.4,C
-acelgas,chard swiss cooked boiled drained without salt,1,20005,"Swiss chard, stalk without leaves, cooked","Bette ou blette, côte (sans feuille), cuite",0.75,A
-acelgas,chard swiss cooked boiled drained without salt,2,20301,"Swiss chard, leaf and stalk, boiled/cooked in water","Bette ou blette, côte et feuille, bouillie/cuite à l'eau",0.65,A
-acelgas,chard swiss cooked boiled drained without salt,3,4002,"Potato, peeled, roasted/baked","Pomme de terre, sans peau, rôtie/cuite au four",0.25,B
-alcachofa,artichokes globe cooked boiled drained without salt,1,20000,"Artichoke, globe, cooked","Artichaut, cuit",1.55,A
-alcachofa,artichokes globe cooked boiled drained without salt,2,20074,"Artichoke, globe, steamed","Artichaut, cuit à la vapeur sous pression",1.55,A
-alcachofa,artichokes globe cooked boiled drained without salt,3,20052,"Artichoke, globe, raw","Artichaut, cru",0.8,B
-esparragos,asparagus cooked boiled drained,1,20349,"Asparagus, boiled/cooked in water (average)","Asperge, bouillie/cuite à l'eau (aliment moyen)",1.05,D
-esparragos,asparagus cooked boiled drained,2,20277,"Asparagus, white, boiled/cooked in water","Asperge blanche, bouillie/cuite à l'eau",0.8833,A
-esparragos,asparagus cooked boiled drained,3,20299,"Asparagus, green, boiled/cooked in water","Asperge verte, bouillie/cuite à l'eau",0.8833,A
-puerro,leeks bulb and lower leaf-portion cooked boiled,1,20040,"Leek, cooked","Poireau, cuit",0.75,D
-puerro,leeks bulb and lower leaf-portion cooked boiled,2,20327,"Leek, boiled/cooked in water","Poireau, bouilli/cuit à l'eau",0.7167,A
-puerro,leeks bulb and lower leaf-portion cooked boiled,3,20135,"Leeks fondue or slow-simmered leeks, prepacked","Fondue de poireau, préemballée",0.4111,D
-repollo,cabbage common cooked boiled drained without salt,1,10079,"Octopus, common, cooked","Poulpe, cuit",0.5833,C
-repollo,cabbage common cooked boiled drained without salt,2,20015,"Green cabbage, cooked","Chou vert, cuit",0.5833,A
-repollo,cabbage common cooked boiled drained without salt,3,20310,"Red cabbage, braised","Chou rouge, cuit à l'étouffée",0.5833,A
-coles_bruselas,brussels sprouts cooked boiled drained without salt,1,20309,"Brussels sprout, boiled/cooked in water","Chou de Bruxelles, bouilli/cuit à l'eau",1.2167,A
-coles_bruselas,brussels sprouts cooked boiled drained without salt,2,20077,"Brussels sprout, canned, drained","Chou de Bruxelles, appertisé, égoutté",0.9667,D
-coles_bruselas,brussels sprouts cooked boiled drained without salt,3,20058,"Brussels sprout, raw","Chou de Bruxelles, cru",0.8,C
-calabaza,pumpkin cooked boiled drained without salt,1,20096,"Pumpkin, cooked","Potiron, cuit",1.55,A
-calabaza,pumpkin cooked boiled drained without salt,2,20332,"Pumpkin, roasted/baked","Potiron, rôti/cuit au four",1.55,A
-calabaza,pumpkin cooked boiled drained without salt,3,20292,"Pumpkin (cucurbita moschata), flesh without skin, cooked","Courge butternut (doubeurre), chair sans peau, cuite",0.8833,A
-remolacha,beets cooked boiled drained,1,4002,"Potato, peeled, roasted/baked","Pomme de terre, sans peau, rôtie/cuite au four",0.25,B
-remolacha,beets cooked boiled drained,2,4003,"Potato, boiled/cooked in water","Pomme de terre, bouillie/cuite à l'eau",0.25,A
-remolacha,beets cooked boiled drained,3,4007,"Potato, new, boiled/cooked in water","Pomme de terre nouvelle ou primeur, bouillie/cuite à l'eau",0.25,D
-pimiento_verde,peppers sweet green raw,1,20085,"Sweet pepper, green, raw","Poivron vert, cru",1.25,A
-pimiento_verde,peppers sweet green raw,2,20041,"Sweet pepper, green, yellow or red, raw","Poivron, vert, jaune ou rouge, cru",0.85,A
-pimiento_verde,peppers sweet green raw,3,20087,"Sweet pepper, red, raw","Poivron rouge, cru",0.75,A
-setas,mushrooms oyster raw,1,20114,"Oyster mushroom, raw","Champignon, pleurote, crue",1.25,B
-setas,mushrooms oyster raw,2,20010,"Mushroom, all types, raw","Champignon, tout type, cru",1.05,C
-setas,mushrooms oyster raw,3,10011,"Oyster, raw","Huître, sans précision, crue",0.75,A
-tomate_triturado,tomatoes red ripe canned packed in tomato juice,1,20137,"Tomato, peeled, canned, in juice, solids and liquids","Tomate, pelée, appertisée, au jus, non égouttée",0.3333,B
-tomate_triturado,tomatoes red ripe canned packed in tomato juice,2,20169,"Tomato flesh without skin, canned","Tomate, chair, appertisée",0.2857,A
-tomate_triturado,tomatoes red ripe canned packed in tomato juice,3,2026,"Tomato juice, pure juice, 3 g salt/L","Jus de tomate, pur jus, salé à 3 g/L",0.25,A
-nabo,turnips cooked boiled drained without salt,1,20033,"Turnip, cooked","Navet, cuit",1.55,A
-nabo,turnips cooked boiled drained without salt,2,20321,"Turnip, boiled/cooked in water","Navet, bouilli/cuit à l'eau",1.05,A
-nabo,turnips cooked boiled drained without salt,3,20064,"Turnip, peeled, raw","Navet, pelé, cru",0.3,C
-verduras_menestra,vegetables mixed frozen cooked boiled drained without salt,1,25199,"Vegetable rosti, pre-fried, frozen","Palet ou galette de légumes, préfrit, surgelé",0.95,C
-verduras_menestra,vegetables mixed frozen cooked boiled drained without salt,2,25208,"Vegetable rosti, pre-fried, frozen, cooked","Palet ou galette de légumes, préfrit, surgelé, cuit",0.95,A
-verduras_menestra,vegetables mixed frozen cooked boiled drained without salt,3,20262,"Vegetables, pan-fried without mushrooms, seasonned, frozen, raw","Poêlée de légumes assaisonnés sans champignon, surgelée, crue",0.8833,A
-pepino,cucumber with peel raw,1,20019,"Cucumber, flesh and skin, raw","Concombre, chair et peau, cru",1.05,C
-pepino,cucumber with peel raw,2,20210,"Cucumber, flesh without skin, raw","Concombre, chair sans peau, cru",1.05,A
-pepino,cucumber with peel raw,3,20808,"Cucumber, flesh without skin, with seeds, raw, sampled in the island of La Martinique","Concombre, chair sans peau, avec pépins, cru, prélevé à la Martinique",0.7167,A
-rucula,arugula raw,1,4000,"Tapioca, raw","Tapioca ou perles du Japon, cru",0.25,C
-rucula,arugula raw,2,4008,"Potato, peeled, raw","Pomme de terre, sans peau, crue",0.25,B
-rucula,arugula raw,3,4013,"Noisette potato, frozen, raw","Pomme de terre noisette, surgelée, à cuire",0.25,A
-canonigos,lettuce green leaf raw,1,20295,"Lettuce, oak-leaf, raw","Salade feuille de chêne, crue",1.05,A
-canonigos,lettuce green leaf raw,2,20031,"Lettuce, raw","Laitue, crue",0.8833,B
-canonigos,lettuce green leaf raw,3,20288,"Lettuce, sucrine, raw","Salade sucrine, crue",0.8,A
-endibia,chicory witloof raw,1,20026,"Chicory, raw","Endive, crue",1.05,A
-endibia,chicory witloof raw,2,18152,"Chicory, powder, instant","Chicorée, poudre soluble",0.55,A
-endibia,chicory witloof raw,3,25073,"Chicory with ham in sauce, prepacked","Endive au jambon, préemballée",0.5,A
-lombarda,cabbage red raw,1,20014,"Red cabbage, raw","Chou rouge, cru",1.25,A
-lombarda,cabbage red raw,2,9109,"Rice, red, raw","Riz rouge, cru",0.5833,A
-lombarda,cabbage red raw,3,13019,"Red currant, raw","Groseille, crue",0.5833,A
-apio,celery raw,1,11044,"Salt, with celery",Sel au céleri,1.3,D
-apio,celery raw,2,20023,"Celery stalk, raw","Céleri branche, cru",1.05,A
-apio,celery raw,3,20078,"Celery stalk, canned, drained","Céleri branche, appertisé, égoutté",0.6333,C
-zanahoria_rallada,carrots raw,1,20009,"Carrot, raw","Carotte, crue",1.55,A
-zanahoria_rallada,carrots raw,2,20208,"Carrot, frozen, raw","Carotte, surgelée, crue",1.05,B
-zanahoria_rallada,carrots raw,3,20007,"Carrot, canned, drained","Carotte, appertisée, égouttée",0.8,C
-ajo,garlic raw,1,11000,"Garlic, raw","Ail, cru",1.55,A
-ajo,garlic raw,2,11023,"Garlic, dried, powder","Ail séché, poudre",1.05,B
-ajo,garlic raw,3,11306,"Garlic, roasted/baked","Ail, rôti/cuit au four",0.8,A
-rabanos,radishes raw,1,4000,"Tapioca, raw","Tapioca ou perles du Japon, cru",0.25,C
-rabanos,radishes raw,2,4008,"Potato, peeled, raw","Pomme de terre, sans peau, crue",0.25,B
-rabanos,radishes raw,3,4013,"Noisette potato, frozen, raw","Pomme de terre noisette, surgelée, à cuire",0.25,A
-mandarina,tangerines mandarin oranges raw,1,13024,"Clementine or Mandarin orange, flesh without skin, without seeds, raw","Clémentine ou mandarine, chair sans peau, sans pépins, crue",0.75,A
-mandarina,tangerines mandarin oranges raw,2,13034,"Orange, flesh without skin, without seeds, raw","Orange, chair sans peau, sans pépins, crue",0.5833,A
-mandarina,tangerines mandarin oranges raw,3,13431,"Orange (local variety), flesh without skin, without seeds, raw, sampled in the island of La Martinique","Orange (variété locale), chair sans peau, sans pépins, prélevée à la Martinique",0.375,A
-melon,melons honeydew raw,1,13742,"Melon, honeydew, flesh without skin, without seeds, raw","Melon miel ou melon honeydew, chair sans peau, sans pépins, cru",1.55,B
-melon,melons honeydew raw,2,13026,"Melon, cantaloupe (ex Charentais melon), flesh without skin, without seeds, raw","Melon cantaloup (par ex.: Charentais), chair sans peau, sans pépins, cru",0.75,A
-melon,melons honeydew raw,3,13430,"Melon, flesh without skin, without seeds, raw, sampled in the island of La Martinique","Melon, chair sans peau, sans pépins, cru, prélevé à la Martinique",0.7167,A
-cerezas,cherries sweet raw,1,13008,"Cherry, flesh and skin, pitted, raw","Ceriser, chair et peau, sans noyau, crue",0.8833,A
-cerezas,cherries sweet raw,2,4101,"Sweet potato, raw","Patate douce, crue",0.5833,B
-cerezas,cherries sweet raw,3,13110,"Morello cherry, raw","Griotte, crue",0.5833,C
-albaricoque,apricots raw,1,13000,"Apricot, pitted, raw","Abricot, dénoyauté, cru",1.05,A
-albaricoque,apricots raw,2,13001,"Apricot, pitted, dried","Abricot, dénoyauté, sec",1.05,A
-albaricoque,apricots raw,3,2043,Apricot nectar,Nectar d'abricot,0.8,A
-ciruela,plums raw,1,13100,"Plum, flesh and skin, pitted, raw","Prune, sans noyau, crue",1.05,B
-ciruela,plums raw,2,13027,"Mirabelle plum, pitted, raw","Prune mirabelle, sans noyau, crue",0.5833,A
-ciruela,plums raw,3,13041,"Greengage plum, pitted, raw","Prune Reine-Claude, sans noyau, crue",0.5833,A
-nectarina,nectarines raw,1,13399,"Nectarine, flesh and skin, pitted, raw (average)","Nectarine ou brugnon, chair et peau, sans noyau, crue (aliment moyen)",1.05,D
-nectarina,nectarines raw,2,13148,"Nectarine, yellow, flesh and skin, pitted, raw","Nectarine ou brugnon, jaune, chair et peau, sans noyau, crue",0.8833,A
-nectarina,nectarines raw,3,13149,"Nectarine, white, flesh and skin, pitted, raw","Nectarine ou brugnon, blanche, chair et peau, sans noyau, crue",0.8833,A
-mango,mangos raw,1,13025,"Mango, flesh without skin, pitted, raw","Mangue, chair sans peau, sans noyau, crue",1.05,A
-mango,mangos raw,2,2023,"Mango juice, fresh","Jus de mangue, frais",0.8,D
-mango,mangos raw,3,2370,Mango nectar,Nectar de mangue,0.8,A
-higos,figs raw,1,13012,"Fig, raw","Figue, crue",1.55,A
-higos,figs raw,2,13013,"Fig, dried","Figue, sèche",1.55,C
-higos,figs raw,3,30994,"Jam, fig",Confiture de figue (extra ou classique),0.5,A
-granada,pomegranates raw,1,13018,"Pomegranate, flesh without skin, with seeds, raw","Grenade, chair sans peau, avec pépins, crue",1.55,A
-granada,pomegranates raw,2,2039,"Pomegranate juice, fresh","Jus de grenade, frais",0.8,D
-granada,pomegranates raw,3,2017,"Pomegranate juice, pure juice","Jus de grenade, pur jus",0.6333,B
-arandanos,blueberries raw,1,13028,"Blueberry, raw","Myrtille, crue",1.55,B
-arandanos,blueberries raw,2,13132,"Blueberry, frozen, raw","Myrtille, surgelée, crue",1.05,C
-arandanos,blueberries raw,3,31068,"Jam, blueberry",Confiture de myrtille (extra ou classique),0.5,A
-frambuesas,raspberries raw,1,13015,"Raspberry, raw","Framboise, crue",1.55,A
-frambuesas,raspberries raw,2,13136,"Raspberry, frozen, raw","Framboise, surgelée, crue",1.05,C
-frambuesas,raspberries raw,3,30998,"Jelly, raspberry",Gelée de framboise (extra ou classique),0.5,A
-caqui,persimmons japanese raw,1,13066,"Persimmon, flesh and skin, raw","Kaki, chair et peau, cru",1.05,A
-caqui,persimmons japanese raw,2,13547,"Persimmon, from bush, fruit, raw","Kaki de brousse, fruit, cru",0.75,C
-caqui,persimmons japanese raw,3,20231,"Chinese or Japanese artichokes, frozen, raw","Crosne, surgelé, cru",0.45,D
-chirimoya,cherimoya raw,1,13056,"Cherimoya, flesh without skin, raw","Anone ou chérimole, chair sans peau, crue",1.55,B
-chirimoya,cherimoya raw,2,4000,"Tapioca, raw","Tapioca ou perles du Japon, cru",0.25,C
-chirimoya,cherimoya raw,3,4008,"Potato, peeled, raw","Pomme de terre, sans peau, crue",0.25,B
-papaya,papayas raw,1,13035,"Papaya, flesh without skin, raw","Papaye, chair sans peau, crue",1.55,A
-papaya,papayas raw,2,2045,Papaya nectar,Nectar de papaye,0.8,C
-papaya,papayas raw,3,20829,"Papaya immature, flesh without skin, raw, from Martinique","Papaye verte, chair sans peau, crue, prélevée à la Martinique",0.8,A
-limon,lemon juice raw,1,13009,"Lemon, flesh without skin, without seeds, raw","Citron, chair sans peau, sans pépins, cru",1.05,A
-limon,lemon juice raw,2,2007,"Lemon juice, homemade","Jus de citron, fait maison",0.9667,B
-limon,lemon juice raw,3,2028,"Lemon juice, pure juice","Jus de citron, pur jus",0.9667,C
-zumo_naranja,orange juice raw,1,2013,"Orange juice, fresh","Jus d'orange, frais",1.3,C
-zumo_naranja,orange juice raw,2,13034,"Orange, flesh without skin, without seeds, raw","Orange, chair sans peau, sans pépins, crue",1.05,A
-zumo_naranja,orange juice raw,3,2070,"Orange juice, pure juice","Jus d'orange, pur jus",0.9667,A
-compota_manzana,applesauce canned unsweetened,1,4011,"Potato, canned, drained","Pomme de terre, appertisée, égouttée",0.25,C
-compota_manzana,applesauce canned unsweetened,2,15039,"Chestnut, canned","Châtaigne ou marron, appertisé",0.25,A
-compota_manzana,applesauce canned unsweetened,3,20007,"Carrot, canned, drained","Carotte, appertisée, égouttée",0.25,C
-pasas,09298,1,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-pasas,09298,2,1001,Fruit brandy or eau-de-vie,Eau de vie de fruits,0.0,D
-pasas,09298,3,1002,Gin,Gin,0.0,C
-datiles,dates medjool,1,13011,"Date, flesh and skin, pitted, dried","Datte, chair et peau, sans noyau, sèche",0.6333,A
-datiles,dates medjool,2,13523,"Desert date, flesh and skin, pitted, raw","Datte du désert, chair et peau, sans noyau, crue",0.25,D
-datiles,dates medjool,3,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-orejones,apricots dried sulfured uncooked,1,13000,"Apricot, pitted, raw","Abricot, dénoyauté, cru",0.8833,A
-orejones,apricots dried sulfured uncooked,2,13001,"Apricot, pitted, dried","Abricot, dénoyauté, sec",0.8833,A
-orejones,apricots dried sulfured uncooked,3,13623,"Apricot, pitted, dried, rehydrated to 35-45% water","Abricot, dénoyauté, sec, moelleux (réhydraté à 35-45%)",0.7167,A
-ciruelas_pasas,plums dried prunes uncooked,1,13100,"Plum, flesh and skin, pitted, raw","Prune, sans noyau, crue",0.8833,B
-ciruelas_pasas,plums dried prunes uncooked,2,13027,"Mirabelle plum, pitted, raw","Prune mirabelle, sans noyau, crue",0.5,A
-ciruelas_pasas,plums dried prunes uncooked,3,13041,"Greengage plum, pitted, raw","Prune Reine-Claude, sans noyau, crue",0.5,A
-higos_secos,figs dried uncooked,1,13012,"Fig, raw","Figue, crue",1.55,A
-higos_secos,figs dried uncooked,2,13013,"Fig, dried","Figue, sèche",1.55,C
-higos_secos,figs dried uncooked,3,30994,"Jam, fig",Confiture de figue (extra ou classique),0.5,A
-avellanas,nuts hazelnuts or filberts,1,15004,"Hazelnut, no added salt","Noisette, sans sel ajouté",0.25,A
-avellanas,nuts hazelnuts or filberts,2,15025,Pine nut,Pignon de pin,0.25,A
-avellanas,nuts hazelnuts or filberts,3,15033,"Hazelnut, grilled, no added salt","Noisette grillée, sans sel ajouté",0.25,B
-pistachos,nuts pistachio nuts dry roasted without salt,1,15009,"Pistachio nut, grilled, salted","Pistache, grillée, salée",0.9167,A
-pistachos,nuts pistachio nuts dry roasted without salt,2,15044,"Pistachio nut, grilled, no added salt","Pistache, grillée, sans sel ajouté",0.9167,A
-pistachos,nuts pistachio nuts dry roasted without salt,3,15019,"Cashew nut, grilled, salted","Noix de cajou, grillée, salée",0.5,A
-anacardos,nuts cashew nuts dry roasted without salt,1,15019,"Cashew nut, grilled, salted","Noix de cajou, grillée, salée",0.9167,A
-anacardos,nuts cashew nuts dry roasted without salt,2,15054,"Cashew nut, grilled, no added salt","Noix de cajou, grillée, sans sel ajouté",0.9167,A
-anacardos,nuts cashew nuts dry roasted without salt,3,15055,"Cashew nut, dry-grilled, no added salt","Noix de cajou, grillée à sec, sans sel ajouté",0.9167,A
-pinones,nuts pine nuts dried,1,15025,Pine nut,Pignon de pin,1.0,A
-pinones,nuts pine nuts dried,2,15017,Mix of salted nuts and dried fruit,Mélange apéritif de graines salées et fruits séchés,0.45,A
-pinones,nuts pine nuts dried,3,15048,"Mix of nuts and dried fruit, no added salt","Mélange apéritif de graines et fruits séchés, sans sel ajouté",0.45,A
-pipas_girasol,seeds sunflower seed kernels dried,1,15011,"Sunflower, seed","Tournesol, graine",0.8,A
-pipas_girasol,seeds sunflower seed kernels dried,2,17440,Sunflower oil,Huile de tournesol,0.6333,A
-pipas_girasol,seeds sunflower seed kernels dried,3,15005,"Walnut, kernel, dried","Noix, cerneau, séchée",0.5833,A
-pipas_calabaza,seeds pumpkin and squash seed kernels dried,1,15064,"Pumpkin and squash, seed, dried","Courge, graine, séchée",1.2167,C
-pipas_calabaza,seeds pumpkin and squash seed kernels dried,2,20044,"Pumpkin, raw","Potiron, cru",0.8833,D
-pipas_calabaza,seeds pumpkin and squash seed kernels dried,3,20166,"Pumpkin, flesh without skin, raw","Citrouille, chair sans peau, crue",0.8833,C
-chia,seeds chia seeds dried,1,15047,"Chia, seed, dried","Chia, graine, séchée",1.55,B
-chia,seeds chia seeds dried,2,4000,"Tapioca, raw","Tapioca ou perles du Japon, cru",0.25,C
-chia,seeds chia seeds dried,3,4008,"Potato, peeled, raw","Pomme de terre, sans peau, crue",0.25,B
-lino,seeds flaxseed,1,15034,"Flaxseed, seed","Lin, graine",1.3,A
-lino,seeds flaxseed,2,15052,"Flaxseed, brown, seed","Lin, brun, graine",0.8,A
-lino,seeds flaxseed,3,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
-sesamo,seeds sesame seeds whole dried,1,15010,Sesame seed,"Sésame, graine",0.8,C
-sesamo,seeds sesame seeds whole dried,2,15035,"Sesame seed, husked","Sésame, graine décortiquée",0.6333,B
-sesamo,seeds sesame seeds whole dried,3,17400,Sesame oil,Huile de sésame,0.6333,C
-crema_cacahuete,peanut butter smooth style without salt,1,15202,Peanut butter or peanut paste,Beurre de cacahuète ou pâte d'arachide,0.7,B
-crema_cacahuete,peanut butter smooth style without salt,2,15001,"Peanut, no added salt","Cacahuète, sans sel ajouté",0.5,A
-crema_cacahuete,peanut butter smooth style without salt,3,15002,"Peanut, grilled, salted","Cacahuète, grillée, salée",0.5,A
-almendras_tostadas,nuts almonds dry roasted without salt,1,15042,"Almond, grilled, salted","Amande, grillée, salée",0.5833,A
-almendras_tostadas,nuts almonds dry roasted without salt,2,15009,"Pistachio nut, grilled, salted","Pistache, grillée, salée",0.5,A
-almendras_tostadas,nuts almonds dry roasted without salt,3,15019,"Cashew nut, grilled, salted","Noix de cajou, grillée, salée",0.5,A
-aceite_girasol,oil sunflower linoleic,1,17440,Sunflower oil,Huile de tournesol,0.6667,A
-aceite_girasol,oil sunflower linoleic,2,15011,"Sunflower, seed","Tournesol, graine",0.3333,A
-aceite_girasol,oil sunflower linoleic,3,26245,"Tuna, flaked, in sunflower oil, canned, drained","Thon à l'huile de tournesol, miettes, appertisées, égouttées",0.3333,A
-mantequilla,butter without salt,1,11158,"Butter sauce, prepacked","Sauce au beurre, préemballée",0.6333,A
-mantequilla,butter without salt,2,16401,Butter oil or concentrated butter,Huile de beurre ou beurre concentré,0.6333,C
-mantequilla,butter without salt,3,20195,"Butter bean or yellow bean, raw","Haricot beurre, cru",0.6333,C
-margarina,margarine regular 80% fat composite stick without salt,1,16080,"Solid vegetal fat (margarine type), for frying",Matière grasse ou graisse végétale solide (type margarine) pour friture ou graisse à frire,0.3333,A
-margarina,margarine regular 80% fat composite stick without salt,2,38415,"Grissini or bread stick, with sesame, reduced fat","Gressin, au sésame, allégé en matière grasse",0.2857,A
-margarina,margarine regular 80% fat composite stick without salt,3,10099,"Snail, without added fat, cooked","Escargot, cuit",0.25,D
-mayonesa,salad dressing mayonnaise regular,1,11187,"Salad dressing, prepacked","Sauce crudités ou sauce salade, préemballée",0.8,A
-mayonesa,salad dressing mayonnaise regular,2,11110,"Salad dressing, (50-75% of oil), prepacked","Sauce vinaigrette (50 à 75% d'huile), préemballée",0.7,A
-mayonesa,salad dressing mayonnaise regular,3,11198,"Salad dressing, reduced fat, prepacked","Sauce crudités ou sauce salade, allégée en matière grasse, préemballée",0.6333,D
-nata_cocinar,cream fluid light whipping,1,19436,"Cream, 12-20% fat, light, fluid, refrigerated","Crème 12 à 20% MG, légère, fluide, rayon frais",0.8,D
-nata_cocinar,cream fluid light whipping,2,19432,"Cream based preparation, light, 5% fat, fluid or thick","Spécialité à base de crème légère 4-5% MG, fluide ou épaisse",0.675,C
-nata_cocinar,cream fluid light whipping,3,19433,"Cream based preparation, light, about 4% fat, fluid or thick","Spécialité à base de crème légère 4% MG environ, fluide ou épaisse",0.6333,A
-azucar_blanco,sugars granulated,1,31016,"Sugar, white",Sucre blanc,0.6333,C
-azucar_blanco,sugars granulated,2,31017,"Sugar, brown",Sucre roux,0.6333,B
-azucar_blanco,sugars granulated,3,31044,"Sugar, vanilla flavoured",Sucre vanillé,0.55,D
-galletas_maria,cookies vanilla wafers lower fat,1,24313,"Wafer biscuit, with vanilla filling","Gaufrette, fourrée vanille",0.2857,A
-galletas_maria,cookies vanilla wafers lower fat,2,28472,"Pork, shoulder lower half, without rind, fat and bone, raw","Porc, hachage sans jarret, sans bateau, découenné, dégraissé, désossé, cru",0.2,A
-galletas_maria,cookies vanilla wafers lower fat,3,10099,"Snail, without added fat, cooked","Escargot, cuit",0.1667,D
-galletas_integrales,crackers whole-wheat,1,7347,"Wheat cracker, with seeds",Cracker de table aux graines,0.6667,A
-galletas_integrales,crackers whole-wheat,2,7351,Wheat crackers,Cracker de table au froment,0.6667,A
-galletas_integrales,crackers whole-wheat,3,7348,"Wheat cracker, with cheese and seeds",Cracker de table au fromage et aux graines,0.5,A
-magdalena,muffins plain prepared from recipe made with low fat 2% milk,1,23952,"Muffin, with chocolate, prepacked","Muffin, au chocolat, préemballé",0.4,A
-magdalena,muffins plain prepared from recipe made with low fat 2% milk,2,23951,"Muffin, with fruits (e.g. blueberries), prepacked","Muffin, aux fruits (myrtilles et autres), préemballé",0.3909,A
-magdalena,muffins plain prepared from recipe made with low fat 2% milk,3,19712,"Quark from ewe's milk, plain, around 5% fat","Fromage blanc, nature, au lait de brebis, 5% MG environ",0.3636,A
-croissant,croissants butter,1,7619,"Croissant, pure butter (average)","Croissant pur beurre, sans précision (aliment moyen)",0.9667,D
-croissant,croissants butter,2,7603,Croissant (average),"Croissant, sans précision (aliment moyen)",0.8,D
-croissant,croissants butter,3,7621,"Croissant, pure butter, prepacked","Croissant pur beurre, préemballé",0.8,A
-bizcocho,cake pound commercially prepared butter,1,23080,"Butter pound cake, traditional","Quatre-quarts (beurre, oeufs, sucre, farine), artisanal",0.6,A
-bizcocho,cake pound commercially prepared butter,2,23081,"Butter pound cake, prepacked","Quatre-quarts (beurre, oeufs, sucre, farine), préemballé",0.6,A
-bizcocho,cake pound commercially prepared butter,3,23000,Cake (average),Gâteau (aliment moyen),0.55,D
-donut,doughnuts cake-type plain,1,23880,"Doughnut, plain, sprinkled with sugar","Beignet ou donut rond moelleux, sans fourrage, saupoudré de sucre",0.7,A
-donut,doughnuts cake-type plain,2,23881,"Doughnut filled with fruit filling (e.g. jam), prepacked-> ARCHIVE","Beignet ou donut fourré aux fruits (fourrage type confiture), préemballé",0.4111,A
-donut,doughnuts cake-type plain,3,23885,"Doughnut filled or covered with chocolate or with chocolate and hazelut paste, prepacked","Beignet ou donut fourré ou nappé goût chocolat ou chocolat noisette, préemballé",0.4111,A
-chocolate_leche,candies milk chocolate,1,31004,"Milk chocolate, bar","Chocolat au lait, tablette",0.5,A
-chocolate_leche,candies milk chocolate,2,31012,"Chocolate confectionery or bar, with milk",Barre ou confiserie chocolatée au lait,0.4,A
-chocolate_leche,candies milk chocolate,3,31098,"Chocolate bar, milk chocolate, with nougat",Barre chocolat au lait avec nougat,0.4,A
-cacao_soluble,cocoa mix powder,1,18100,"Cocoa powder, no added sugars, powder, instant","Cacao, sans sucres ajoutés, poudre soluble",0.6333,A
-cacao_soluble,cocoa mix powder,2,42501,Cocoa powder for baby beverage,Poudre cacaotée pour bébé,0.6333,A
-cacao_soluble,cocoa mix powder,3,18101,"Cocoa or chocolate powder, for beverages, with sugar(s)","Poudre cacaotée ou au chocolat pour boisson, sucrée",0.5857,A
-natillas,puddings vanilla ready-to-eat,1,11303,"Fish stock, ready to eat, prepacked","Fumet de poisson, prêt à consommer, préemballé",0.375,D
-natillas,puddings vanilla ready-to-eat,2,8703,"Black pudding, to cook","Boudin noir, à cuire",0.2857,A
-natillas,puddings vanilla ready-to-eat,3,8801,"White pudding, to cook","Boudin blanc, à cuire",0.2857,D
-flan,desserts flan caramel custard prepared-from-recipe,1,24999,Dessert (average),Dessert (aliment moyen),0.4667,D
-flan,desserts flan caramel custard prepared-from-recipe,2,39247,"Custard dessert, caramel, refrigerated","Crème dessert au caramel, rayon frais",0.4286,A
-flan,desserts flan caramel custard prepared-from-recipe,3,23008,"Dessert, Opera cake type",Entremets type Opéra,0.425,A
-helado,ice creams vanilla,1,39515,"Ice cream, in box","Glace ou crème glacée, en bac",0.8,A
-helado,ice creams vanilla,2,39533,Ice cream log,Bûche glacée,0.8,A
-helado,ice creams vanilla,3,31035,"Ice cream bar, chocolate",Barre glacée chocolatée,0.7,A
-arroz_leche,puddings rice ready-to-eat,1,11303,"Fish stock, ready to eat, prepacked","Fumet de poisson, prêt à consommer, préemballé",0.375,D
-arroz_leche,puddings rice ready-to-eat,2,8703,"Black pudding, to cook","Boudin noir, à cuire",0.2857,A
-arroz_leche,puddings rice ready-to-eat,3,8801,"White pudding, to cook","Boudin blanc, à cuire",0.2857,D
-proteina_soja,soy protein isolate,1,20903,Soy protein,Isolat de soja,0.9667,C
-proteina_soja,soy protein isolate,2,20591,"Soy protein, textured, rehydrated","Protéine de soja texturée, réhydratée",0.7,A
-proteina_soja,soy protein isolate,3,9902,"Soy vermicelli, dry, raw","Vermicelles de soja sèches, crues",0.55,A
-gelatina,gelatins dry powder unsweetened,1,4002,"Potato, peeled, roasted/baked","Pomme de terre, sans peau, rôtie/cuite au four",0.25,B
-gelatina,gelatins dry powder unsweetened,2,4003,"Potato, boiled/cooked in water","Pomme de terre, bouillie/cuite à l'eau",0.25,A
-gelatina,gelatins dry powder unsweetened,3,4007,"Potato, new, boiled/cooked in water","Pomme de terre nouvelle ou primeur, bouillie/cuite à l'eau",0.25,D
+fideos,"Noodles, egg, enriched, cooked",1,22011,"Egg, poached",Oeuf poché,0.75,D
+fideos,"Noodles, egg, enriched, cooked",2,25243,"Noodles, asian style, instant, flavoured, cooked","Nouilles asiatiques instantanées, aromatisées, cuites",0.7167,A
+fideos,"Noodles, egg, enriched, cooked",3,25183,"Noodles with shrimps, prepacked, sautéed/pan-fried, without added fat","Nouilles aux crevettes, préemballées, sautées/poêlées",0.6929,A
+arroz_basmati,"Rice, white, long-grain, parboiled, enriched, cooked",1,9105,"Rice, white, parboiled, cooked, no added salt","Riz blanc étuvé, cuit, sans sel ajouté",1.05,A
+arroz_basmati,"Rice, white, long-grain, parboiled, enriched, cooked",2,9104,"Rice, white, cooked, no added salt","Riz blanc, cuit, sans sel ajouté",0.8833,A
+arroz_basmati,"Rice, white, long-grain, parboiled, enriched, cooked",3,9107,"Rice, white, pre-cooked or instant, cooked, no added salt","Riz blanc, précuit, cuit, sans sel ajouté",0.8,D
+bulgur,"Bulgur, cooked",1,9691,"Wheat bulgur, cooked, no added salt","Boulgour de blé, cuit, sans sel ajouté",0.5833,A
+bulgur,"Bulgur, cooked",2,4002,"Potato, peeled, roasted/baked","Pomme de terre, sans peau, rôtie/cuite au four",0.25,B
+bulgur,"Bulgur, cooked",3,4003,"Potato, boiled/cooked in water","Pomme de terre, bouillie/cuite à l'eau",0.25,A
+maiz_dulce,"Corn, sweet, yellow, cooked, boiled, drained, without salt",1,20066,"Corn, sweet, canned, drained","Maïs doux, appertisé, égoutté",0.8,A
+maiz_dulce,"Corn, sweet, yellow, cooked, boiled, drained, without salt",2,20049,"Corn, on the cob, cooked","Maïs doux, en épis, cuit",0.75,C
+maiz_dulce,"Corn, sweet, yellow, cooked, boiled, drained, without salt",3,19999,"Sweet pepper, green , yellow or red, cooked (average)","Poivron, vert, jaune ou rouge, cuit (aliment moyen)",0.5833,D
+trigo_sarraceno,"Buckwheat groats, roasted, cooked",1,9540,Buckwheat flour,Farine de sarrasin,0.6333,A
+trigo_sarraceno,"Buckwheat groats, roasted, cooked",2,23801,"Buckwheat crepe, plain,  to be filled, prepacked","Galette de sarrasin, nature, souple (à garnir) préemballée",0.425,A
+trigo_sarraceno,"Buckwheat groats, roasted, cooked",3,25581,"Crepe or buckwheat pancake, filled with mushrooms and béchamel sauce, prepacked, cooked","Crêpe ou galette béchamel et champignon, préemballée, cuite",0.3611,A
+pan_molde,"Bread, white, commercially prepared (includes soft bread crumbs)",1,7000,Bread (average),Pain (aliment moyen),0.5,D
+pan_molde,"Bread, white, commercially prepared (includes soft bread crumbs)",2,7170,"Bread, panini",Pain panini,0.4667,D
+pan_molde,"Bread, white, commercially prepared (includes soft bread crumbs)",3,7180,"Bread, pita",Pain pita,0.4667,A
+pan_molde_integral,"Bread, whole-wheat, commercially prepared",1,7000,Bread (average),Pain (aliment moyen),0.55,D
+pan_molde_integral,"Bread, whole-wheat, commercially prepared",2,7170,"Bread, panini",Pain panini,0.5,D
+pan_molde_integral,"Bread, whole-wheat, commercially prepared",3,7180,"Bread, pita",Pain pita,0.5,A
+pan_centeno,"Bread, rye",1,7000,Bread (average),Pain (aliment moyen),0.8,D
+pan_centeno,"Bread, rye",2,7125,Rye and wheat bread,Pain de seigle et froment,0.6667,A
+pan_centeno,"Bread, rye",3,7170,"Bread, panini",Pain panini,0.6333,D
+pan_tostado,"Crackers, melba toast, plain",1,7347,"Wheat cracker, with seeds",Cracker de table aux graines,0.2,A
+pan_tostado,"Crackers, melba toast, plain",2,7351,Wheat crackers,Cracker de table au froment,0.2,A
+pan_tostado,"Crackers, melba toast, plain",3,8937,"Quenelle, plain, raw","Quenelle nature, à cuire",0.2,A
+tortitas_arroz,"Snacks, rice cakes, brown rice, plain, unsalted",1,18904,"Rice drink, plain, prepacked","Boisson au riz, nature, préemballée",0.25,A
+tortitas_arroz,"Snacks, rice cakes, brown rice, plain, unsalted",2,23935,"Soft cake, plain, prepacked","Gâteau moelleux nature, préemballé",0.25,A
+tortitas_arroz,"Snacks, rice cakes, brown rice, plain, unsalted",3,38420,"Puffed salty snacks, plain","Biscuit ou cracker apéritif, soufflé, nature",0.25,A
+copos_maiz,"Cereals ready-to-eat, RALSTON Corn Flakes",1,32029,"Cereal flakes with fruits, not fortified","Pétales de céréales aux fruits, non enrichis en vitamines et minéraux",0.55,A
+copos_maiz,"Cereals ready-to-eat, RALSTON Corn Flakes",2,32028,"Cereal flakes with chocolate, with or without nuts, not fortified","Pétales de céréales au chocolat, avec ou sans fruits à coque, non enrichis en vitamines et minéraux",0.5222,A
+copos_maiz,"Cereals ready-to-eat, RALSTON Corn Flakes",3,32042,"Cereal flakes, plain, with sugar(s), not fortified","Pétales de céréales, nature, sucrées, non enrichies en vitamines et minéraux",0.5222,A
+muesli,"Cereals ready-to-eat, granola, homemade",1,31106,Cereal bar with chocolate,Barre céréalière au chocolat,0.425,A
+muesli,"Cereals ready-to-eat, granola, homemade",2,31113,Cereal bar with fruit,Barre céréalière aux fruits,0.425,A
+muesli,"Cereals ready-to-eat, granola, homemade",3,32029,"Cereal flakes with fruits, not fortified","Pétales de céréales aux fruits, non enrichis en vitamines et minéraux",0.425,A
+salvado_avena,"Oat bran, raw",1,9640,Oat bran,Son d'avoine,1.3,C
+salvado_avena,"Oat bran, raw",2,9310,"Oat, raw","Avoine, crue",1.05,C
+salvado_avena,"Oat bran, raw",3,32140,Oat flakes,Flocons d'avoine,0.6333,A
+patata_asada,"Potatoes, baked, flesh, without salt",1,4047,Mashed potatoes (average),Purée de pomme de terre (aliment moyen),0.5,D
+patata_asada,"Potatoes, baked, flesh, without salt",2,25124,Stewed lamb garnished with potatoes and other vegetables,Navarin d'agneau aux légumes,0.45,D
+patata_asada,"Potatoes, baked, flesh, without salt",3,20832,"Sweet potatoes, pulp, steamed, sampled in the island of La Martinique","Patate douce, pulpe, cuite à la vapeur, prélevée à la Martinique",0.3929,A
+patatas_fritas,"Potatoes, french fried, all types, salt added in processing, frozen, home-prepared, oven heated",1,4044,"French fries or chips, frozen, pre-fried, raw, to cook in the oven","Frites de pommes de terre, surgelées, préfrites, pour cuisson au four",0.5,A
+patatas_fritas,"Potatoes, french fried, all types, salt added in processing, frozen, home-prepared, oven heated",2,20071,"French bean, frozen, cooked","Haricot vert, surgelé, cuit",0.5,C
+patatas_fritas,"Potatoes, french fried, all types, salt added in processing, frozen, home-prepared, oven heated",3,4030,"French fries or chips, frozen, roasted/baked","Frites de pommes de terre, surgelées, rôties/cuites au four",0.4722,A
+pure_patata,"Potatoes, mashed, home-prepared, whole milk added",1,4018,"Mashed potatoes, prepared with milk and butter, no added salt","Purée de pomme de terre, avec lait et beurre, sans sel ajouté",0.4286,C
+pure_patata,"Potatoes, mashed, home-prepared, whole milk added",2,4040,"Mashed potatoes, prepared with milk and butter, salted","Purée de pomme de terre, avec lait et beurre, salée",0.4286,A
+pure_patata,"Potatoes, mashed, home-prepared, whole milk added",3,4017,"Mashed potatoes, made from flakes, reconstituted with whole milk, with added fat","Purée de pomme de terre, à base de flocons, reconstituée avec lait entier et matière grasse",0.4,C
+acelgas,"Chard, swiss, cooked, boiled, drained, without salt",1,20005,"Swiss chard, stalk without leaves, cooked","Bette ou blette, côte (sans feuille), cuite",0.75,A
+acelgas,"Chard, swiss, cooked, boiled, drained, without salt",2,20301,"Swiss chard, leaf and stalk, boiled/cooked in water","Bette ou blette, côte et feuille, bouillie/cuite à l'eau",0.65,A
+acelgas,"Chard, swiss, cooked, boiled, drained, without salt",3,4002,"Potato, peeled, roasted/baked","Pomme de terre, sans peau, rôtie/cuite au four",0.25,B
+alcachofa,"Artichokes, (globe or french), cooked, boiled, drained, without salt",1,20000,"Artichoke, globe, cooked","Artichaut, cuit",1.2167,A
+alcachofa,"Artichokes, (globe or french), cooked, boiled, drained, without salt",2,20074,"Artichoke, globe, steamed","Artichaut, cuit à la vapeur sous pression",1.2167,A
+alcachofa,"Artichokes, (globe or french), cooked, boiled, drained, without salt",3,20155,"Artichoke, globe, heart, canned, drained","Artichaut, coeur, appertisé, égoutté",0.7,A
+esparragos,"Asparagus, cooked, boiled, drained",1,20349,"Asparagus, boiled/cooked in water (average)","Asperge, bouillie/cuite à l'eau (aliment moyen)",1.05,D
+esparragos,"Asparagus, cooked, boiled, drained",2,20277,"Asparagus, white, boiled/cooked in water","Asperge blanche, bouillie/cuite à l'eau",0.8833,A
+esparragos,"Asparagus, cooked, boiled, drained",3,20299,"Asparagus, green, boiled/cooked in water","Asperge verte, bouillie/cuite à l'eau",0.8833,A
+puerro,"Leeks, (bulb and lower leaf-portion), cooked, boiled, drained, with salt",1,20040,"Leek, cooked","Poireau, cuit",0.75,D
+puerro,"Leeks, (bulb and lower leaf-portion), cooked, boiled, drained, with salt",2,20327,"Leek, boiled/cooked in water","Poireau, bouilli/cuit à l'eau",0.7167,A
+puerro,"Leeks, (bulb and lower leaf-portion), cooked, boiled, drained, with salt",3,20135,"Leeks fondue or slow-simmered leeks, prepacked","Fondue de poireau, préemballée",0.4111,D
+repollo,"Cabbage, cooked, boiled, drained, without salt",1,20015,"Green cabbage, cooked","Chou vert, cuit",0.75,A
+repollo,"Cabbage, cooked, boiled, drained, without salt",2,20310,"Red cabbage, braised","Chou rouge, cuit à l'étouffée",0.75,A
+repollo,"Cabbage, cooked, boiled, drained, without salt",3,20355,"Red cabbage, cooked (average)","Chou rouge, cuit (aliment moyen)",0.75,D
+coles_bruselas,"Brussels sprouts, cooked, boiled, drained, without salt",1,20309,"Brussels sprout, boiled/cooked in water","Chou de Bruxelles, bouilli/cuit à l'eau",1.2167,A
+coles_bruselas,"Brussels sprouts, cooked, boiled, drained, without salt",2,20077,"Brussels sprout, canned, drained","Chou de Bruxelles, appertisé, égoutté",0.9667,D
+coles_bruselas,"Brussels sprouts, cooked, boiled, drained, without salt",3,20058,"Brussels sprout, raw","Chou de Bruxelles, cru",0.8,C
+calabaza,"Pumpkin, cooked, boiled, drained, without salt",1,20096,"Pumpkin, cooked","Potiron, cuit",1.55,A
+calabaza,"Pumpkin, cooked, boiled, drained, without salt",2,20332,"Pumpkin, roasted/baked","Potiron, rôti/cuit au four",1.55,A
+calabaza,"Pumpkin, cooked, boiled, drained, without salt",3,20292,"Pumpkin (cucurbita moschata), flesh without skin, cooked","Courge butternut (doubeurre), chair sans peau, cuite",0.8833,A
+remolacha,"Beets, cooked, boiled, drained",1,4002,"Potato, peeled, roasted/baked","Pomme de terre, sans peau, rôtie/cuite au four",0.25,B
+remolacha,"Beets, cooked, boiled, drained",2,4003,"Potato, boiled/cooked in water","Pomme de terre, bouillie/cuite à l'eau",0.25,A
+remolacha,"Beets, cooked, boiled, drained",3,4007,"Potato, new, boiled/cooked in water","Pomme de terre nouvelle ou primeur, bouillie/cuite à l'eau",0.25,D
+pimiento_verde,"Peppers, sweet, green, raw",1,20085,"Sweet pepper, green, raw","Poivron vert, cru",1.25,A
+pimiento_verde,"Peppers, sweet, green, raw",2,20041,"Sweet pepper, green, yellow or red, raw","Poivron, vert, jaune ou rouge, cru",0.85,A
+pimiento_verde,"Peppers, sweet, green, raw",3,20087,"Sweet pepper, red, raw","Poivron rouge, cru",0.75,A
+setas,"Mushrooms, oyster, raw",1,20114,"Oyster mushroom, raw","Champignon, pleurote, crue",1.25,B
+setas,"Mushrooms, oyster, raw",2,20010,"Mushroom, all types, raw","Champignon, tout type, cru",1.05,C
+setas,"Mushrooms, oyster, raw",3,10011,"Oyster, raw","Huître, sans précision, crue",0.75,A
+tomate_triturado,"Tomatoes, red, ripe, canned, packed in tomato juice",1,20137,"Tomato, peeled, canned, in juice, solids and liquids","Tomate, pelée, appertisée, au jus, non égouttée",0.3333,B
+tomate_triturado,"Tomatoes, red, ripe, canned, packed in tomato juice",2,20169,"Tomato flesh without skin, canned","Tomate, chair, appertisée",0.2857,A
+tomate_triturado,"Tomatoes, red, ripe, canned, packed in tomato juice",3,2026,"Tomato juice, pure juice, 3 g salt/L","Jus de tomate, pur jus, salé à 3 g/L",0.25,A
+nabo,"Turnips, cooked, boiled, drained, without salt",1,20033,"Turnip, cooked","Navet, cuit",1.55,A
+nabo,"Turnips, cooked, boiled, drained, without salt",2,20321,"Turnip, boiled/cooked in water","Navet, bouilli/cuit à l'eau",1.05,A
+nabo,"Turnips, cooked, boiled, drained, without salt",3,20064,"Turnip, peeled, raw","Navet, pelé, cru",0.3,C
+verduras_menestra,"Vegetables, mixed, frozen, cooked, boiled, drained, without salt",1,25199,"Vegetable rosti, pre-fried, frozen","Palet ou galette de légumes, préfrit, surgelé",0.95,C
+verduras_menestra,"Vegetables, mixed, frozen, cooked, boiled, drained, without salt",2,25208,"Vegetable rosti, pre-fried, frozen, cooked","Palet ou galette de légumes, préfrit, surgelé, cuit",0.95,A
+verduras_menestra,"Vegetables, mixed, frozen, cooked, boiled, drained, without salt",3,20262,"Vegetables, pan-fried without mushrooms, seasonned, frozen, raw","Poêlée de légumes assaisonnés sans champignon, surgelée, crue",0.8833,A
+pepino,"Cucumber, with peel, raw",1,20019,"Cucumber, flesh and skin, raw","Concombre, chair et peau, cru",1.05,C
+pepino,"Cucumber, with peel, raw",2,20210,"Cucumber, flesh without skin, raw","Concombre, chair sans peau, cru",1.05,A
+pepino,"Cucumber, with peel, raw",3,20808,"Cucumber, flesh without skin, with seeds, raw, sampled in the island of La Martinique","Concombre, chair sans peau, avec pépins, cru, prélevé à la Martinique",0.7167,A
+rucula,"Arugula, raw",1,4000,"Tapioca, raw","Tapioca ou perles du Japon, cru",0.25,C
+rucula,"Arugula, raw",2,4008,"Potato, peeled, raw","Pomme de terre, sans peau, crue",0.25,B
+rucula,"Arugula, raw",3,4013,"Noisette potato, frozen, raw","Pomme de terre noisette, surgelée, à cuire",0.25,A
+canonigos,"Lettuce, green leaf, raw",1,20295,"Lettuce, oak-leaf, raw","Salade feuille de chêne, crue",1.05,A
+canonigos,"Lettuce, green leaf, raw",2,20031,"Lettuce, raw","Laitue, crue",0.8833,B
+canonigos,"Lettuce, green leaf, raw",3,20288,"Lettuce, sucrine, raw","Salade sucrine, crue",0.8,A
+endibia,"Chicory, witloof, raw",1,20026,"Chicory, raw","Endive, crue",1.05,A
+endibia,"Chicory, witloof, raw",2,18152,"Chicory, powder, instant","Chicorée, poudre soluble",0.55,A
+endibia,"Chicory, witloof, raw",3,25073,"Chicory with ham in sauce, prepacked","Endive au jambon, préemballée",0.5,A
+lombarda,"Cabbage, red, raw",1,20014,"Red cabbage, raw","Chou rouge, cru",1.25,A
+lombarda,"Cabbage, red, raw",2,9109,"Rice, red, raw","Riz rouge, cru",0.5833,A
+lombarda,"Cabbage, red, raw",3,13019,"Red currant, raw","Groseille, crue",0.5833,A
+apio,"Celery, raw",1,11044,"Salt, with celery",Sel au céleri,1.3,D
+apio,"Celery, raw",2,20023,"Celery stalk, raw","Céleri branche, cru",1.05,A
+apio,"Celery, raw",3,20078,"Celery stalk, canned, drained","Céleri branche, appertisé, égoutté",0.6333,C
+zanahoria_rallada,"Carrots, raw",1,20009,"Carrot, raw","Carotte, crue",1.55,A
+zanahoria_rallada,"Carrots, raw",2,20208,"Carrot, frozen, raw","Carotte, surgelée, crue",1.05,B
+zanahoria_rallada,"Carrots, raw",3,20007,"Carrot, canned, drained","Carotte, appertisée, égouttée",0.8,C
+ajo,"Garlic, raw",1,11000,"Garlic, raw","Ail, cru",1.55,A
+ajo,"Garlic, raw",2,11023,"Garlic, dried, powder","Ail séché, poudre",1.05,B
+ajo,"Garlic, raw",3,11306,"Garlic, roasted/baked","Ail, rôti/cuit au four",0.8,A
+rabanos,"Radishes, raw",1,4000,"Tapioca, raw","Tapioca ou perles du Japon, cru",0.25,C
+rabanos,"Radishes, raw",2,4008,"Potato, peeled, raw","Pomme de terre, sans peau, crue",0.25,B
+rabanos,"Radishes, raw",3,4013,"Noisette potato, frozen, raw","Pomme de terre noisette, surgelée, à cuire",0.25,A
+mandarina,"Tangerines, (mandarin oranges), raw",1,13024,"Clementine or Mandarin orange, flesh without skin, without seeds, raw","Clémentine ou mandarine, chair sans peau, sans pépins, crue",0.75,A
+mandarina,"Tangerines, (mandarin oranges), raw",2,13034,"Orange, flesh without skin, without seeds, raw","Orange, chair sans peau, sans pépins, crue",0.5833,A
+mandarina,"Tangerines, (mandarin oranges), raw",3,13431,"Orange (local variety), flesh without skin, without seeds, raw, sampled in the island of La Martinique","Orange (variété locale), chair sans peau, sans pépins, prélevée à la Martinique",0.375,A
+melon,"Melons, honeydew, raw",1,13742,"Melon, honeydew, flesh without skin, without seeds, raw","Melon miel ou melon honeydew, chair sans peau, sans pépins, cru",1.55,B
+melon,"Melons, honeydew, raw",2,13026,"Melon, cantaloupe (ex Charentais melon), flesh without skin, without seeds, raw","Melon cantaloup (par ex.: Charentais), chair sans peau, sans pépins, cru",0.75,A
+melon,"Melons, honeydew, raw",3,13430,"Melon, flesh without skin, without seeds, raw, sampled in the island of La Martinique","Melon, chair sans peau, sans pépins, cru, prélevé à la Martinique",0.7167,A
+cerezas,"Cherries, sweet, raw",1,13008,"Cherry, flesh and skin, pitted, raw","Ceriser, chair et peau, sans noyau, crue",0.8833,A
+cerezas,"Cherries, sweet, raw",2,4101,"Sweet potato, raw","Patate douce, crue",0.5833,B
+cerezas,"Cherries, sweet, raw",3,13110,"Morello cherry, raw","Griotte, crue",0.5833,C
+albaricoque,"Apricots, raw",1,13000,"Apricot, pitted, raw","Abricot, dénoyauté, cru",1.05,A
+albaricoque,"Apricots, raw",2,13001,"Apricot, pitted, dried","Abricot, dénoyauté, sec",1.05,A
+albaricoque,"Apricots, raw",3,2043,Apricot nectar,Nectar d'abricot,0.8,A
+ciruela,"Plums, raw",1,13100,"Plum, flesh and skin, pitted, raw","Prune, sans noyau, crue",1.05,B
+ciruela,"Plums, raw",2,13027,"Mirabelle plum, pitted, raw","Prune mirabelle, sans noyau, crue",0.5833,A
+ciruela,"Plums, raw",3,13041,"Greengage plum, pitted, raw","Prune Reine-Claude, sans noyau, crue",0.5833,A
+nectarina,"Nectarines, raw",1,13399,"Nectarine, flesh and skin, pitted, raw (average)","Nectarine ou brugnon, chair et peau, sans noyau, crue (aliment moyen)",1.05,D
+nectarina,"Nectarines, raw",2,13148,"Nectarine, yellow, flesh and skin, pitted, raw","Nectarine ou brugnon, jaune, chair et peau, sans noyau, crue",0.8833,A
+nectarina,"Nectarines, raw",3,13149,"Nectarine, white, flesh and skin, pitted, raw","Nectarine ou brugnon, blanche, chair et peau, sans noyau, crue",0.8833,A
+mango,"Mangos, raw",1,13025,"Mango, flesh without skin, pitted, raw","Mangue, chair sans peau, sans noyau, crue",1.05,A
+mango,"Mangos, raw",2,2023,"Mango juice, fresh","Jus de mangue, frais",0.8,D
+mango,"Mangos, raw",3,2370,Mango nectar,Nectar de mangue,0.8,A
+higos,"Figs, raw",1,13012,"Fig, raw","Figue, crue",1.55,A
+higos,"Figs, raw",2,13013,"Fig, dried","Figue, sèche",1.55,C
+higos,"Figs, raw",3,30994,"Jam, fig",Confiture de figue (extra ou classique),0.5,A
+granada,"Pomegranates, raw",1,13018,"Pomegranate, flesh without skin, with seeds, raw","Grenade, chair sans peau, avec pépins, crue",1.55,A
+granada,"Pomegranates, raw",2,2039,"Pomegranate juice, fresh","Jus de grenade, frais",0.8,D
+granada,"Pomegranates, raw",3,2017,"Pomegranate juice, pure juice","Jus de grenade, pur jus",0.6333,B
+arandanos,"Blueberries, raw",1,13028,"Blueberry, raw","Myrtille, crue",1.55,B
+arandanos,"Blueberries, raw",2,13132,"Blueberry, frozen, raw","Myrtille, surgelée, crue",1.05,C
+arandanos,"Blueberries, raw",3,31068,"Jam, blueberry",Confiture de myrtille (extra ou classique),0.5,A
+frambuesas,"Raspberries, raw",1,13015,"Raspberry, raw","Framboise, crue",1.55,A
+frambuesas,"Raspberries, raw",2,13136,"Raspberry, frozen, raw","Framboise, surgelée, crue",1.05,C
+frambuesas,"Raspberries, raw",3,30998,"Jelly, raspberry",Gelée de framboise (extra ou classique),0.5,A
+caqui,"Persimmons, japanese, raw",1,13066,"Persimmon, flesh and skin, raw","Kaki, chair et peau, cru",1.05,A
+caqui,"Persimmons, japanese, raw",2,13547,"Persimmon, from bush, fruit, raw","Kaki de brousse, fruit, cru",0.75,C
+caqui,"Persimmons, japanese, raw",3,20231,"Chinese or Japanese artichokes, frozen, raw","Crosne, surgelé, cru",0.45,D
+chirimoya,"Cherimoya, raw",1,13056,"Cherimoya, flesh without skin, raw","Anone ou chérimole, chair sans peau, crue",1.55,B
+chirimoya,"Cherimoya, raw",2,4000,"Tapioca, raw","Tapioca ou perles du Japon, cru",0.25,C
+chirimoya,"Cherimoya, raw",3,4008,"Potato, peeled, raw","Pomme de terre, sans peau, crue",0.25,B
+papaya,"Papayas, raw",1,13035,"Papaya, flesh without skin, raw","Papaye, chair sans peau, crue",1.55,A
+papaya,"Papayas, raw",2,2045,Papaya nectar,Nectar de papaye,0.8,C
+papaya,"Papayas, raw",3,20829,"Papaya immature, flesh without skin, raw, from Martinique","Papaye verte, chair sans peau, crue, prélevée à la Martinique",0.8,A
+limon,"Lemon juice, raw",1,13009,"Lemon, flesh without skin, without seeds, raw","Citron, chair sans peau, sans pépins, cru",1.05,A
+limon,"Lemon juice, raw",2,2007,"Lemon juice, homemade","Jus de citron, fait maison",0.9667,B
+limon,"Lemon juice, raw",3,2028,"Lemon juice, pure juice","Jus de citron, pur jus",0.9667,C
+zumo_naranja,"Orange juice, raw (Includes foods for USDA's Food Distribution Program)",1,13034,"Orange, flesh without skin, without seeds, raw","Orange, chair sans peau, sans pépins, crue",0.7167,A
+zumo_naranja,"Orange juice, raw (Includes foods for USDA's Food Distribution Program)",2,13431,"Orange (local variety), flesh without skin, without seeds, raw, sampled in the island of La Martinique","Orange (variété locale), chair sans peau, sans pépins, prélevée à la Martinique",0.6409,A
+zumo_naranja,"Orange juice, raw (Includes foods for USDA's Food Distribution Program)",3,2013,"Orange juice, fresh","Jus d'orange, frais",0.6333,C
+compota_manzana,"Applesauce, canned, unsweetened, with added ascorbic acid",1,4011,"Potato, canned, drained","Pomme de terre, appertisée, égouttée",0.1667,C
+compota_manzana,"Applesauce, canned, unsweetened, with added ascorbic acid",2,15039,"Chestnut, canned","Châtaigne ou marron, appertisé",0.1667,A
+compota_manzana,"Applesauce, canned, unsweetened, with added ascorbic acid",3,20007,"Carrot, canned, drained","Carotte, appertisée, égouttée",0.1667,C
+pasas,"Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",1,13046,Raisin,Raisin sec,0.4429,A
+pasas,"Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",2,7720,"Raisin puff pastry (Viennese pastries), from bakery","Pain aux raisins (viennoiserie), artisanal",0.3833,A
+pasas,"Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",3,31070,"Dark chocolate, with dried fruits (nuts, almonds, raisin, praliné), bar","Chocolat noir aux fruits secs (noisettes, amandes, raisins, praline), tablette",0.1538,A
+datiles,"Dates, medjool",1,13011,"Date, flesh and skin, pitted, dried","Datte, chair et peau, sans noyau, sèche",0.6333,A
+datiles,"Dates, medjool",2,13523,"Desert date, flesh and skin, pitted, raw","Datte du désert, chair et peau, sans noyau, crue",0.25,D
+datiles,"Dates, medjool",3,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
+orejones,"Apricots, dried, sulfured, uncooked",1,13000,"Apricot, pitted, raw","Abricot, dénoyauté, cru",0.8833,A
+orejones,"Apricots, dried, sulfured, uncooked",2,13001,"Apricot, pitted, dried","Abricot, dénoyauté, sec",0.8833,A
+orejones,"Apricots, dried, sulfured, uncooked",3,13623,"Apricot, pitted, dried, rehydrated to 35-45% water","Abricot, dénoyauté, sec, moelleux (réhydraté à 35-45%)",0.7167,A
+ciruelas_pasas,"Plums, dried (prunes), uncooked",1,13100,"Plum, flesh and skin, pitted, raw","Prune, sans noyau, crue",0.8833,B
+ciruelas_pasas,"Plums, dried (prunes), uncooked",2,13027,"Mirabelle plum, pitted, raw","Prune mirabelle, sans noyau, crue",0.5,A
+ciruelas_pasas,"Plums, dried (prunes), uncooked",3,13041,"Greengage plum, pitted, raw","Prune Reine-Claude, sans noyau, crue",0.5,A
+higos_secos,"Figs, dried, uncooked",1,13012,"Fig, raw","Figue, crue",1.55,A
+higos_secos,"Figs, dried, uncooked",2,13013,"Fig, dried","Figue, sèche",1.55,C
+higos_secos,"Figs, dried, uncooked",3,30994,"Jam, fig",Confiture de figue (extra ou classique),0.5,A
+avellanas,"Nuts, hazelnuts or filberts, dry roasted, without salt added",1,15033,"Hazelnut, grilled, no added salt","Noisette grillée, sans sel ajouté",0.5,B
+avellanas,"Nuts, hazelnuts or filberts, dry roasted, without salt added",2,15050,"Hazelnut, grilled, salted","Noisette grillée, salée",0.5,A
+avellanas,"Nuts, hazelnuts or filberts, dry roasted, without salt added",3,15009,"Pistachio nut, grilled, salted","Pistache, grillée, salée",0.45,A
+pistachos,"Nuts, pistachio nuts, dry roasted, without salt added",1,15009,"Pistachio nut, grilled, salted","Pistache, grillée, salée",0.9167,A
+pistachos,"Nuts, pistachio nuts, dry roasted, without salt added",2,15044,"Pistachio nut, grilled, no added salt","Pistache, grillée, sans sel ajouté",0.9167,A
+pistachos,"Nuts, pistachio nuts, dry roasted, without salt added",3,15019,"Cashew nut, grilled, salted","Noix de cajou, grillée, salée",0.5,A
+anacardos,"Nuts, cashew nuts, dry roasted, without salt added",1,15019,"Cashew nut, grilled, salted","Noix de cajou, grillée, salée",0.9167,A
+anacardos,"Nuts, cashew nuts, dry roasted, without salt added",2,15054,"Cashew nut, grilled, no added salt","Noix de cajou, grillée, sans sel ajouté",0.9167,A
+anacardos,"Nuts, cashew nuts, dry roasted, without salt added",3,15055,"Cashew nut, dry-grilled, no added salt","Noix de cajou, grillée à sec, sans sel ajouté",0.9167,A
+pinones,"Nuts, pine nuts, dried",1,15025,Pine nut,Pignon de pin,1.0,A
+pinones,"Nuts, pine nuts, dried",2,15017,Mix of salted nuts and dried fruit,Mélange apéritif de graines salées et fruits séchés,0.45,A
+pinones,"Nuts, pine nuts, dried",3,15048,"Mix of nuts and dried fruit, no added salt","Mélange apéritif de graines et fruits séchés, sans sel ajouté",0.45,A
+pipas_girasol,"Seeds, sunflower seed kernels, dried",1,15011,"Sunflower, seed","Tournesol, graine",0.8,A
+pipas_girasol,"Seeds, sunflower seed kernels, dried",2,17440,Sunflower oil,Huile de tournesol,0.6333,A
+pipas_girasol,"Seeds, sunflower seed kernels, dried",3,15005,"Walnut, kernel, dried","Noix, cerneau, séchée",0.5833,A
+pipas_calabaza,"Seeds, pumpkin and squash seed kernels, dried",1,15064,"Pumpkin and squash, seed, dried","Courge, graine, séchée",1.2167,C
+pipas_calabaza,"Seeds, pumpkin and squash seed kernels, dried",2,20044,"Pumpkin, raw","Potiron, cru",0.8833,D
+pipas_calabaza,"Seeds, pumpkin and squash seed kernels, dried",3,20166,"Pumpkin, flesh without skin, raw","Citrouille, chair sans peau, crue",0.8833,C
+chia,"Seeds, chia seeds, dried",1,15047,"Chia, seed, dried","Chia, graine, séchée",1.55,B
+chia,"Seeds, chia seeds, dried",2,4000,"Tapioca, raw","Tapioca ou perles du Japon, cru",0.25,C
+chia,"Seeds, chia seeds, dried",3,4008,"Potato, peeled, raw","Pomme de terre, sans peau, crue",0.25,B
+lino,"Seeds, flaxseed",1,15034,"Flaxseed, seed","Lin, graine",1.3,A
+lino,"Seeds, flaxseed",2,15052,"Flaxseed, brown, seed","Lin, brun, graine",0.8,A
+lino,"Seeds, flaxseed",3,1000,Pastis (anise-flavoured spirit),Pastis,0.0,C
+sesamo,"Seeds, sesame seeds, whole, dried",1,15010,Sesame seed,"Sésame, graine",0.8,C
+sesamo,"Seeds, sesame seeds, whole, dried",2,15035,"Sesame seed, husked","Sésame, graine décortiquée",0.6333,B
+sesamo,"Seeds, sesame seeds, whole, dried",3,17400,Sesame oil,Huile de sésame,0.6333,C
+crema_cacahuete,"Peanut butter, smooth style, without salt",1,15202,Peanut butter or peanut paste,Beurre de cacahuète ou pâte d'arachide,0.7,B
+crema_cacahuete,"Peanut butter, smooth style, without salt",2,15001,"Peanut, no added salt","Cacahuète, sans sel ajouté",0.5,A
+crema_cacahuete,"Peanut butter, smooth style, without salt",3,15002,"Peanut, grilled, salted","Cacahuète, grillée, salée",0.5,A
+almendras_tostadas,"Nuts, almonds, dry roasted, without salt added",1,15042,"Almond, grilled, salted","Amande, grillée, salée",0.5833,A
+almendras_tostadas,"Nuts, almonds, dry roasted, without salt added",2,15009,"Pistachio nut, grilled, salted","Pistache, grillée, salée",0.5,A
+almendras_tostadas,"Nuts, almonds, dry roasted, without salt added",3,15019,"Cashew nut, grilled, salted","Noix de cajou, grillée, salée",0.5,A
+aceite_girasol,"Oil, sunflower, linoleic, (approx. 65%)",1,17440,Sunflower oil,Huile de tournesol,0.5,A
+aceite_girasol,"Oil, sunflower, linoleic, (approx. 65%)",2,26245,"Tuna, flaked, in sunflower oil, canned, drained","Thon à l'huile de tournesol, miettes, appertisées, égouttées",0.2857,A
+aceite_girasol,"Oil, sunflower, linoleic, (approx. 65%)",3,15011,"Sunflower, seed","Tournesol, graine",0.25,A
+mantequilla,"Butter, without salt",1,11158,"Butter sauce, prepacked","Sauce au beurre, préemballée",0.6333,A
+mantequilla,"Butter, without salt",2,16401,Butter oil or concentrated butter,Huile de beurre ou beurre concentré,0.6333,C
+mantequilla,"Butter, without salt",3,20195,"Butter bean or yellow bean, raw","Haricot beurre, cru",0.6333,C
+margarina,"Margarine, regular, 80% fat, composite, stick, without salt",1,16080,"Solid vegetal fat (margarine type), for frying",Matière grasse ou graisse végétale solide (type margarine) pour friture ou graisse à frire,0.3333,A
+margarina,"Margarine, regular, 80% fat, composite, stick, without salt",2,38415,"Grissini or bread stick, with sesame, reduced fat","Gressin, au sésame, allégé en matière grasse",0.2857,A
+margarina,"Margarine, regular, 80% fat, composite, stick, without salt",3,10099,"Snail, without added fat, cooked","Escargot, cuit",0.25,D
+mayonesa,"Salad dressing, mayonnaise, regular",1,11187,"Salad dressing, prepacked","Sauce crudités ou sauce salade, préemballée",0.8,A
+mayonesa,"Salad dressing, mayonnaise, regular",2,11110,"Salad dressing, (50-75% of oil), prepacked","Sauce vinaigrette (50 à 75% d'huile), préemballée",0.7,A
+mayonesa,"Salad dressing, mayonnaise, regular",3,11198,"Salad dressing, reduced fat, prepacked","Sauce crudités ou sauce salade, allégée en matière grasse, préemballée",0.6333,D
+nata_cocinar,"Cream, fluid, light whipping",1,19436,"Cream, 12-20% fat, light, fluid, refrigerated","Crème 12 à 20% MG, légère, fluide, rayon frais",0.8,D
+nata_cocinar,"Cream, fluid, light whipping",2,19432,"Cream based preparation, light, 5% fat, fluid or thick","Spécialité à base de crème légère 4-5% MG, fluide ou épaisse",0.675,C
+nata_cocinar,"Cream, fluid, light whipping",3,19433,"Cream based preparation, light, about 4% fat, fluid or thick","Spécialité à base de crème légère 4% MG environ, fluide ou épaisse",0.6333,A
+azucar_blanco,"Sugars, granulated",1,31016,"Sugar, white",Sucre blanc,0.6333,C
+azucar_blanco,"Sugars, granulated",2,31017,"Sugar, brown",Sucre roux,0.6333,B
+azucar_blanco,"Sugars, granulated",3,31044,"Sugar, vanilla flavoured",Sucre vanillé,0.55,D
+galletas_maria,"Cookies, vanilla wafers, lower fat",1,24313,"Wafer biscuit, with vanilla filling","Gaufrette, fourrée vanille",0.2857,A
+galletas_maria,"Cookies, vanilla wafers, lower fat",2,28472,"Pork, shoulder lower half, without rind, fat and bone, raw","Porc, hachage sans jarret, sans bateau, découenné, dégraissé, désossé, cru",0.2,A
+galletas_maria,"Cookies, vanilla wafers, lower fat",3,10099,"Snail, without added fat, cooked","Escargot, cuit",0.1667,D
+galletas_integrales,"Crackers, whole-wheat",1,7347,"Wheat cracker, with seeds",Cracker de table aux graines,0.6667,A
+galletas_integrales,"Crackers, whole-wheat",2,7351,Wheat crackers,Cracker de table au froment,0.6667,A
+galletas_integrales,"Crackers, whole-wheat",3,7348,"Wheat cracker, with cheese and seeds",Cracker de table au fromage et aux graines,0.5,A
+magdalena,"Muffins, plain, prepared from recipe, made with low fat (2%) milk",1,23952,"Muffin, with chocolate, prepacked","Muffin, au chocolat, préemballé",0.4,A
+magdalena,"Muffins, plain, prepared from recipe, made with low fat (2%) milk",2,23951,"Muffin, with fruits (e.g. blueberries), prepacked","Muffin, aux fruits (myrtilles et autres), préemballé",0.3909,A
+magdalena,"Muffins, plain, prepared from recipe, made with low fat (2%) milk",3,19712,"Quark from ewe's milk, plain, around 5% fat","Fromage blanc, nature, au lait de brebis, 5% MG environ",0.3636,A
+croissant,"Croissants, butter",1,7619,"Croissant, pure butter (average)","Croissant pur beurre, sans précision (aliment moyen)",0.9667,D
+croissant,"Croissants, butter",2,7603,Croissant (average),"Croissant, sans précision (aliment moyen)",0.8,D
+croissant,"Croissants, butter",3,7621,"Croissant, pure butter, prepacked","Croissant pur beurre, préemballé",0.8,A
+bizcocho,"Cake, pound, commercially prepared, other than all butter, unenriched",1,23000,Cake (average),Gâteau (aliment moyen),0.4429,D
+bizcocho,"Cake, pound, commercially prepared, other than all butter, unenriched",2,23080,"Butter pound cake, traditional","Quatre-quarts (beurre, oeufs, sucre, farine), artisanal",0.375,A
+bizcocho,"Cake, pound, commercially prepared, other than all butter, unenriched",3,23081,"Butter pound cake, prepacked","Quatre-quarts (beurre, oeufs, sucre, farine), préemballé",0.375,A
+donut,"Doughnuts, cake-type, plain, sugared or glazed",1,23880,"Doughnut, plain, sprinkled with sugar","Beignet ou donut rond moelleux, sans fourrage, saupoudré de sucre",0.5857,A
+donut,"Doughnuts, cake-type, plain, sugared or glazed",2,23881,"Doughnut filled with fruit filling (e.g. jam), prepacked-> ARCHIVE","Beignet ou donut fourré aux fruits (fourrage type confiture), préemballé",0.3909,A
+donut,"Doughnuts, cake-type, plain, sugared or glazed",3,23885,"Doughnut filled or covered with chocolate or with chocolate and hazelut paste, prepacked","Beignet ou donut fourré ou nappé goût chocolat ou chocolat noisette, préemballé",0.3909,A
+chocolate_leche,"Candies, milk chocolate",1,31004,"Milk chocolate, bar","Chocolat au lait, tablette",0.5,A
+chocolate_leche,"Candies, milk chocolate",2,31012,"Chocolate confectionery or bar, with milk",Barre ou confiserie chocolatée au lait,0.4,A
+chocolate_leche,"Candies, milk chocolate",3,31098,"Chocolate bar, milk chocolate, with nougat",Barre chocolat au lait avec nougat,0.4,A
+cacao_soluble,"Beverages, Cocoa mix, powder",1,42501,Cocoa powder for baby beverage,Poudre cacaotée pour bébé,0.5,A
+cacao_soluble,"Beverages, Cocoa mix, powder",2,18101,"Cocoa or chocolate powder, for beverages, with sugar(s)","Poudre cacaotée ou au chocolat pour boisson, sucrée",0.4286,A
+cacao_soluble,"Beverages, Cocoa mix, powder",3,11056,"Mix of 4 spices, powder","Quatre épices, poudre",0.4,C
+natillas,"Puddings, vanilla, ready-to-eat",1,11303,"Fish stock, ready to eat, prepacked","Fumet de poisson, prêt à consommer, préemballé",0.375,D
+natillas,"Puddings, vanilla, ready-to-eat",2,8703,"Black pudding, to cook","Boudin noir, à cuire",0.2857,A
+natillas,"Puddings, vanilla, ready-to-eat",3,8801,"White pudding, to cook","Boudin blanc, à cuire",0.2857,D
+flan,"Desserts, flan, caramel custard, prepared-from-recipe",1,24999,Dessert (average),Dessert (aliment moyen),0.4667,D
+flan,"Desserts, flan, caramel custard, prepared-from-recipe",2,39247,"Custard dessert, caramel, refrigerated","Crème dessert au caramel, rayon frais",0.4286,A
+flan,"Desserts, flan, caramel custard, prepared-from-recipe",3,23008,"Dessert, Opera cake type",Entremets type Opéra,0.425,A
+helado,"Ice creams, vanilla",1,39515,"Ice cream, in box","Glace ou crème glacée, en bac",0.8,A
+helado,"Ice creams, vanilla",2,39533,Ice cream log,Bûche glacée,0.8,A
+helado,"Ice creams, vanilla",3,31035,"Ice cream bar, chocolate",Barre glacée chocolatée,0.7,A
+arroz_leche,"Puddings, rice, ready-to-eat",1,11303,"Fish stock, ready to eat, prepacked","Fumet de poisson, prêt à consommer, préemballé",0.375,D
+arroz_leche,"Puddings, rice, ready-to-eat",2,8703,"Black pudding, to cook","Boudin noir, à cuire",0.2857,A
+arroz_leche,"Puddings, rice, ready-to-eat",3,8801,"White pudding, to cook","Boudin blanc, à cuire",0.2857,D
+proteina_soja,Soy protein isolate,1,20903,Soy protein,Isolat de soja,0.9667,C
+proteina_soja,Soy protein isolate,2,20591,"Soy protein, textured, rehydrated","Protéine de soja texturée, réhydratée",0.7,A
+proteina_soja,Soy protein isolate,3,9902,"Soy vermicelli, dry, raw","Vermicelles de soja sèches, crues",0.55,A
+gelatina,"Gelatins, dry powder, unsweetened",1,4002,"Potato, peeled, roasted/baked","Pomme de terre, sans peau, rôtie/cuite au four",0.25,B
+gelatina,"Gelatins, dry powder, unsweetened",2,4003,"Potato, boiled/cooked in water","Pomme de terre, bouillie/cuite à l'eau",0.25,A
+gelatina,"Gelatins, dry powder, unsweetened",3,4007,"Potato, new, boiled/cooked in water","Pomme de terre nouvelle ou primeur, bouillie/cuite à l'eau",0.25,D
