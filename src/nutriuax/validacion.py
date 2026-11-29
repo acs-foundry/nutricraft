@@ -1,7 +1,7 @@
-"""T35 · Validación de NutriUAX frente a Odimet (protocolo prefijado en validacion/odimet/protocolo.md).
+"""T35 · Validación de NutriUAX frente a Odimet (protocolo prefijado en validacion/t35/protocolo.md).
 
-    python -m nutriuax.validacion generar --dir validacion/odimet   # registros sintéticos + cálculo de NutriUAX
-    python -m nutriuax.validacion analizar --dir validacion/odimet  # cuando SM haya rellenado odimet_resultados.csv
+    python -m nutriuax.validacion generar --dir validacion/t35   # registros sintéticos + cálculo de NutriUAX
+    python -m nutriuax.validacion analizar --dir validacion/t35  # cuando SM haya rellenado odimet_resultados.csv
 
 Los menús se generan con el catálogo `base` (69 alimentos comunes en España, fáciles de encontrar en Odimet) y se
 calculan con el `ampliado`, que lo contiene sin cambios. Configuraciones comparadas:
@@ -127,7 +127,7 @@ def _informe(d: Path, tabla: pd.DataFrame, n: int, cumple: dict, mejor_b: int, a
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="python -m nutriuax.validacion", description=__doc__.split("\n")[0])
     ap.add_argument("orden", choices=("generar", "analizar"))
-    ap.add_argument("--dir", type=Path, default=Path("validacion/odimet"))
+    ap.add_argument("--dir", type=Path, default=Path("validacion/t35"))
     a = ap.parse_args(argv)
     if a.orden == "generar":
         generar(a.dir)

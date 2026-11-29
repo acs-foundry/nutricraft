@@ -1,4 +1,4 @@
-"""T35: validación frente a Odimet (protocolo en validacion/odimet/protocolo.md). Aquí se prueban la generación
+"""T35: validación frente a Odimet (protocolo en validacion/t35/protocolo.md). Aquí se prueban la generación
 determinista de los registros y el análisis con valores de Odimet simulados; los reales los introduce SM."""
 from __future__ import annotations
 

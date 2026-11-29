@@ -12,7 +12,7 @@ española de referencia (Odimet)? ¿Mejora la concordancia la capa europea CIQUA
 
 - 20 menús de un día, sintéticos (sin datos de personas), generados por NutriUAX con el catálogo `base` (alimentos
   comunes en España): 5 perfiles × 4 semillas (`uax_mediterranea`, `uax_hiperproteica`, `erc_nd`, `control`,
-  `mantenimiento`). Reproducibles con `python -m nutriuax.validacion generar --dir validacion/odimet`.
+  `mantenimiento`). Reproducibles con `python -m nutriuax.validacion generar --dir validacion/t35`.
 - `registros.csv`: una línea por alimento con su nombre, estado (crudo, cocinado o tal cual) y gramos tal como se comen.
   343 líneas, 58 alimentos distintos.
 
@@ -33,7 +33,7 @@ fibra; se compara `hc − fibra`), fibra, sodio, potasio, fósforo y calcio, por
 2. Elegir en Odimet el alimento que mejor corresponda al nombre **y al estado** (cocinado frente a crudo). Si no existe,
    el más parecido, y anotarlo en la columna `nota` de un `odimet_sustituciones.csv` (registro, linea, alimento elegido).
 3. Copiar los totales del día en `odimet_resultados.csv` (una fila por registro, todas las columnas).
-4. Ejecutar `python -m nutriuax.validacion analizar --dir validacion/odimet`, que escribe `informe.md`.
+4. Ejecutar `python -m nutriuax.validacion analizar --dir validacion/t35`, que escribe `informe.md`.
 
 ## Análisis prefijado
 
@@ -59,3 +59,23 @@ fibra; se compara `hc − fibra`), fibra, sodio, potasio, fósforo y calcio, por
 - Las diferencias pueden venir de la tabla (alimento distinto o variedad distinta) o del estado (crudo frente a
   cocinado); las sustituciones anotadas permiten separarlas.
 - Odimet y CIQUAL pueden compartir fuentes; una buena concordancia de B no demuestra exactitud absoluta.
+
+## Enmienda 1 (29-11-2026), antes de ver ningún dato de referencia
+
+SM no tiene acceso a Odimet. Por decisión de SM, la referencia pasa a ser **CoFID 2021** (McCance and Widdowson's
+The Composition of Foods Integrated Dataset, Reino Unido; Open Government Licence), independiente de USDA FDC y de
+CIQUAL. Esta enmienda se registra en git antes de descargar CoFID.
+
+- **Qué mide ahora**: la concordancia entre tablas de composición (NutriUAX A y B frente a una tabla europea analítica
+  independiente), no la concordancia con una herramienta española. Se informa así en cualquier comunicación.
+- **Emparejamiento**: cada uno de los 58 alimentos de los registros se empareja a mano con el alimento de CoFID que
+  coincida en alimento y estado (crudo, cocinado, tal cual), en `cofid_emparejamiento.csv` con una nota cuando el
+  equivalente sea aproximado. Un alimento sin equivalente honesto queda `pendiente` y los registros que lo contienen
+  salen del análisis de las variables afectadas.
+- **Valores de CoFID**: «Tr» (trazas) = 0; «N» (no determinado) = sin dato. Hidratos: los disponibles de CoFID (como
+  monosacáridos); fibra: AOAC.
+- **Registros incluidos**: por variable, los registros con todos sus alimentos emparejados y con valor de CoFID para esa
+  variable (en lugar de exigir todas las variables a la vez, porque CoFID no siempre determina todos los minerales).
+  Se informa el número de registros de cada variable.
+- **Criterio y regla de decisión**: sin cambios.
+- Odimet, u otra herramienta española, queda como segunda referencia si en el futuro hay acceso (`odimet_resultados.csv`).
