@@ -114,3 +114,21 @@ def test_modo_hogar_carga_el_hogar_por_defecto(monkeypatch, tmp_path):
     assert at.session_state["h_nombre"] == "Familia Sintética"
     assert list(at.session_state["h_tabla"]["id"]) == ["sint1"]
 
+
+
+def test_app_reoptimiza_el_resto():
+    """T44: quitar un alimento desde la app y reoptimizar el resto."""
+    st_testing = pytest.importorskip("streamlit.testing.v1")
+    at = st_testing.AppTest.from_file(APP, default_timeout=180)
+    at.run()
+    at.sidebar.slider[-1].set_value(2)
+    at.button[0].click().run()
+    menu0 = at.session_state["menu"]
+    opciones = at.multiselect(key="reo_quitar").options
+    quitar = next(o for o in opciones if "Comida" in o)
+    at.multiselect(key="reo_quitar").set_value([quitar]).run()
+    [b for b in at.button if b.label == "Reoptimizar el resto"][0].click().run()
+    assert not at.exception, at.exception
+    dif = at.session_state["reo_dif"]
+    assert any(x["cambio"] == "sale" for x in dif["lineas"])
+    assert len(at.session_state["menu"].items) > 0 and at.session_state["menu"] is not menu0

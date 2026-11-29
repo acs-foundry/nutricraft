@@ -24,7 +24,7 @@ def test_cli_anything_craft_verbs(capsys):
 
     assert cli.main(["commands", "--json"]) == 0
     cmds = json.loads(capsys.readouterr().out)
-    assert len(cmds) == 14  # T45: recipe.calculate; T46: participant.documents
+    assert len(cmds) == 15  # T45 recipe.calculate, T46 participant.documents, T44 diet.reoptimize
 
     assert cli.main(["describe", "diet.generate", "--json"]) == 0
     desc = json.loads(capsys.readouterr().out)
@@ -87,7 +87,7 @@ def test_mcp_stdio_lifecycle_tools_and_line_cap(tmp_path):
     lines = [json.loads(x) for x in out_buf.getvalue().decode("utf-8").splitlines() if x.strip()]
     assert len(lines) == 5  # notification produces no response
     assert lines[0]["result"]["serverInfo"]["name"] == "nutriuax-mcp"
-    assert len(lines[2]["result"]["tools"]) == 14  # T45: recipe.calculate; T46: participant.documents
+    assert len(lines[2]["result"]["tools"]) == 15  # T45 recipe.calculate, T46 participant.documents, T44 diet.reoptimize
     doc_payload = json.loads(lines[3]["result"]["content"][0]["text"])
     assert doc_payload["ok"] is True
     # Forbidden write path rejected cleanly by PathSandbox

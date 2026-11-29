@@ -44,12 +44,28 @@ def _redondear(g: float, paso: float = 5.0) -> float:
     return max(paso, round(g / paso) * paso)
 
 
+ESTABILIDAD = 6.0  # recompensa por mantener en su sitio cada alimento del menú anterior al reoptimizar (T44)
+ESTABILIDAD_G = 3.0  # penalización por alejarse de los gramos anteriores (relativa a esos gramos)
+
+
 def generar(comp: Composicion, obj: Objetivos, dias: int = 7, semilla: int = 0,
             vetados: set[str] | None = None, tiempo_max: int = 25, escala_porciones: float | None = None,
-            ) -> Menu:
+            fijados: list[tuple] | None = None, quitados: list[tuple] | None = None,
+            previo: dict[tuple, float] | None = None) -> Menu:
+    """Menú de `dias` días. Para reoptimizar tras editar (T44): `fijados` [(día0, comida, id, gramos|None)] obliga a
+    poner ese alimento (con esos gramos exactos si se dan), `quitados` [(día0, comida, id)] lo prohíbe y `previo`
+    {(día0, comida, id): gramos} premia mantener lo que ya había y sus cantidades. Sin ellos, el modelo es exactamente el de la v1.0."""
     perfil = obj.perfil
     tab = comp.tabla
     vetados = set(vetados or ())
+    fijados = list(fijados or [])
+    quitados = {tuple(q) for q in (quitados or [])}
+    previo = dict(previo or {})
+    for (_, _, f, gr) in fijados:
+        if f in vetados:
+            raise ValueError(f"«{f}» está vetado y no se puede fijar")
+        if gr is None and pd.isna(tab.at[f, "min_g"]):
+            raise ValueError(f"«{f}» no es del catálogo: indica los gramos para fijarlo")
     rng = random.Random(semilla)
     comidas = [m for m in perfil.comidas if m in PLANTILLAS]
     dias_idx = list(range(dias))
@@ -63,7 +79,13 @@ def generar(comp: Composicion, obj: Objetivos, dias: int = 7, semilla: int = 0,
             and not (tab.at[f, "rol"] == "suplemento" and "suplemento" in perfil.excluir_etiquetas)]
         for m in comidas
     }
+    solo_fijado = set()  # (comida, alimento) que solo entra por estar fijado: prohibido en los demás días
+    for (_, m, f, _) in fijados:  # lo que el usuario fija entra aunque no sea habitual en esa comida
+        if m in elegibles and f not in elegibles[m]:
+            elegibles[m].append(f)
+            solo_fijado.add((m, f))
     claves = [(d, m, f) for d in dias_idx for m in comidas for f in elegibles[m]]
+    fij_g = {(d, m, f): gr for (d, m, f, gr) in fijados}
 
     prob = pulp.LpProblem("menu", pulp.LpMinimize)
     x = {k: prob.add_variable(f"x_{k[0]}_{k[1]}_{k[2]}", lowBound=0) for k in claves}
@@ -95,6 +117,23 @@ def generar(comp: Composicion, obj: Objetivos, dias: int = 7, semilla: int = 0,
 
     # --- duras por alimento
     for (d, m, f) in claves:
+        if (d, m, f) in fij_g:
+            prob.addConstraint(y[(d, m, f)] == 1)
+            gr = fij_g[(d, m, f)]
+            if gr is not None:
+                prob.addConstraint(x[(d, m, f)] == float(gr))
+                continue
+        if (d, m, f) in quitados or ((m, f) in solo_fijado and (d, m, f) not in fij_g):
+            prob.addConstraint(y[(d, m, f)] == 0)
+            prob.addConstraint(x[(d, m, f)] == 0)
+            continue
+        if (d, m, f) in previo and (d, m, f) not in quitados:
+            coste.append(-ESTABILIDAD * y[(d, m, f)])
+            g_prev = float(previo[(d, m, f)])
+            dvp = holgura("prev")
+            prob.addConstraint(x[(d, m, f)] - g_prev <= dvp)
+            prob.addConstraint(g_prev - x[(d, m, f)] <= dvp)
+            coste.append(ESTABILIDAD_G / max(g_prev, 1.0) * dvp)
         es_grasa = tab.at[f, "rol"] == "grasa"
         lo = float(tab.at[f, "min_g"]) * (1.0 if es_grasa else esc)
         hi = float(tab.at[f, "max_g"]) * (1.0 if es_grasa else esc)
@@ -113,7 +152,7 @@ def generar(comp: Composicion, obj: Objetivos, dias: int = 7, semilla: int = 0,
 
     for f in tab.index:
         ks = [k for k in claves if k[2] == f]
-        if not ks:
+        if not ks or pd.isna(tab.at[f, "max_semana"]):  # alimentos añadidos a mano: sin tope semanal
             continue
         maxs = int(tab.at[f, "max_semana"])
         maxs = max(1, round(maxs * dias / 7))
@@ -131,6 +170,7 @@ def generar(comp: Composicion, obj: Objetivos, dias: int = 7, semilla: int = 0,
                 roles = GRUPOS[grupo]
                 fs = [f for f in elegibles[m] if roles is None or tab.at[f, "rol"] in roles]
                 expr = pulp.lpSum(y[(d, m, f)] for f in fs)
+                gmax += sum(1 for (dd, mm, ff) in fij_g if dd == d and mm == m and ff in fs)  # hueco para lo fijado
                 if gmin > 0:  # mínimo blando muy penalizado: con muchos vetos el modelo sigue teniendo solución
                     s = holgura("plant")
                     prob.addConstraint(expr + s >= gmin)
@@ -212,14 +252,88 @@ def generar(comp: Composicion, obj: Objetivos, dias: int = 7, semilla: int = 0,
     filas = []
     for (d, m, f) in claves:
         if (y[(d, m, f)].value() or 0) > 0.5 and (x[(d, m, f)].value() or 0) > 0.5:
+            gr = fij_g.get((d, m, f))
             filas.append(dict(dia=DIAS[d % 7], n_dia=d + 1, comida=NOMBRE_COMIDA[m], cod_comida=m, id=f,
-                              nombre=tab.at[f, "nombre"], gramos=_redondear(x[(d, m, f)].value())))
+                              nombre=tab.at[f, "nombre"],
+                              gramos=float(gr) if gr is not None else _redondear(x[(d, m, f)].value())))
     if not filas:
         raise RuntimeError(f"El optimizador no devolvió menú (estado: {estado}).")
     items = pd.DataFrame(filas)
     orden = {m: i for i, m in enumerate(PLANTILLAS)}
     items = items.sort_values(["n_dia", "cod_comida"], key=lambda s: s.map(orden) if s.name == "cod_comida" else s)
     return evaluar(comp, obj, items.reset_index(drop=True), estado)
+
+
+def reoptimizar(menu: Menu, comp: Composicion, cambios: list[dict], tiempo_max: int = 25,
+                semilla: int = 0) -> tuple[Menu, dict]:
+    """Aplica cambios del usuario y reoptimiza el resto manteniendo todo lo posible (T44).
+
+    Cada cambio: {"accion": "fijar"|"quitar"|"cambiar", "n_dia": 1.., "comida": "D"|"MM"|"C"|"M"|"X", "id": ...,
+    "gramos": opcional (fijar), "por": id nuevo (cambiar)}. Devuelve el menú nuevo y las diferencias: líneas que
+    entran, salen o cambian de cantidad y la variación de los objetivos por día."""
+    obj = menu.objetivos
+    dias = int(menu.items["n_dia"].max())
+    comidas = [m for m in obj.perfil.comidas if m in PLANTILLAS]
+    fijados, quitados = [], []
+
+    def _validar(cambio, clave="id"):
+        n_dia, m, f = int(cambio.get("n_dia", 0)), str(cambio.get("comida", "")), str(cambio.get(clave, ""))
+        if not 1 <= n_dia <= dias:
+            raise ValueError(f"día {n_dia} fuera del menú (1–{dias})")
+        if m not in comidas:
+            raise ValueError(f"comida «{m}» no está en este plan ({', '.join(comidas)})")
+        if f not in comp.tabla.index:
+            raise ValueError(f"«{f}» no está en el catálogo")
+        return n_dia - 1, m, f
+
+    for cambio in cambios:
+        accion = cambio.get("accion")
+        if accion == "fijar":
+            d, m, f = _validar(cambio)
+            fijados.append((d, m, f, cambio.get("gramos")))
+        elif accion == "quitar":
+            quitados.append(_validar(cambio))
+        elif accion == "cambiar":
+            d, m, f = _validar(cambio)
+            quitados.append((d, m, f))
+            _, _, nuevo = _validar(cambio, "por")
+            fijados.append((d, m, nuevo, cambio.get("gramos")))
+        else:
+            raise ValueError(f"acción desconocida «{accion}» (usa fijar, quitar o cambiar)")
+    previo = {(int(r.n_dia) - 1, r.cod_comida, r.id): float(r.gramos) for r in menu.items.itertuples()}
+    # lo puesto a mano que el catálogo no prevé en esa comida (p. ej. de la base USDA completa) se mantiene tal cual
+    tocados = {(d, m, f) for (d, m, f) in quitados} | {(d, m, f) for (d, m, f, _) in fijados}
+    for (d, m, f), gramos in previo.items():
+        if (d, m, f) in tocados:
+            continue
+        comidas_f = comp.tabla.at[f, "comidas_set"] if f in comp.tabla.index else set()
+        if not isinstance(comidas_f, set) or m not in comidas_f:
+            fijados.append((d, m, f, gramos))
+    nuevo = generar(comp, obj, dias=dias, semilla=semilla, tiempo_max=tiempo_max, fijados=fijados,
+                    quitados=quitados, previo=previo)
+    return nuevo, diferencias(menu, nuevo)
+
+
+def diferencias(antes: Menu, despues: Menu) -> dict:
+    """Líneas que entran, salen o cambian de cantidad (≥ 5 g) y variación diaria de los objetivos principales."""
+    clave = ["n_dia", "cod_comida", "id"]
+    a = antes.items.groupby(clave)["gramos"].sum()
+    b = despues.items.groupby(clave)["gramos"].sum()
+    nombres = dict(zip(despues.items["id"], despues.items["nombre"])) | dict(zip(antes.items["id"], antes.items["nombre"]))
+    lineas = []
+    for k in sorted(set(a.index) | set(b.index)):
+        ga, gb = float(a.get(k, 0.0)), float(b.get(k, 0.0))
+        cambio = "entra" if ga == 0 else "sale" if gb == 0 else "cantidad" if abs(gb - ga) >= 5 else None
+        if cambio:
+            lineas.append({"n_dia": int(k[0]), "comida": k[1], "id": k[2], "nombre": nombres.get(k[2], k[2]),
+                           "cambio": cambio, "gramos_antes": ga, "gramos_despues": gb})
+    claves_obj = ["kcal", "proteina", "grasa", "hc", "sodio", "potasio", "fosforo", "leu", "lys"]
+    ra, rb = antes.resumen.set_index("n_dia"), despues.resumen.set_index("n_dia")
+    objetivos = [{"n_dia": int(d), "delta": {k: round(float(rb.at[d, k] - ra.at[d, k]), 1) for k in claves_obj}}
+                 for d in ra.index if d in rb.index]
+    fuera = lambda m: int((~comprobar(m).ok).sum())  # noqa: E731
+    return {"lineas": lineas, "objetivos": objetivos, "fuera_de_rango_antes": fuera(antes),
+            "fuera_de_rango_despues": fuera(despues)}
 
 
 def evaluar(comp: Composicion, obj: Objetivos, items: pd.DataFrame, estado: str = "manual") -> Menu:

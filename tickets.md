@@ -38,7 +38,7 @@ Plan: `../20_work/plan_cierre_comerciales.md`. Tabla europea: CIQUAL (no se pide
   - [x] Enmienda 1 (sin acceso a Odimet): referencia CoFID 2021; enmienda 2 (declarada posterior): comparación sobre líneas emparejadas, cobertura media 90 % de la energía
   - [x] Resultado (resultado negativo, se conserva): ni A ni B cumplen por la energía (+6,4 % y +8,0 %); B además falla en sodio. **Decisión prefijada: no activar CIQUAL por defecto.** Exploratorio: con factores de energía comunes la diferencia de A baja a +0,7 % → T52
   - [ ] Segunda referencia española (Odimet u otra) si hay acceso
-- [ ] T44 Edición manual del menú con reoptimización del resto
+- [x] T44 Edición manual del menú con reoptimización del resto (ADR-0013): fijar, quitar, cambiar; estable (premia mantener alimentos y gramos); app, `diet.reoptimize` y `nutriuax-cli reoptimizar`
 - [ ] T41 Revisión clínica de perfiles y vademécum (cuando haya dietista)
 - [ ] T45 Recetario a unas 200 recetas con editor
   - [x] Lote 1: `data/recetas_ampliadas.json` con **109** recetas (33 base + 76 españolas, cobertura 100 %) y editor `receta calcular` / `recipe.calculate` (ADR-0011)

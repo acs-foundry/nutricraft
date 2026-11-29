@@ -80,7 +80,7 @@ nutriuax --modo hogar
 ### 2. Anything-Craft CLI (`nutriuax-cli`)
 
 ```bash
-# Inspect all 14 symmetrical CLI/MCP commands
+# Inspect all 15 symmetrical CLI/MCP commands
 nutriuax-cli commands
 nutriuax-cli describe diet.generate
 
@@ -93,6 +93,9 @@ nutriuax-cli buscar "garbanzos cocidos"
 nutriuax-cli dieta --perfil erc_nd --peso 72 --dias 3 --farmaco ieca_ara2 --farmaco quelantes_fosforo
 nutriuax-cli intercambios --grupo cereales_legumbres
 nutriuax-cli exportar --perfil uax_mediterranea --dias 3 --salida-dir ./dossier_out
+
+# Edit a menu (fix, remove or swap foods) and re-optimize the rest with minimal changes
+nutriuax-cli reoptimizar --entrada edit.json --salida new_menu.json
 
 # Plain-language documents for the participant (menu, shopping list, swaps, drug advice)
 nutriuax-cli participante --perfil erc_nd --codigo P017 --dias 7 --farmaco ieca_ara2 --salida-dir ./plan_out
@@ -114,7 +117,7 @@ nutriuax-cli mcp \
   --automation-write-root /path/to/output
 ```
 
-Exposes 14 sandboxed MCP tools: `nutriuax_doctor`, `nutriuax_recipe_calculate`, `nutriuax_participant_documents`, `nutriuax_profiles_list`, `nutriuax_foods_search`, `nutriuax_clinical_anthropometry`, `nutriuax_diet_generate`, `nutriuax_household_generate`, `nutriuax_exchanges_guide`, `nutriuax_drugs_check`, `nutriuax_survey_diary`, `nutriuax_survey_ffq`, `nutriuax_survey_adherence`, and `nutriuax_report_export`.
+Exposes 15 sandboxed MCP tools: `nutriuax_doctor`, `nutriuax_recipe_calculate`, `nutriuax_participant_documents`, `nutriuax_diet_reoptimize`, `nutriuax_profiles_list`, `nutriuax_foods_search`, `nutriuax_clinical_anthropometry`, `nutriuax_diet_generate`, `nutriuax_household_generate`, `nutriuax_exchanges_guide`, `nutriuax_drugs_check`, `nutriuax_survey_diary`, `nutriuax_survey_ffq`, `nutriuax_survey_adherence`, and `nutriuax_report_export`.
 
 ---
 

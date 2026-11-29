@@ -145,6 +145,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_enc.add_argument("--peso", type=float, default=70.0)
     p_enc.add_argument("--ventana", choices=("1_ano", "8_semanas"), default="1_ano")
 
+    p_reo = sub.add_parser("reoptimizar", help="Fija, quita o cambia alimentos de un menú y reoptimiza el resto (T44)")
+    p_reo.add_argument("--entrada", type=Path, required=True,
+                       help="JSON con perfil, datos de la persona, menu_items y cambios (como diet.reoptimize)")
+    p_reo.add_argument("--salida", type=Path)
+
     p_par = sub.add_parser("participante", help="Documentos para el participante: menú, compra, cambios y pautas (T46)")
     p_par.add_argument("--perfil", default="uax_mediterranea")
     p_par.add_argument("--catalogo", default="base")
@@ -333,6 +338,13 @@ def main(argv: list[str] | None = None) -> int:
                 "efecto_enfermedad_aguda": a.enfermedad_aguda,
             }
             _emit(dispatch("clinical.anthropometry", payload, sb_local), True)
+            return 0
+
+        if a.orden == "reoptimizar":
+            res = dispatch("diet.reoptimize", json.loads(a.entrada.read_text(encoding="utf-8")), sb_local)
+            if a.salida:
+                a.salida.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            _emit(res, True)
             return 0
 
         if a.orden == "participante":

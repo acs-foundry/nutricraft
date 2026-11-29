@@ -281,6 +281,48 @@ with t_edit:
         st.session_state.menu = g.evaluar(comp, obj, ed.reset_index(drop=True), "editado a mano")
         st.rerun()
 
+    st.divider()
+    st.subheader("Reoptimizar el resto")
+    st.caption("Elige qué mantener, quitar o cambiar y el resto del menú se reajusta cambiando lo mínimo posible. "
+               "Lo que añadiste a mano fuera del catálogo se mantiene.")
+    lineas = {f"Día {r.n_dia} · {r.comida} · {r.nombre} ({r.gramos:.0f} g)":
+              (int(r.n_dia), r.cod_comida, r.id, float(r.gramos)) for r in menu.items.itertuples()}
+    r1, r2 = st.columns(2)
+    reo_fijar = r1.multiselect("Mantener exactamente (alimento y gramos)", list(lineas), key="reo_fijar")
+    reo_quitar = r2.multiselect("Quitar", list(lineas), key="reo_quitar")
+    c1, c2 = st.columns(2)
+    reo_cambiar = c1.selectbox("Cambiar este alimento…", ["—"] + list(lineas), key="reo_cambiar")
+    reo_por = c2.selectbox("…por este otro", ["—"] + sorted(nombre_a_id), key="reo_por")
+    if st.button("Reoptimizar el resto", icon=":material/autorenew:"):
+        cambios = [{"accion": "fijar", "n_dia": d, "comida": m, "id": f, "gramos": gr}
+                   for d, m, f, gr in (lineas[e] for e in reo_fijar)]
+        cambios += [{"accion": "quitar", "n_dia": d, "comida": m, "id": f}
+                    for d, m, f, _ in (lineas[e] for e in reo_quitar)]
+        if reo_cambiar != "—" and reo_por != "—":
+            d, m, f, _ = lineas[reo_cambiar]
+            cambios.append({"accion": "cambiar", "n_dia": d, "comida": m, "id": f, "por": nombre_a_id[reo_por]})
+        if not cambios:
+            st.warning("Elige al menos un alimento que mantener, quitar o cambiar.")
+        else:
+            with st.spinner("Reoptimizando el resto del menú…"):
+                try:
+                    nuevo, dif = g.reoptimizar(menu, comp, cambios)
+                    st.session_state.menu = nuevo
+                    st.session_state.reo_dif = dif
+                    st.rerun()
+                except (ValueError, RuntimeError) as e:
+                    st.error(str(e))
+    dif = st.session_state.get("reo_dif")
+    if dif:
+        (st.success if dif["fuera_de_rango_despues"] <= dif["fuera_de_rango_antes"] else st.warning)(
+            f"Último reajuste: {len(dif['lineas'])} líneas cambiadas · criterios fuera de rango "
+            f"{dif['fuera_de_rango_antes']} → {dif['fuera_de_rango_despues']}.")
+        if dif["lineas"]:
+            st.dataframe(pd.DataFrame(dif["lineas"]).rename(columns={
+                "n_dia": "Día", "comida": "Comida", "nombre": "Alimento", "cambio": "Cambio",
+                "gramos_antes": "g antes", "gramos_despues": "g después"}).drop(columns=["id"]),
+                width="stretch", hide_index=True)
+
 with t_nutr:
     ch = g.comprobar(menu)
     n_fuera = int((~ch.ok).sum())

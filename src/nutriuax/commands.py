@@ -261,6 +261,40 @@ def _cmd_household_generate(args: dict[str, Any], sandbox: PathSandbox) -> dict[
     return salida
 
 
+def _cmd_diet_reoptimize(args: dict[str, Any], _sandbox: PathSandbox) -> dict[str, Any]:
+    """Edición manual con reoptimización (T44): parte de un menú (items) y aplica fijar/quitar/cambiar."""
+    clave = str(args.get("perfil", "uax_mediterranea"))
+    if clave not in objetivos.PERFILES:
+        raise ValueError(f"Perfil desconocido «{clave}».")
+    persona = _persona_from_args(args)
+    perfil = objetivos.PERFILES[clave]
+    if perfil.ambito == "hogar":
+        from .seguridad import objetivos_seguros
+
+        obj = objetivos_seguros(persona, perfil)
+    else:
+        obj = objetivos.calcular_objetivos(persona, perfil)
+    comp = composicion.cargar(catalogo=_catalogo(args))
+    items = args.get("menu_items") or []
+    if not items:
+        raise ValueError("`menu_items` es obligatorio: líneas {n_dia, cod_comida, id, gramos} del menú de partida.")
+    import pandas as pd
+
+    df = pd.DataFrame(items)
+    faltan = sorted(set(df["id"]) - set(comp.tabla.index))
+    if faltan:
+        raise ValueError(f"Alimentos del menú que no están en el catálogo: {faltan}")
+    df["dia"] = df["n_dia"].map(lambda d: objetivos.DIAS[(int(d) - 1) % 7])
+    df["comida"] = df["cod_comida"].map(objetivos.NOMBRE_COMIDA)
+    df["nombre"] = df["id"].map(comp.tabla["nombre"])
+    previo = generador.evaluar(comp, obj, df[["dia", "n_dia", "comida", "cod_comida", "id", "nombre", "gramos"]])
+    nuevo, dif = generador.reoptimizar(previo, comp, list(args.get("cambios", [])),
+                                       tiempo_max=int(args.get("tiempo_max", 25)))
+    return {"estado_solver": nuevo.estado, "diferencias": dif,
+            "menu_items": nuevo.items[["n_dia", "cod_comida", "id", "nombre", "gramos"]].to_dict(orient="records"),
+            "resumen_diario": nuevo.resumen.round(2).to_dict(orient="records")}
+
+
 def _cmd_participant_documents(args: dict[str, Any], sandbox: PathSandbox) -> dict[str, Any]:
     """Documentos para el participante (T46): menú semanal, lista de la compra, cambios, pautas por fármaco."""
     out_dir_raw = args.get("output_dir")
@@ -504,6 +538,33 @@ COMMANDS: dict[str, CommandSpec] = {
                 "additionalProperties": False,
             },
             handler=_cmd_diet_generate,
+        ),
+        CommandSpec(
+            id="diet.reoptimize",
+            summary="Edición manual con reoptimización: fija, quita o cambia alimentos de un menú y reoptimiza el resto manteniendo todo lo posible; devuelve el menú nuevo y las diferencias (líneas y objetivos por día).",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "codigo": {"type": "string", "default": "P001"},
+                    "perfil": {"type": "string", "default": "uax_mediterranea"},
+                    "catalogo": {"type": "string", "enum": composicion.catalogos(), "default": "base"},
+                    "sexo": {"type": "string", "enum": ["H", "M"], "default": "M"},
+                    "edad": {"type": "integer", "default": 30},
+                    "peso": {"type": "number", "default": 70.0},
+                    "talla": {"type": "number", "default": 170.0},
+                    "actividad": {"type": "number", "default": 1.55},
+                    "masa_magra": {"type": "number"},
+                    "kcal_manual": {"type": "number"},
+                    "menu_items": {"type": "array", "items": {"type": "object"},
+                                   "description": "Líneas {n_dia, cod_comida, id, gramos} del menú de partida"},
+                    "cambios": {"type": "array", "items": {"type": "object"},
+                                "description": "{accion: fijar|quitar|cambiar, n_dia, comida, id, gramos?, por?}"},
+                    "tiempo_max": {"type": "integer", "default": 25},
+                },
+                "required": ["menu_items", "cambios"],
+                "additionalProperties": False,
+            },
+            handler=_cmd_diet_reoptimize,
         ),
         CommandSpec(
             id="participant.documents",
