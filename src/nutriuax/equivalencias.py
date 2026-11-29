@@ -24,7 +24,7 @@ ALERGENOS_UE = ["gluten", "crustaceos", "huevo", "pescado", "cacahuete", "soja",
 
 # palabras de preparación, tamaño o estado que no cambian el alimento
 _RUIDO = r"""picad[oa]s?|troceado?s?|trocead[oa]s?|en dados|en trozos|en rodajas|en tiras|en juliana|cortad[oa]s?|
-pelad[oa]s?|lavad[oa]s?|rallad[oa]s?|machacad[oa]s?|fresc[oa]s?|grandes?|pequen[oa]s?|median[oa]s?|maduro?s?|madura?s?|
+pelad[oa]s?|lavad[oa]s?|rallad[oa]s?|machacad[oa]s?|(?<!queso\s)(?<!quesos\s)fresc[oa]s?|grandes?|pequen[oa]s?|median[oa]s?|maduro?s?|madura?s?|
 a temperatura ambiente|del tiempo|al gusto|opcional|aprox(imadamente)?|para decorar|para servir|para espolvorear|
 escurrid[oa]s?|congelad[oa]s?|descongelad[oa]s?|limpi[oa]s?|sin piel|sin hueso|sin espinas|sin semillas|deshuesad[oa]s?|
 en polvo|finamente|muy|bien|unos?|unas?|de calidad|ecologic[oa]s?|extra|tierno?s?|tiernas?"""

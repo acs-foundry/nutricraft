@@ -209,3 +209,12 @@ tahini,12166,"Seeds, sesame butter, tahini, from roasted and toasted kernels",,,
 garrofon,16071,"Lima beans, large, mature seeds, raw",,,,True,T45: judión valenciano seco
 grelos,11568,"Turnip greens, raw",,,,True,T45
 leche_oveja,01109,"Milk, sheep, fluid",,1.04,leche,True,T45: la cuajada es leche de oveja cuajada
+pochas,11031,"Lima beans, immature seeds, raw",,,,True,T45: aprox. para alubia fresca (pocha)
+bogavante,15147,"Crustaceans, lobster, northern, raw",,,crustaceos,True,T45
+pez_espada,15110,"Fish, swordfish, raw",,,pescado,True,T45
+copos_maiz,08506,"Cereals ready-to-eat, RALSTON Corn Flakes",,,gluten,False,T45: sin aminoácidos en FDC
+higado_ternera,13325,"Beef, variety meats and by-products, liver, raw",,,,True,T45
+habas_secas,16052,"Broadbeans (fava beans), mature seeds, raw",,,,True,T45
+habas_tiernas,11088,"Broadbeans, immature seeds, raw",,,,True,T45
+cardo,11122,"Cardoon, raw",,,,False,T45: sin aminoácidos en FDC
+arandano,09050,"Blueberries, raw",,,,True,T45

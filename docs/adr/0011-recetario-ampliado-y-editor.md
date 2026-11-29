@@ -19,3 +19,9 @@
   usa recetas nuevas y respeta las alergias.
 - Limitación heredada: la sal añadida se trata como «sin aporte» (ADR-0006), así que el sodio de las recetas no
   incluye la sal de cocinado. Importa en ERC; se deja anotado (T53).
+- Lote 2 (29-11-2026): 96 recetas más → **205** (`scripts/recetas_lote2.py` reconstruye base + lote 1 + lote 2).
+  Cobertura del 100 %. La revisión manual de los pares ingrediente → alimento destapó **fallos de la tabla de
+  equivalencias de la v1.0**, corregidos con tests: `agua.*` cazaba «aguacate» (0 kcal); el normalizador quitaba
+  «fresco» de «queso fresco» (se calculaba como semicurado); «atún en lata» caía en atún fresco; habas secas, hígado de
+  ternera, cardo y arándanos tenían equivalentes demasiado gruesos. Efecto en la v1.0: cambia una receta base, la
+  tortilla de calabacín con queso fresco (510 → 447 kcal); la regresión clínica T19 no usa recetas y no cambia.

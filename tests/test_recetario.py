@@ -104,3 +104,17 @@ def test_cli_receta_calcular(tmp_path, capsys):
     out = json.loads(capsys.readouterr().out)
     assert out["recetas"][0]["sin_equivalencia"] == ["hierba de los montes"]
     assert cli(["receta", "calcular", str(f), "--estricto"]) == 1  # cobertura < mínima
+
+
+@pytest.mark.parametrize("nombre, alimento", [
+    ("aguacate", "aguacate"),            # «agua.*» no debe cazar «aguacate» (fallo de la v1.0)
+    ("agua", "nulo"), ("agua mineral", "nulo"),
+    ("queso fresco", "queso_fresco"), ("quesos frescos", "queso_fresco"),  # «fresco» no se quita tras «queso»
+    ("tomates frescos", "tomate"),
+    ("atun en lata", "atun_lata"), ("atun", "atun"),  # el atún en lata no es fresco
+    ("habas secas", "habas_secas"), ("habas", "habas_tiernas"),
+    ("higado de ternera", "higado_ternera"), ("cardo", "cardo"), ("arandanos", "arandano"),
+])
+def test_equivalencias_corregidas(nombre, alimento):
+    from nutriuax import equivalencias as eq
+    assert eq.resolver(nombre, 100, "g", eq.cargar()).alimento == alimento

@@ -2,7 +2,13 @@ patron,alimento,confianza,revisar
 # Reglas en orden: gana la PRIMERA que encaja con el nombre normalizado (minúsculas, sin tildes ni preparaciones).
 # «.*x» = contiene x; sin «.*» = empieza por x. Revisable por la dietista (columna revisar).
 # --- sin aporte (sal, agua, especias, aromas)
-(sal|sal gorda|sal fina|sal en escamas|pimienta.*|agua.*|hielo.*|cubitos de hielo),nulo,alta,no
+(sal|sal gorda|sal fina|sal en escamas|pimienta.*|agua( .*)?|hielo.*|cubitos de hielo),nulo,alta,no
+# --- T45: reglas específicas antes de las genéricas (hígado, habas, cardo, arándanos)
+(higado de ternera|higado de vaca|higado de buey).*,higado_ternera,alta,no
+(habas secas|habas peladas secas).*,habas_secas,alta,no
+(habas?|habitas)( .*)?,habas_tiernas,alta,no
+(cardos?)( .*)?,cardo,alta,no
+(arandanos?)( .*)?,arandano,alta,no
 (pimenton.*|comino.*|oregano.*|tomillo.*|romero.*|nuez moscada.*|canela.*|clavo.*|clavos.*|azafran.*|colorante.*|curry.*|especias?.*|hierbas.*|eneldo.*|cebollino.*|cilantro.*|guindillas?.*|cayena.*|jengibre molido.*|estragon.*|hierbabuena.*|menta.*|anis.*|vainilla.*|esencia.*|aroma.*|ralladura.*|piel de (limon|naranja).*|cascara de (limon|naranja).*|levadura quimica.*|levadura en polvo.*|impulsor.*|gasificante.*|bicarbonato.*|edulcorante.*|sacarina.*|agar.*|ajo en polvo.*|cebolla en polvo.*|pimientos? de cayena.*|nuez moscada),nulo,alta,no
 (hojas? de laurel|laurel.*),laurel,alta,no
 (sobres? de levadura|palos? de canela|bayas de enebro|noras|nora|granos de pimienta).*,nulo,alta,no
@@ -29,7 +35,7 @@ kefir.*,kefir,alta,no
 queso (emmental|emental|suizo).*,queso_emmental,alta,no
 queso gruyere.*,queso_gruyere,alta,no
 queso (parmesano|grana padano|parmigiano).*,queso_parmesano,alta,no
-queso (de burgos|fresco|blanco|batido).*,queso_fresco,alta,no
+quesos? (de burgos|frescos?|blancos?|batidos?).*,queso_fresco,alta,no
 queso (crema|philadelphia|de untar|mascarpone).*,queso_crema,media,si
 queso mozzarella.*|mozzarella.*,queso_mozzarella,alta,no
 queso (roquefort|azul|cabrales|gorgonzola|stilton|picon).*,queso_azul,alta,no
@@ -191,6 +197,7 @@ cacahuetes?.*|manises?.*,cacahuete,alta,no
 (lomos? de salmon|supremas? de salmon|salmon|truchas?).*,salmon,alta,no
 (atun en aceite|atun de lata|latas? de atun|atun en conserva|bonito en aceite|bonito en conserva).*,atun_lata,alta,no
 (bonito|bonito del norte).*,bonito,alta,no
+(atun en lata|atun claro|atun al natural|ventresca de atun|ventresca|bonito en lata).*,atun_lata,alta,no
 atun.*,atun,alta,no
 (bacalao|lomos? de bacalao|migas de bacalao|bacalao desalado).*,bacalao,alta,no
 (merluza|pescadilla|lomos? de merluza|filetes? de merluza|supremas? de merluza|corazones de merluza|colas? de merluza).*,merluza,alta,no
@@ -242,3 +249,7 @@ jamon.*,jamon_serrano,media,si
 (grelos?|nabizas?).*,grelos,alta,no
 (cuajadas?).*,leche_oveja,media,si
 (ensalada mixta|ensalada verde).*,lechuga,media,si
+(pochas?|alubias? frescas?).*,pochas,media,si
+(bogavante|langosta).*,bogavante,alta,no
+(pez espada|emperador).*,pez_espada,alta,no
+(copos de maiz|cereales de maiz|corn flakes).*,copos_maiz,alta,no
