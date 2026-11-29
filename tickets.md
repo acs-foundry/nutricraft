@@ -34,6 +34,8 @@ Plan: `../20_work/plan_cierre_comerciales.md`. Tabla europea: CIQUAL (no se pide
   - [x] Lote 3: 173 alimentos más → **530** (`data/catalogos/lotes/lote3.csv`); 416/530 con CIQUAL. Descartados los que no tienen dato honrado (sin código USDA completo ni hermano del que deducirlo)
   - Fuera del catálogo a propósito: bebidas, condimentos e ingredientes de receta (van a encuestas y recetario); los platos (cocido, gazpacho, tortilla de patata…) van a T45
 - [ ] T35 Validación frente a Odimet en 20 registros con criterio prefijado (±5 % energía y proteína; ±10 % Na, K, P; Bland-Altman)
+  - [x] Protocolo congelado (`validacion/odimet/protocolo.md`), 20 registros sintéticos, cálculo de NutriUAX A (FDC) y B (CIQUAL), plantilla y análisis automático (`python -m nutriuax.validacion`)
+  - [ ] SM: introducir los 20 registros en Odimet y rellenar `odimet_resultados.csv`; después `analizar`
 - [ ] T44 Edición manual del menú con reoptimización del resto
 - [ ] T41 Revisión clínica de perfiles y vademécum (cuando haya dietista)
 - [ ] T45 Recetario a unas 200 recetas con editor

@@ -1,0 +1,344 @@
+registro,perfil,linea,comida,alimento_id,nombre,estado,gramos,ndb_fdc
+R01,uax_mediterranea,1,Desayuno,queso_fresco,Queso fresco tipo Burgos,tal cual,70.0,01228
+R01,uax_mediterranea,2,Desayuno,avena,Copos de avena,tal cual,45.0,08120
+R01,uax_mediterranea,3,Desayuno,aove,Aceite de oliva virgen extra,tal cual,15.0,04053
+R01,uax_mediterranea,4,Media mañana,almendras,Almendras,tal cual,25.0,12061
+R01,uax_mediterranea,5,Merienda,uvas,Uvas,crudo,130.0,09132
+R01,uax_mediterranea,6,Merienda,miel,Miel,tal cual,15.0,19296
+R01,uax_mediterranea,7,Comida,garbanzos,Garbanzos cocidos,cocinado,220.0,16057
+R01,uax_mediterranea,8,Comida,arroz_blanco,Arroz blanco cocido,cocinado,195.0,20045
+R01,uax_mediterranea,9,Comida,coliflor,Coliflor cocida,cocinado,165.0,11136
+R01,uax_mediterranea,10,Comida,sandia,Sandía,crudo,275.0,09326
+R01,uax_mediterranea,11,Comida,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R01,uax_mediterranea,12,Cena,clara_huevo,Clara de huevo,crudo,100.0,01124
+R01,uax_mediterranea,13,Cena,patata,Patata cocida,cocinado,220.0,11367
+R01,uax_mediterranea,14,Cena,lechuga,Lechuga,crudo,85.0,11251
+R01,uax_mediterranea,15,Cena,pera,Pera,crudo,185.0,09252
+R01,uax_mediterranea,16,Cena,aove,Aceite de oliva virgen extra,tal cual,15.0,04053
+R01,uax_mediterranea,17,Cena,aguacate,Aguacate,crudo,50.0,09037
+R02,uax_mediterranea,1,Desayuno,leche_entera,Leche entera,tal cual,220.0,01077
+R02,uax_mediterranea,2,Desayuno,pan_integral,Pan integral,tal cual,60.0,18075
+R02,uax_mediterranea,3,Desayuno,kiwi,Kiwi,crudo,110.0,09148
+R02,uax_mediterranea,4,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R02,uax_mediterranea,5,Desayuno,mermelada,Mermelada,tal cual,20.0,19297
+R02,uax_mediterranea,6,Media mañana,leche_entera,Leche entera,tal cual,230.0,01077
+R02,uax_mediterranea,7,Merienda,almendras,Almendras,tal cual,25.0,12061
+R02,uax_mediterranea,8,Comida,garbanzos,Garbanzos cocidos,cocinado,190.0,16057
+R02,uax_mediterranea,9,Comida,arroz_blanco,Arroz blanco cocido,cocinado,195.0,20045
+R02,uax_mediterranea,10,Comida,berenjena,Berenjena asada,cocinado,165.0,11210
+R02,uax_mediterranea,11,Comida,melocoton,Melocotón,crudo,165.0,09236
+R02,uax_mediterranea,12,Comida,aove,Aceite de oliva virgen extra,tal cual,15.0,04053
+R02,uax_mediterranea,13,Cena,huevo,Huevo entero cocido,cocinado,65.0,01129
+R02,uax_mediterranea,14,Cena,quinoa,Quinoa cocida,cocinado,165.0,20137
+R02,uax_mediterranea,15,Cena,cebolla,Cebolla,crudo,65.0,11282
+R02,uax_mediterranea,16,Cena,platano,Plátano,crudo,130.0,09040
+R02,uax_mediterranea,17,Cena,aove,Aceite de oliva virgen extra,tal cual,15.0,04053
+R03,uax_mediterranea,1,Desayuno,yogur_natural,Yogur natural,tal cual,135.0,01116
+R03,uax_mediterranea,2,Desayuno,pan_integral,Pan integral,tal cual,65.0,18075
+R03,uax_mediterranea,3,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R03,uax_mediterranea,4,Desayuno,almendras,Almendras,tal cual,30.0,12061
+R03,uax_mediterranea,5,Media mañana,yogur_natural,Yogur natural,tal cual,135.0,01116
+R03,uax_mediterranea,6,Media mañana,sandia,Sandía,crudo,190.0,09326
+R03,uax_mediterranea,7,Merienda,chocolate_negro,Chocolate negro 70 %,tal cual,25.0,19904
+R03,uax_mediterranea,8,Comida,garbanzos,Garbanzos cocidos,cocinado,215.0,16057
+R03,uax_mediterranea,9,Comida,boniato,Boniato asado,cocinado,165.0,11508
+R03,uax_mediterranea,10,Comida,calabacin,Calabacín cocido,cocinado,165.0,11478
+R03,uax_mediterranea,11,Comida,platano,Plátano,crudo,130.0,09040
+R03,uax_mediterranea,12,Comida,aove,Aceite de oliva virgen extra,tal cual,20.0,04053
+R03,uax_mediterranea,13,Comida,aceitunas,Aceitunas,cocinado,20.0,09193
+R03,uax_mediterranea,14,Cena,huevo,Huevo entero cocido,cocinado,65.0,01129
+R03,uax_mediterranea,15,Cena,arroz_integral,Arroz integral cocido,cocinado,195.0,20037
+R03,uax_mediterranea,16,Cena,tomate,Tomate,crudo,165.0,11529
+R03,uax_mediterranea,17,Cena,naranja,Naranja,crudo,195.0,09200
+R03,uax_mediterranea,18,Cena,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R04,uax_mediterranea,1,Desayuno,queso_curado,Queso curado,tal cual,35.0,01038
+R04,uax_mediterranea,2,Desayuno,pan_integral,Pan integral,tal cual,65.0,18075
+R04,uax_mediterranea,3,Desayuno,naranja,Naranja,crudo,195.0,09200
+R04,uax_mediterranea,4,Desayuno,aove,Aceite de oliva virgen extra,tal cual,15.0,04053
+R04,uax_mediterranea,5,Media mañana,platano,Plátano,crudo,155.0,09040
+R04,uax_mediterranea,6,Merienda,chocolate_negro,Chocolate negro 70 %,tal cual,25.0,19904
+R04,uax_mediterranea,7,Comida,huevo,Huevo entero cocido,cocinado,65.0,01129
+R04,uax_mediterranea,8,Comida,arroz_blanco,Arroz blanco cocido,cocinado,215.0,20045
+R04,uax_mediterranea,9,Comida,pan_integral,Pan integral,tal cual,65.0,18075
+R04,uax_mediterranea,10,Comida,berenjena,Berenjena asada,cocinado,165.0,11210
+R04,uax_mediterranea,11,Comida,aove,Aceite de oliva virgen extra,tal cual,20.0,04053
+R04,uax_mediterranea,12,Comida,aguacate,Aguacate,crudo,50.0,09037
+R04,uax_mediterranea,13,Cena,garbanzos,Garbanzos cocidos,cocinado,200.0,16057
+R04,uax_mediterranea,14,Cena,brocoli,Brócoli cocido,cocinado,165.0,11091
+R04,uax_mediterranea,15,Cena,manzana,Manzana,crudo,165.0,09003
+R04,uax_mediterranea,16,Cena,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R05,uax_hiperproteica,1,Desayuno,queso_fresco,Queso fresco tipo Burgos,tal cual,95.0,01228
+R05,uax_hiperproteica,2,Desayuno,avena,Copos de avena,tal cual,55.0,08120
+R05,uax_hiperproteica,3,Desayuno,proteina_suero,Proteína de suero (whey),tal cual,45.0,14058
+R05,uax_hiperproteica,4,Media mañana,platano,Plátano,crudo,205.0,09040
+R05,uax_hiperproteica,5,Merienda,nueces,Nueces,tal cual,30.0,12155
+R05,uax_hiperproteica,6,Comida,huevo,Huevo entero cocido,cocinado,85.0,01129
+R05,uax_hiperproteica,7,Comida,garbanzos,Garbanzos cocidos,cocinado,285.0,16057
+R05,uax_hiperproteica,8,Comida,arroz_integral,Arroz integral cocido,cocinado,225.0,20037
+R05,uax_hiperproteica,9,Comida,lechuga,Lechuga,crudo,115.0,11251
+R05,uax_hiperproteica,10,Comida,naranja,Naranja,crudo,260.0,09200
+R05,uax_hiperproteica,11,Comida,aguacate,Aguacate,crudo,50.0,09037
+R05,uax_hiperproteica,12,Cena,conejo,Conejo guisado,cocinado,195.0,17178
+R05,uax_hiperproteica,13,Cena,pan_integral,Pan integral,tal cual,45.0,18075
+R05,uax_hiperproteica,14,Cena,tomate,Tomate,crudo,215.0,11529
+R05,uax_hiperproteica,15,Cena,manzana,Manzana,crudo,215.0,09003
+R05,uax_hiperproteica,16,Cena,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R06,uax_hiperproteica,1,Desayuno,leche_entera,Leche entera,tal cual,285.0,01077
+R06,uax_hiperproteica,2,Desayuno,clara_huevo,Clara de huevo,crudo,145.0,01124
+R06,uax_hiperproteica,3,Desayuno,pan_integral,Pan integral,tal cual,80.0,18075
+R06,uax_hiperproteica,4,Desayuno,platano,Plátano,crudo,155.0,09040
+R06,uax_hiperproteica,5,Desayuno,miel,Miel,tal cual,20.0,19296
+R06,uax_hiperproteica,6,Media mañana,pan_integral,Pan integral,tal cual,75.0,18075
+R06,uax_hiperproteica,7,Merienda,nueces,Nueces,tal cual,30.0,12155
+R06,uax_hiperproteica,8,Comida,garbanzos,Garbanzos cocidos,cocinado,280.0,16057
+R06,uax_hiperproteica,9,Comida,alubias,Alubias blancas cocidas,cocinado,260.0,16050
+R06,uax_hiperproteica,10,Comida,zanahoria,Zanahoria,crudo,145.0,11124
+R06,uax_hiperproteica,11,Comida,pera,Pera,crudo,245.0,09252
+R06,uax_hiperproteica,12,Comida,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R06,uax_hiperproteica,13,Cena,queso_fresco,Queso fresco tipo Burgos,tal cual,85.0,01228
+R06,uax_hiperproteica,14,Cena,lomo_cerdo,Lomo de cerdo a la plancha,cocinado,170.0,10026
+R06,uax_hiperproteica,15,Cena,calabacin,Calabacín cocido,cocinado,215.0,11478
+R06,uax_hiperproteica,16,Cena,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R07,uax_hiperproteica,1,Desayuno,yogur_natural,Yogur natural,tal cual,180.0,01116
+R07,uax_hiperproteica,2,Desayuno,yogur_griego,Yogur griego natural,tal cual,180.0,01287
+R07,uax_hiperproteica,3,Desayuno,pan_integral,Pan integral,tal cual,90.0,18075
+R07,uax_hiperproteica,4,Desayuno,melocoton,Melocotón,crudo,215.0,09236
+R07,uax_hiperproteica,5,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R07,uax_hiperproteica,6,Media mañana,leche_semi,Leche semidesnatada,tal cual,370.0,01079
+R07,uax_hiperproteica,7,Merienda,platano,Plátano,crudo,205.0,09040
+R07,uax_hiperproteica,8,Comida,sardinas,Sardinas a la plancha,cocinado,165.0,15088
+R07,uax_hiperproteica,9,Comida,quinoa,Quinoa cocida,cocinado,360.0,20137
+R07,uax_hiperproteica,10,Comida,brocoli,Brócoli cocido,cocinado,215.0,11091
+R07,uax_hiperproteica,11,Comida,pera,Pera,crudo,295.0,09252
+R07,uax_hiperproteica,12,Comida,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R07,uax_hiperproteica,13,Cena,salmon,Salmón a la plancha,cocinado,175.0,15237
+R07,uax_hiperproteica,14,Cena,cuscus,Cuscús cocido,cocinado,215.0,20029
+R07,uax_hiperproteica,15,Cena,espinacas,Espinacas cocidas,cocinado,215.0,11458
+R07,uax_hiperproteica,16,Cena,aguacate,Aguacate,crudo,50.0,09037
+R08,uax_hiperproteica,1,Desayuno,queso_curado,Queso curado,tal cual,45.0,01038
+R08,uax_hiperproteica,2,Desayuno,pan_integral,Pan integral,tal cual,115.0,18075
+R08,uax_hiperproteica,3,Desayuno,naranja,Naranja,crudo,260.0,09200
+R08,uax_hiperproteica,4,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R08,uax_hiperproteica,5,Media mañana,zanahoria,Zanahoria,crudo,170.0,11124
+R08,uax_hiperproteica,6,Media mañana,manzana,Manzana,crudo,220.0,09003
+R08,uax_hiperproteica,7,Merienda,almendras,Almendras,tal cual,30.0,12061
+R08,uax_hiperproteica,8,Comida,sardinas,Sardinas a la plancha,cocinado,165.0,15088
+R08,uax_hiperproteica,9,Comida,arroz_integral,Arroz integral cocido,cocinado,260.0,20037
+R08,uax_hiperproteica,10,Comida,pasta_integral,Pasta integral cocida,cocinado,260.0,20125
+R08,uax_hiperproteica,11,Comida,cebolla,Cebolla,crudo,85.0,11282
+R08,uax_hiperproteica,12,Comida,aceitunas,Aceitunas,cocinado,20.0,09193
+R08,uax_hiperproteica,13,Cena,leche_semi,Leche semidesnatada,tal cual,320.0,01079
+R08,uax_hiperproteica,14,Cena,lomo_cerdo,Lomo de cerdo a la plancha,cocinado,170.0,10026
+R08,uax_hiperproteica,15,Cena,berenjena,Berenjena asada,cocinado,215.0,11210
+R08,uax_hiperproteica,16,Cena,coliflor,Coliflor cocida,cocinado,215.0,11136
+R08,uax_hiperproteica,17,Cena,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R09,erc_nd,1,Desayuno,yogur_natural,Yogur natural,tal cual,140.0,01116
+R09,erc_nd,2,Desayuno,avena,Copos de avena,tal cual,40.0,08120
+R09,erc_nd,3,Desayuno,manzana,Manzana,crudo,165.0,09003
+R09,erc_nd,4,Desayuno,aove,Aceite de oliva virgen extra,tal cual,15.0,04053
+R09,erc_nd,5,Desayuno,miel,Miel,tal cual,15.0,19296
+R09,erc_nd,6,Media mañana,chocolate_negro,Chocolate negro 70 %,tal cual,25.0,19904
+R09,erc_nd,7,Merienda,pina,Piña,crudo,160.0,09266
+R09,erc_nd,8,Merienda,mermelada,Mermelada,tal cual,20.0,19297
+R09,erc_nd,9,Comida,huevo,Huevo entero cocido,cocinado,55.0,01129
+R09,erc_nd,10,Comida,arroz_blanco,Arroz blanco cocido,cocinado,295.0,20045
+R09,erc_nd,11,Comida,berenjena,Berenjena asada,cocinado,165.0,11210
+R09,erc_nd,12,Comida,aove,Aceite de oliva virgen extra,tal cual,30.0,04053
+R09,erc_nd,13,Comida,aguacate,Aguacate,crudo,50.0,09037
+R09,erc_nd,14,Cena,clara_huevo,Clara de huevo,crudo,65.0,01124
+R09,erc_nd,15,Cena,patata,Patata cocida,cocinado,220.0,11367
+R09,erc_nd,16,Cena,zanahoria,Zanahoria,crudo,110.0,11124
+R09,erc_nd,17,Cena,pera,Pera,crudo,195.0,09252
+R09,erc_nd,18,Cena,aove,Aceite de oliva virgen extra,tal cual,20.0,04053
+R10,erc_nd,1,Desayuno,leche_entera,Leche entera,tal cual,175.0,01077
+R10,erc_nd,2,Desayuno,avena,Copos de avena,tal cual,45.0,08120
+R10,erc_nd,3,Desayuno,manzana,Manzana,crudo,165.0,09003
+R10,erc_nd,4,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R10,erc_nd,5,Desayuno,mermelada,Mermelada,tal cual,20.0,19297
+R10,erc_nd,6,Media mañana,chocolate_negro,Chocolate negro 70 %,tal cual,25.0,19904
+R10,erc_nd,7,Merienda,uvas,Uvas,crudo,135.0,09132
+R10,erc_nd,8,Merienda,miel,Miel,tal cual,15.0,19296
+R10,erc_nd,9,Comida,huevo,Huevo entero cocido,cocinado,55.0,01129
+R10,erc_nd,10,Comida,arroz_blanco,Arroz blanco cocido,cocinado,230.0,20045
+R10,erc_nd,11,Comida,berenjena,Berenjena asada,cocinado,165.0,11210
+R10,erc_nd,12,Comida,pera,Pera,crudo,190.0,09252
+R10,erc_nd,13,Comida,aove,Aceite de oliva virgen extra,tal cual,25.0,04053
+R10,erc_nd,14,Comida,aguacate,Aguacate,crudo,50.0,09037
+R10,erc_nd,15,Cena,clara_huevo,Clara de huevo,crudo,65.0,01124
+R10,erc_nd,16,Cena,patata,Patata cocida,cocinado,220.0,11367
+R10,erc_nd,17,Cena,cebolla,Cebolla,crudo,65.0,11282
+R10,erc_nd,18,Cena,pina,Piña,crudo,165.0,09266
+R10,erc_nd,19,Cena,aove,Aceite de oliva virgen extra,tal cual,25.0,04053
+R11,erc_nd,1,Desayuno,yogur_natural,Yogur natural,tal cual,140.0,01116
+R11,erc_nd,2,Desayuno,pan_blanco,Pan blanco (barra),tal cual,50.0,18029
+R11,erc_nd,3,Desayuno,pera,Pera,crudo,245.0,09252
+R11,erc_nd,4,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R11,erc_nd,5,Desayuno,mermelada,Mermelada,tal cual,20.0,19297
+R11,erc_nd,6,Media mañana,chocolate_negro,Chocolate negro 70 %,tal cual,25.0,19904
+R11,erc_nd,7,Merienda,manzana,Manzana,crudo,175.0,09003
+R11,erc_nd,8,Merienda,miel,Miel,tal cual,15.0,19296
+R11,erc_nd,9,Comida,garbanzos,Garbanzos cocidos,cocinado,135.0,16057
+R11,erc_nd,10,Comida,arroz_blanco,Arroz blanco cocido,cocinado,245.0,20045
+R11,erc_nd,11,Comida,cebolla,Cebolla,crudo,65.0,11282
+R11,erc_nd,12,Comida,uvas,Uvas,crudo,135.0,09132
+R11,erc_nd,13,Comida,aove,Aceite de oliva virgen extra,tal cual,20.0,04053
+R11,erc_nd,14,Cena,huevo,Huevo entero cocido,cocinado,55.0,01129
+R11,erc_nd,15,Cena,zanahoria,Zanahoria,crudo,110.0,11124
+R11,erc_nd,16,Cena,pina,Piña,crudo,185.0,09266
+R11,erc_nd,17,Cena,aove,Aceite de oliva virgen extra,tal cual,30.0,04053
+R11,erc_nd,18,Cena,aguacate,Aguacate,crudo,50.0,09037
+R12,erc_nd,1,Desayuno,yogur_natural,Yogur natural,tal cual,140.0,01116
+R12,erc_nd,2,Desayuno,avena,Copos de avena,tal cual,45.0,08120
+R12,erc_nd,3,Desayuno,pera,Pera,crudo,190.0,09252
+R12,erc_nd,4,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R12,erc_nd,5,Desayuno,miel,Miel,tal cual,15.0,19296
+R12,erc_nd,6,Media mañana,chocolate_negro,Chocolate negro 70 %,tal cual,25.0,19904
+R12,erc_nd,7,Merienda,uvas,Uvas,crudo,115.0,09132
+R12,erc_nd,8,Merienda,mermelada,Mermelada,tal cual,20.0,19297
+R12,erc_nd,9,Comida,clara_huevo,Clara de huevo,crudo,65.0,01124
+R12,erc_nd,10,Comida,arroz_blanco,Arroz blanco cocido,cocinado,265.0,20045
+R12,erc_nd,11,Comida,berenjena,Berenjena asada,cocinado,165.0,11210
+R12,erc_nd,12,Comida,pina,Piña,crudo,165.0,09266
+R12,erc_nd,13,Comida,aove,Aceite de oliva virgen extra,tal cual,30.0,04053
+R12,erc_nd,14,Comida,aguacate,Aguacate,crudo,50.0,09037
+R12,erc_nd,15,Cena,huevo,Huevo entero cocido,cocinado,55.0,01129
+R12,erc_nd,16,Cena,patata,Patata cocida,cocinado,220.0,11367
+R12,erc_nd,17,Cena,cebolla,Cebolla,crudo,65.0,11282
+R12,erc_nd,18,Cena,manzana,Manzana,crudo,165.0,09003
+R12,erc_nd,19,Cena,aove,Aceite de oliva virgen extra,tal cual,20.0,04053
+R13,control,1,Desayuno,yogur_griego,Yogur griego natural,tal cual,125.0,01287
+R13,control,2,Desayuno,pan_integral,Pan integral,tal cual,60.0,18075
+R13,control,3,Desayuno,naranja,Naranja,crudo,180.0,09200
+R13,control,4,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R13,control,5,Desayuno,miel,Miel,tal cual,15.0,19296
+R13,control,6,Media mañana,avena,Copos de avena,tal cual,35.0,08120
+R13,control,7,Merienda,queso_curado,Queso curado,tal cual,35.0,01038
+R13,control,8,Comida,yogur_natural,Yogur natural,tal cual,125.0,01116
+R13,control,9,Comida,alubias,Alubias blancas cocidas,cocinado,200.0,16050
+R13,control,10,Comida,pasta_integral,Pasta integral cocida,cocinado,180.0,20125
+R13,control,11,Comida,brocoli,Brócoli cocido,cocinado,150.0,11091
+R13,control,12,Comida,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R13,control,13,Cena,requeson,Requesón,tal cual,125.0,01015
+R13,control,14,Cena,sardinas,Sardinas a la plancha,cocinado,120.0,15088
+R13,control,15,Cena,lechuga,Lechuga,crudo,80.0,11251
+R13,control,16,Cena,fresas,Fresas,crudo,150.0,09316
+R13,control,17,Cena,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R14,control,1,Desayuno,leche_entera,Leche entera,tal cual,200.0,01077
+R14,control,2,Desayuno,pan_integral,Pan integral,tal cual,60.0,18075
+R14,control,3,Desayuno,tomate,Tomate,crudo,150.0,11529
+R14,control,4,Desayuno,kiwi,Kiwi,crudo,100.0,09148
+R14,control,5,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R14,control,6,Media mañana,avena,Copos de avena,tal cual,35.0,08120
+R14,control,7,Merienda,queso_curado,Queso curado,tal cual,35.0,01038
+R14,control,8,Comida,tofu,Tofu firme,crudo,125.0,16426
+R14,control,9,Comida,arroz_blanco,Arroz blanco cocido,cocinado,180.0,20045
+R14,control,10,Comida,pan_integral,Pan integral,tal cual,60.0,18075
+R14,control,11,Comida,berenjena,Berenjena asada,cocinado,150.0,11210
+R14,control,12,Comida,melocoton,Melocotón,crudo,150.0,09236
+R14,control,13,Comida,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R14,control,14,Cena,merluza,Merluza a la plancha,cocinado,150.0,15193
+R14,control,15,Cena,quinoa,Quinoa cocida,cocinado,160.0,20137
+R14,control,16,Cena,cebolla,Cebolla,crudo,60.0,11282
+R14,control,17,Cena,coliflor,Coliflor cocida,cocinado,150.0,11136
+R14,control,18,Cena,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R15,control,1,Desayuno,yogur_natural,Yogur natural,tal cual,125.0,01116
+R15,control,2,Desayuno,yogur_griego,Yogur griego natural,tal cual,125.0,01287
+R15,control,3,Desayuno,pan_integral,Pan integral,tal cual,55.0,18075
+R15,control,4,Desayuno,melocoton,Melocotón,crudo,150.0,09236
+R15,control,5,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R15,control,6,Media mañana,yogur_natural,Yogur natural,tal cual,125.0,01116
+R15,control,7,Media mañana,sandia,Sandía,crudo,170.0,09326
+R15,control,8,Merienda,avena,Copos de avena,tal cual,35.0,08120
+R15,control,9,Comida,bacalao,Bacalao fresco al horno,cocinado,145.0,15016
+R15,control,10,Comida,garbanzos,Garbanzos cocidos,cocinado,195.0,16057
+R15,control,11,Comida,pan_integral,Pan integral,tal cual,60.0,18075
+R15,control,12,Comida,calabacin,Calabacín cocido,cocinado,150.0,11478
+R15,control,13,Comida,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R15,control,14,Comida,aceitunas,Aceitunas,cocinado,20.0,09193
+R15,control,15,Cena,sardinas,Sardinas a la plancha,cocinado,120.0,15088
+R15,control,16,Cena,boniato,Boniato asado,cocinado,150.0,11508
+R15,control,17,Cena,tomate,Tomate,crudo,150.0,11529
+R15,control,18,Cena,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R16,control,1,Desayuno,leche_entera,Leche entera,tal cual,200.0,01077
+R16,control,2,Desayuno,requeson,Requesón,tal cual,125.0,01015
+R16,control,3,Desayuno,pan_integral,Pan integral,tal cual,60.0,18075
+R16,control,4,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R16,control,5,Media mañana,platano,Plátano,crudo,140.0,09040
+R16,control,6,Merienda,zanahoria,Zanahoria,crudo,100.0,11124
+R16,control,7,Merienda,uvas,Uvas,crudo,125.0,09132
+R16,control,8,Comida,bacalao,Bacalao fresco al horno,cocinado,150.0,15016
+R16,control,9,Comida,lentejas,Lentejas cocidas,cocinado,200.0,16070
+R16,control,10,Comida,pasta_integral,Pasta integral cocida,cocinado,180.0,20125
+R16,control,11,Comida,calabacin,Calabacín cocido,cocinado,150.0,11478
+R16,control,12,Comida,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R16,control,13,Cena,salmon,Salmón a la plancha,cocinado,135.0,15237
+R16,control,14,Cena,brocoli,Brócoli cocido,cocinado,150.0,11091
+R16,control,15,Cena,naranja,Naranja,crudo,180.0,09200
+R16,control,16,Cena,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R17,mantenimiento,1,Desayuno,queso_fresco,Queso fresco tipo Burgos,tal cual,70.0,01228
+R17,mantenimiento,2,Desayuno,avena,Copos de avena,tal cual,50.0,08120
+R17,mantenimiento,3,Desayuno,naranja,Naranja,crudo,235.0,09200
+R17,mantenimiento,4,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R17,mantenimiento,5,Media mañana,almendras,Almendras,tal cual,30.0,12061
+R17,mantenimiento,6,Merienda,chocolate_negro,Chocolate negro 70 %,tal cual,30.0,19904
+R17,mantenimiento,7,Comida,huevo,Huevo entero cocido,cocinado,80.0,01129
+R17,mantenimiento,8,Comida,arroz_blanco,Arroz blanco cocido,cocinado,225.0,20045
+R17,mantenimiento,9,Comida,arroz_integral,Arroz integral cocido,cocinado,235.0,20037
+R17,mantenimiento,10,Comida,brocoli,Brócoli cocido,cocinado,195.0,11091
+R17,mantenimiento,11,Comida,fresas,Fresas,crudo,195.0,09316
+R17,mantenimiento,12,Comida,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R17,mantenimiento,13,Comida,aguacate,Aguacate,crudo,50.0,09037
+R17,mantenimiento,14,Cena,garbanzos,Garbanzos cocidos,cocinado,265.0,16057
+R17,mantenimiento,15,Cena,lechuga,Lechuga,crudo,105.0,11251
+R17,mantenimiento,16,Cena,pera,Pera,crudo,220.0,09252
+R17,mantenimiento,17,Cena,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R18,mantenimiento,1,Desayuno,queso_fresco,Queso fresco tipo Burgos,tal cual,75.0,01228
+R18,mantenimiento,2,Desayuno,pan_integral,Pan integral,tal cual,80.0,18075
+R18,mantenimiento,3,Desayuno,kiwi,Kiwi,crudo,130.0,09148
+R18,mantenimiento,4,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R18,mantenimiento,5,Media mañana,chocolate_negro,Chocolate negro 70 %,tal cual,30.0,19904
+R18,mantenimiento,6,Merienda,almendras,Almendras,tal cual,30.0,12061
+R18,mantenimiento,7,Comida,garbanzos,Garbanzos cocidos,cocinado,255.0,16057
+R18,mantenimiento,8,Comida,arroz_blanco,Arroz blanco cocido,cocinado,255.0,20045
+R18,mantenimiento,9,Comida,berenjena,Berenjena asada,cocinado,195.0,11210
+R18,mantenimiento,10,Comida,melocoton,Melocotón,crudo,195.0,09236
+R18,mantenimiento,11,Comida,aove,Aceite de oliva virgen extra,tal cual,15.0,04053
+R18,mantenimiento,12,Cena,huevo,Huevo entero cocido,cocinado,80.0,01129
+R18,mantenimiento,13,Cena,arroz_integral,Arroz integral cocido,cocinado,235.0,20037
+R18,mantenimiento,14,Cena,cebolla,Cebolla,crudo,80.0,11282
+R18,mantenimiento,15,Cena,platano,Plátano,crudo,155.0,09040
+R18,mantenimiento,16,Cena,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R19,mantenimiento,1,Desayuno,yogur_natural,Yogur natural,tal cual,165.0,01116
+R19,mantenimiento,2,Desayuno,pan_integral,Pan integral,tal cual,80.0,18075
+R19,mantenimiento,3,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R19,mantenimiento,4,Desayuno,almendras,Almendras,tal cual,40.0,12061
+R19,mantenimiento,5,Media mañana,yogur_natural,Yogur natural,tal cual,165.0,01116
+R19,mantenimiento,6,Media mañana,sandia,Sandía,crudo,220.0,09326
+R19,mantenimiento,7,Merienda,chocolate_negro,Chocolate negro 70 %,tal cual,30.0,19904
+R19,mantenimiento,8,Comida,garbanzos,Garbanzos cocidos,cocinado,255.0,16057
+R19,mantenimiento,9,Comida,arroz_blanco,Arroz blanco cocido,cocinado,235.0,20045
+R19,mantenimiento,10,Comida,calabacin,Calabacín cocido,cocinado,195.0,11478
+R19,mantenimiento,11,Comida,platano,Plátano,crudo,155.0,09040
+R19,mantenimiento,12,Comida,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R19,mantenimiento,13,Comida,aceitunas,Aceitunas,cocinado,20.0,09193
+R19,mantenimiento,14,Cena,huevo,Huevo entero cocido,cocinado,80.0,01129
+R19,mantenimiento,15,Cena,arroz_integral,Arroz integral cocido,cocinado,265.0,20037
+R19,mantenimiento,16,Cena,zanahoria,Zanahoria,crudo,130.0,11124
+R19,mantenimiento,17,Cena,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R19,mantenimiento,18,Cena,aguacate,Aguacate,crudo,50.0,09037
+R20,mantenimiento,1,Desayuno,yogur_natural,Yogur natural,tal cual,165.0,01116
+R20,mantenimiento,2,Desayuno,pan_integral,Pan integral,tal cual,65.0,18075
+R20,mantenimiento,3,Desayuno,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R20,mantenimiento,4,Desayuno,nueces,Nueces,tal cual,40.0,12155
+R20,mantenimiento,5,Media mañana,platano,Plátano,crudo,190.0,09040
+R20,mantenimiento,6,Merienda,chocolate_negro,Chocolate negro 70 %,tal cual,30.0,19904
+R20,mantenimiento,7,Comida,huevo,Huevo entero cocido,cocinado,80.0,01129
+R20,mantenimiento,8,Comida,arroz_blanco,Arroz blanco cocido,cocinado,235.0,20045
+R20,mantenimiento,9,Comida,pasta_integral,Pasta integral cocida,cocinado,245.0,20125
+R20,mantenimiento,10,Comida,calabacin,Calabacín cocido,cocinado,195.0,11478
+R20,mantenimiento,11,Comida,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
+R20,mantenimiento,12,Comida,aguacate,Aguacate,crudo,50.0,09037
+R20,mantenimiento,13,Cena,garbanzos,Garbanzos cocidos,cocinado,265.0,16057
+R20,mantenimiento,14,Cena,pimiento_rojo,Pimiento rojo,crudo,130.0,11821
+R20,mantenimiento,15,Cena,naranja,Naranja,crudo,235.0,09200
+R20,mantenimiento,16,Cena,aove,Aceite de oliva virgen extra,tal cual,10.0,04053
