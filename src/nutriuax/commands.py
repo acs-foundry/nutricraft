@@ -197,6 +197,11 @@ def _cmd_clinical_anthropometry(args: dict[str, Any], _sandbox: PathSandbox) -> 
     return res
 
 
+def _catalogo(args: dict[str, Any]) -> str:
+    """Catálogo pedido (T37): `base` (v1.0) por defecto; `composicion.cargar` rechaza los desconocidos."""
+    return str(args.get("catalogo", "base"))
+
+
 def _cmd_diet_generate(args: dict[str, Any], _sandbox: PathSandbox) -> dict[str, Any]:
     clave = str(args.get("perfil", "uax_mediterranea"))
     if clave not in objetivos.PERFILES:
@@ -209,7 +214,7 @@ def _cmd_diet_generate(args: dict[str, Any], _sandbox: PathSandbox) -> dict[str,
         obj = objetivos_seguros(persona, perfil)
     else:
         obj = objetivos.calcular_objetivos(persona, perfil)
-    comp = composicion.cargar()
+    comp = composicion.cargar(catalogo=_catalogo(args))
     dias = max(1, min(int(args.get("dias", 3)), 7))
     semilla = int(args.get("semilla", 0))
     vetados = set(args.get("vetados", []))
@@ -223,6 +228,7 @@ def _cmd_diet_generate(args: dict[str, Any], _sandbox: PathSandbox) -> dict[str,
     return {
         "estado_solver": menu.estado,
         "fuente": menu.fuente,
+        "catalogo": _catalogo(args),
         "perfil": clave,
         "objetivos": obj.como_dict(),
         "criterios_en_rango": f"{int(chk['ok'].sum())}/{len(chk)}",
@@ -336,7 +342,7 @@ def _cmd_report_export(args: dict[str, Any], sandbox: PathSandbox) -> dict[str, 
         obj = objetivos_seguros(persona, perfil)
     else:
         obj = objetivos.calcular_objetivos(persona, perfil)
-    comp = composicion.cargar()
+    comp = composicion.cargar(catalogo=_catalogo(args))
     menu = generador.generar(
         comp,
         obj,
@@ -424,6 +430,8 @@ COMMANDS: dict[str, CommandSpec] = {
                 "properties": {
                     "codigo": {"type": "string", "default": "P001"},
                     "perfil": {"type": "string", "default": "uax_mediterranea"},
+                    "catalogo": {"type": "string", "enum": composicion.catalogos(), "default": "base",
+                                 "description": "base (v1.0, 69 alimentos) o ampliado (T37)"},
                     "sexo": {"type": "string", "enum": ["H", "M"], "default": "M"},
                     "edad": {"type": "integer", "default": 30},
                     "peso": {"type": "number", "default": 70.0},
@@ -546,6 +554,8 @@ COMMANDS: dict[str, CommandSpec] = {
                     "prefijo": {"type": "string"},
                     "codigo": {"type": "string", "default": "P001"},
                     "perfil": {"type": "string", "default": "uax_mediterranea"},
+                    "catalogo": {"type": "string", "enum": composicion.catalogos(), "default": "base",
+                                 "description": "base (v1.0, 69 alimentos) o ampliado (T37)"},
                     "sexo": {"type": "string", "enum": ["H", "M"], "default": "M"},
                     "edad": {"type": "integer", "default": 30},
                     "peso": {"type": "number", "default": 70.0},

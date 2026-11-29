@@ -28,6 +28,9 @@ Plan: `../20_work/plan_cierre_comerciales.md`. Tabla europea: CIQUAL (no se pide
 - [x] T36 Composición por capas con procedencia por nutriente (ADR-0008): capas en `data/capas/` y `$NUTRIUAX_TABLAS`, prioridad por grupo o nutriente, hojas «Procedencia» y «Fuentes» en el Excel; regresión T19 intacta
 - [x] T38 Importador CIQUAL 2025 → capa `ciqual` (ADR-0009): 64/69 alimentos emparejados (`claude-provisional`), macros en bloque, hidratos por diferencia; capa fuera de la prioridad por defecto hasta T35
 - [ ] T37 Catálogo activo de 69 a unos 600 alimentos (por lotes; revisión provisional de Claude marcada como tal hasta que haya dietista)
+  - [x] Lote 1: catálogos con nombre (ADR-0010), `ampliado` con 225 alimentos (T14 revisada), elegible en CLI y MCP
+  - [ ] Lote 1b: emparejamiento CIQUAL de los 156 nuevos (propuestas en `data/ciqual_revision.csv`)
+  - [ ] Lotes 2-3: hasta unos 600 (platos y alimentos habituales en España que faltan)
 - [ ] T35 Validación frente a Odimet en 20 registros con criterio prefijado (±5 % energía y proteína; ±10 % Na, K, P; Bland-Altman)
 - [ ] T44 Edición manual del menú con reoptimización del resto
 - [ ] T41 Revisión clínica de perfiles y vademécum (cuando haya dietista)

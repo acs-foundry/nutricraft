@@ -65,6 +65,23 @@ CITAS_FIJAS = {
 }
 
 
+def catalogos(data_dir: Path | None = None) -> list[str]:
+    """Catálogos disponibles: `base` (data/alimentos.csv, el de la v1.0) y cada `data/catalogos/<nombre>.csv` (T37)."""
+    d = Path(data_dir) if data_dir else DATA_DIR
+    return ["base", *sorted(p.stem for p in (d / "catalogos").glob("*.csv"))]
+
+
+def _ruta_catalogo(d: Path, catalogo: str | Path) -> Path:
+    if isinstance(catalogo, Path):
+        return catalogo
+    if catalogo == "base":
+        return d / "alimentos.csv"
+    ruta = d / "catalogos" / f"{catalogo}.csv"
+    if not ruta.exists():
+        raise ValueError(f"catálogo desconocido {catalogo!r}; disponibles: {catalogos(d)}")
+    return ruta
+
+
 def dir_tablas_usuario() -> Path:
     """Carpeta de tablas locales del usuario (fuera del repositorio)."""
     env = os.environ.get("NUTRIUAX_TABLAS")
@@ -237,11 +254,12 @@ def alergenos_derivados(id_: str, r) -> set[str]:
     return a
 
 
-def cargar(data_dir: Path | None = None, prioridad: dict[str, list[str]] | None = None) -> Composicion:
+def cargar(data_dir: Path | None = None, prioridad: dict[str, list[str]] | None = None,
+           catalogo: str | Path = "base") -> Composicion:
     """Catálogo con su composición por capas. `prioridad` ({grupo|nutriente|"*": [capas]}) manda sobre
     `$NUTRIUAX_TABLAS/fuentes.toml`, que manda sobre `data/fuentes.toml`; sin ninguno, FDC sobre la semilla (v1.0)."""
     d = Path(data_dir) if data_dir else DATA_DIR
-    base = pd.read_csv(d / "alimentos.csv", dtype={"ndb": str}).set_index("id")
+    base = pd.read_csv(_ruta_catalogo(d, catalogo), dtype={"ndb": str}).set_index("id")
     fuente = "semilla"
     capas: dict[str, tuple[pd.DataFrame, str]] = {}
     semilla = base[[n for n in NUTRIENTES if n in base.columns]].astype(float)
@@ -260,7 +278,9 @@ def cargar(data_dir: Path | None = None, prioridad: dict[str, list[str]] | None 
         raise ValueError(f"prioridad: capa desconocida {sorted(desconocidas)}; disponibles: {sorted(capas)}")
     avisos = []
     for nombre in sorted(usadas - set(CAPAS_FIJAS)):
-        fuera = sorted(set(capas[nombre][0].index) - set(base.index))
+        conocidos = set(base.index).union(*(pd.read_csv(_ruta_catalogo(d, k), usecols=["id"])["id"]
+                                            for k in catalogos(d)))
+        fuera = sorted(set(capas[nombre][0].index) - conocidos)
         if fuera:
             avisos.append(f"capa {nombre}: {len(fuera)} ids fuera del catálogo (ignorados): {', '.join(fuera[:10])}")
     for n in NUTRIENTES:

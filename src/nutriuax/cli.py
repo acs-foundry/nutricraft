@@ -102,6 +102,7 @@ def build_parser() -> argparse.ArgumentParser:
     # --- Direct clinical ergonomic subcommands ---
     p_dieta = sub.add_parser("dieta", help="Genera una dieta clínica individual (MILP) en JSON")
     p_dieta.add_argument("--perfil", default="uax_mediterranea")
+    p_dieta.add_argument("--catalogo", default="base", help="base (v1.0) o ampliado")
     p_dieta.add_argument("--sexo", choices=("H", "M"), default="M")
     p_dieta.add_argument("--edad", type=int, default=30)
     p_dieta.add_argument("--peso", type=float, default=70.0)
@@ -149,6 +150,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_exp = sub.add_parser("exportar", help="Exporta dossier clínico completo (MD, HTML, XLSX, JSON y DOCX/PDF vía WordCraft)")
     p_exp.add_argument("--perfil", default="uax_mediterranea")
+    p_exp.add_argument("--catalogo", default="base", help="base (v1.0) o ampliado")
     p_exp.add_argument("--codigo", default="P001")
     p_exp.add_argument("--sexo", choices=("H", "M"), default="M")
     p_exp.add_argument("--edad", type=int, default=30)
@@ -272,6 +274,7 @@ def main(argv: list[str] | None = None) -> int:
                 "diet.generate",
                 {
                     "perfil": a.perfil,
+                    "catalogo": a.catalogo,
                     "sexo": a.sexo,
                     "edad": a.edad,
                     "peso": a.peso,
@@ -343,6 +346,7 @@ def main(argv: list[str] | None = None) -> int:
                 {
                     "output_dir": str(a.salida_dir.resolve()),
                     "perfil": a.perfil,
+                    "catalogo": a.catalogo,
                     "codigo": a.codigo,
                     "sexo": a.sexo,
                     "edad": a.edad,
