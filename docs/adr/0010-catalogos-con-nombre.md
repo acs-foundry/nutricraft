@@ -29,3 +29,11 @@
   alimentos de menú para el optimizador; están en las encuestas, que buscan en toda la base FDC, y en el recetario) y los
   platos compuestos, que van al recetario (T45). Con los 9 perfiles: todos con solución; menú ERC con 76 alimentos
   distintos. CIQUAL: 304/357 (menú ERC con la capa: 81 % de alimentos con CIQUAL).
+- Lote 3 (29-11-2026): 173 alimentos más → **530** (variedades, cortes, especies, preparaciones, congelados,
+  aceites y repostería). Huecos de FDC: fibra 0 en un producto animal (es un hecho), grasa saturada o fibra deducidas de
+  la versión cruda o asada del mismo alimento (amaranto, teff, castañas), códigos alternativos completos (yogur griego
+  desnatado, pan de maíz, tortitas) y fuera los que no tienen dato honrado (yogur de soja, lentejas germinadas, soba,
+  falafel). Excepciones Atwater documentadas: alga nori, espirulina y salvado de trigo (factores específicos de USDA).
+  Con los 9 perfiles: todos con solución, 80-98 alimentos distintos por menú. Hallazgo: la lisina del menú ERC puede
+  quedar un día ~9 % por debajo del mínimo (objetivo blando, también ocurre a veces con el catálogo base); se abre T51.
+  CIQUAL: 416/530; con la capa, 79-84 % de los alimentos de los menús ERC, mediterráneo y BCAA.

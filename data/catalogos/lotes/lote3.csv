@@ -1,0 +1,174 @@
+plantilla,id,nombre,ndb,estado_ref,etiquetas_extra,cambios,nota
+lac,leche_cabra,Leche de cabra,01106,tal_cual,,,
+lac,yogur_griego_desnatado,Yogur griego desnatado,01256,tal_cual,,,
+lac,leche_polvo,Leche desnatada en polvo,01154,tal_cual,,min_g=10;max_g=40;porcion_g=20;max_semana=3,
+lac,bebida_arroz,Bebida de arroz sin azúcar,14639,tal_cual,,origen=vegetal;patron_aa=arroz,FDC sin aminoácidos: se estiman por patrón
+queso,queso_gouda,Queso gouda,01022,tal_cual,alto_sodio,,
+queso,queso_edam,Queso edam (bola),01018,tal_cual,alto_sodio,,
+queso,queso_provolone,Queso provolone,01035,tal_cual,,,
+queso,queso_camembert,Queso camembert,01007,tal_cual,alto_sodio,,
+queso,queso_gruyere,Queso gruyère,01023,tal_cual,,,
+queso,queso_roquefort,Queso roquefort,01039,tal_cual,alto_sodio,min_g=15;max_g=50;porcion_g=30,
+lac,queso_cottage_desnatado,Queso cottage desnatado,01016,tal_cual,,min_g=50;max_g=200;porcion_g=100;max_semana=7,
+huevo,huevo_codorniz,Huevos de codorniz (crudos),01140,crudo,,min_g=20;max_g=80;porcion_g=40,
+carne_b,pollo_guisado,Pollo guisado (sin piel),05014,cocinado,,,
+carne_b,pechuga_pollo_frita,Pechuga de pollo frita,05063,cocinado,,max_semana=1,
+carne_b,gallina,Gallina cocida,05126,cocinado,,max_semana=1,
+carne_b,pavo_contramuslo,Contramuslo de pavo asado,05722,cocinado,,,
+carne_b,pichon,Pichón (peso en crudo),05161,crudo,,max_semana=1,
+carne_b,faisan,Faisán (peso en crudo),05154,crudo,,max_semana=1,
+carne_r,solomillo_ternera,Solomillo de ternera a la plancha,23628,cocinado,,max_semana=1,
+carne_r,redondo_ternera,Redondo de ternera asado,23620,cocinado,,,
+carne_r,falda_ternera,Falda de ternera guisada,13069,cocinado,,max_semana=1,
+carne_r,ternera_lechal,Ternera lechal asada,17103,cocinado,,,
+carne_r,escalope_ternera,Escalope de ternera (peso en crudo),17426,crudo,,,
+carne_r,corazon_ternera,Corazón de ternera cocido,13322,cocinado,,max_semana=1,FDC sin aminoácidos: se estiman por patrón
+carne_b,higado_pollo,Hígado de pollo,05028,cocinado,,max_semana=1,
+carne_r,higado_cerdo,Hígado de cerdo,10111,cocinado,,max_semana=1,
+carne_r,mollejas,Mollejas de ternera,13338,cocinado,,max_semana=1,
+carne_r,lomo_cerdo_asado,Lomo de cerdo asado,10027,cocinado,,,
+carne_r,paleta_cerdo,Paleta de cerdo asada,10073,cocinado,,,
+carne_r,manitas_cerdo,Manitas de cerdo cocidas,10173,cocinado,,max_semana=1,FDC sin aminoácidos: se estiman por patrón
+carne_r,oreja_cerdo,Oreja de cerdo cocida,10101,cocinado,,max_semana=1,
+carne_r,cordero_paletilla,Paletilla de cordero asada,17042,cocinado,,max_semana=1,
+carne_r,cordero_picado,Carne picada de cordero (cocinada),17225,cocinado,,,
+carne_b,conejo_guisado,Conejo guisado,17179,cocinado,,,
+carne_r,caballo,Carne de caballo asada,17171,cocinado,,max_semana=1,
+carne_r,avestruz,Avestruz (peso en crudo),05643,crudo,,max_semana=1,
+embutido,salchicha_pavo,Salchicha de pavo,07025,tal_cual,,etiquetas=carne_blanca;procesada;alto_sodio,
+embutido,chopped,Chopped / carne en conserva de cerdo,07045,tal_cual,,,
+embutido,cecina,Cecina,13350,tal_cual,,,
+embutido,corned_beef,Corned beef (lata),13348,tal_cual,,,
+embutido,bacon_pavo,Bacon de pavo (crudo),07254,crudo,,etiquetas=carne_blanca;procesada;alto_sodio;fibra=0,FDC sin aminoácidos (se estiman por patrón) ni fibra: 0 por ser producto animal
+embutido,butifarra,Butifarra / bratwurst cocida,07013,cocinado,,,aprox.: bratwurst de cerdo
+embutido,frankfurt_ternera,Salchicha de ternera,07945,cocinado,,,
+carne_b,hamburguesa_pollo,Hamburguesa de pollo empanada,05324,cocinado,procesada,max_semana=1,
+azul,sardinas_tomate,Sardinas en tomate (lata),15089,tal_cual,alto_sodio,min_g=50;max_g=150;porcion_g=80,
+azul,salmon_lata,Salmón en lata,15260,tal_cual,,min_g=50;max_g=150;porcion_g=80,
+azul,trucha_salvaje,Trucha salvaje,15116,cocinado,,,
+pesc,lucio,Lucio,15063,cocinado,,,
+pesc,carpa,Carpa,15009,cocinado,,,
+pesc,perca,Perca,15061,cocinado,,,
+pesc,fletan,Fletán,15037,cocinado,,,
+pesc,tilapia,Tilapia,15262,cocinado,,,
+pesc,panga,Panga / pez gato,15235,cocinado,,,aprox.: pez gato de criadero
+azul,esturion,Esturión,15105,cocinado,,max_semana=1,
+pesc,caviar,Caviar / huevas en conserva,15012,tal_cual,alto_sodio,min_g=10;max_g=30;porcion_g=15;max_semana=1,
+pesc,bacalao_pacifico,Bacalao del Pacífico,15192,cocinado,,,FDC: puede llevar aditivos para retener agua (sodio)
+marisco,calamares_fritos,Calamares fritos,15176,cocinado,,max_semana=1,
+marisco,almejas_lata,Almejas en lata,15160,tal_cual,,min_g=40;max_g=150;porcion_g=80,
+marisco,langosta,Langosta cocida,15228,cocinado,,max_semana=1,
+marisco,caracoles,Caracoles (peso en crudo),90560,crudo,,max_semana=1,FDC sin aminoácidos: se estiman por patrón
+marisco,ancas_rana,Ancas de rana (peso en crudo),80200,crudo,,max_semana=1,FDC sin aminoácidos: se estiman por patrón
+leg,alubia_roja_bote,Alubias rojas en conserva,16145,tal_cual,,,
+leg,judia_carilla,Judía carilla cocida,16063,cocinado,,,
+leg,azuki,Azukis cocidas,16002,cocinado,,,
+leg,guisantes_congelados,Guisantes congelados cocidos,11313,cocinado,,,
+soja,tofu_blando,Tofu sedoso,16127,tal_cual,,,
+soja,tofu_frito,Tofu frito,16129,cocinado,,,
+soja,miso,Miso,16112,tal_cual,alto_sodio,min_g=10;max_g=30;porcion_g=15,
+soja,natto,Natto,16113,tal_cual,,min_g=30;max_g=100;porcion_g=50,
+cer,arroz_glutinoso,Arroz glutinoso cocido,20055,cocinado,,patron_aa=arroz,
+cer,amaranto,Amaranto cocido,20002,cocinado,,agsat=0.33,FDC sin aminoácidos (se estiman por patrón) ni grasa saturada en el cocido: misma proporción que el crudo (1.459/7.02 de 1.58 g)
+cer,teff,Teff cocido,20143,cocinado,,agsat=0.12,FDC sin grasa saturada en el cocido: misma proporción que el crudo (0.449/2.38 de 0.65 g)
+cer,pasta_sin_gluten,Pasta sin gluten (maíz) cocida,20092,cocinado,sin_gluten,,
+cer,fideos_arroz,Fideos de arroz cocidos,20134,cocinado,sin_gluten,patron_aa=arroz,
+pan,pan_semillas,Pan multicereales con semillas,28397,tal_cual,integral,,
+pan,pan_avena,Pan de avena,18039,tal_cual,,patron_aa=avena,
+pan,pan_centeno_integral,Pan de centeno integral,18044,tal_cual,integral,,aprox.: pumpernickel
+pan,panecillo,Panecillo,18342,tal_cual,,,
+pan,bagel,Bagel,18001,tal_cual,,,FDC sin aminoácidos: se estiman por patrón
+pan,pan_maiz,Pan de maíz,18023,tal_cual,huevo;lacteo,,FDC: preparado de mezcla con leche y huevo
+cer_d,tostas_maiz,Tortitas de maíz,19419,tal_cual,,min_g=10;max_g=40;porcion_g=20,
+cer_d,palomitas,Palomitas (sin aceite),19034,tal_cual,integral,min_g=10;max_g=40;porcion_g=20;comidas=MM;M,
+cer_d,cereales_chocolate,Cereales de desayuno con cacao,08015,tal_cual,azucar,max_semana=3,FDC sin aminoácidos: se estiman por patrón
+cer_d,trigo_inflado,Cereales de trigo integral,08081,tal_cual,integral,,FDC sin aminoácidos: se estiman por patrón
+pan,galletas_saladas,Galletas saladas tipo cracker,18228,tal_cual,alto_sodio,min_g=15;max_g=50;porcion_g=25;max_semana=3,
+cer_d,crackers_arroz,Galletas de arroz,25071,tal_cual,,min_g=10;max_g=40;porcion_g=20,FDC sin aminoácidos: se estiman por patrón
+dulce,gofres,Gofres,18365,tal_cual,,min_g=30;max_g=100;porcion_g=50,
+dulce,tortitas_americanas,Tortitas (pancakes),18292,tal_cual,huevo;lacteo,min_g=40;max_g=120;porcion_g=75,FDC: preparado de mezcla
+tub,patata_horno_piel,Patata al horno con piel,11674,cocinado,,,
+tub,name,Ñame cocido,11602,cocinado,,,
+tub,taro,Taro cocido,11519,cocinado,,,
+tub,tupinambo,Tupinambo (crudo),11226,crudo,,,FDC sin aminoácidos: se estiman por patrón
+ensal,acelga_cruda,Acelga cruda,11147,crudo,,,
+verd,apio_cocido,Apio cocido,11144,cocinado,,,
+verd,berenjena_cruda,Berenjena (peso en crudo),11209,crudo,,,
+verd,brocoli_congelado,Brócoli congelado cocido,11093,cocinado,,,
+ensal,chalota,Chalota,11677,crudo,,min_g=10;max_g=50;porcion_g=20,
+ensal,col_cruda,Repollo crudo,11109,crudo,,,
+verd,lombarda_cocida,Lombarda cocida,11113,cocinado,,,
+ensal,escarola,Escarola,11213,crudo,,,
+verd,espinacas_congeladas,Espinacas congeladas cocidas,11464,cocinado,,,
+verd,esparragos_crudos,Espárragos verdes (peso en crudo),11011,crudo,,,
+verd,habas_tiernas,Habas tiernas cocidas,11089,cocinado,,,
+ensal,hinojo,Hinojo,11957,crudo,,,FDC sin aminoácidos: se estiman por patrón
+verd,judias_verdes_congeladas,Judías verdes congeladas cocidas,11061,cocinado,,,
+ensal,lechuga_iceberg,Lechuga iceberg,11252,crudo,,,
+verd,okra,Okra cocida,11279,cocinado,,,
+verd,pak_choi_cocido,Pak choi cocido,11117,cocinado,,,
+ensal,pimiento_amarillo,Pimiento amarillo,11951,crudo,,,
+verd,puerro_crudo,Puerro (peso en crudo),11246,crudo,,,
+ensal,remolacha_cruda,Remolacha cruda,11080,crudo,,,
+verd,setas_portobello,Setas portobello a la plancha,11243,cocinado,,,
+ensal,tomate_verde,Tomate verde,11527,crudo,,,
+ensal,tomate_seco,Tomate seco,11955,tal_cual,,min_g=5;max_g=30;porcion_g=15;max_semana=3,
+verd,zanahoria_cocida,Zanahoria cocida,11125,cocinado,,,
+ensal,alga_nori,Alga nori,11446,crudo,,min_g=2;max_g=20;porcion_g=5;max_semana=3,
+ensal,alga_wakame,Alga wakame,11669,crudo,alto_sodio,min_g=5;max_g=30;porcion_g=15;max_semana=3,
+supl,espirulina,Espirulina (seca),11667,tal_cual,,min_g=3;max_g=15;porcion_g=5;origen=vegetal;patron_aa=verdura,
+ensal,alfalfa,Brotes de alfalfa,11001,crudo,,min_g=10;max_g=50;porcion_g=20,
+verd,coles_bruselas_congeladas,Coles de Bruselas congeladas cocidas,11101,cocinado,,,
+verd,coliflor_congelada,Coliflor congelada cocida,11138,cocinado,,,
+verd,calabacin_congelado,Calabacín y calabaza de verano cocidos,11642,cocinado,,,
+verd,maiz_mazorca,Mazorca de maíz (cruda),11167,crudo,,patron_aa=trigo,
+fruta,manzana_sin_piel,Manzana pelada,09004,crudo,,,
+fruta,pera_almibar,Pera en almíbar,09257,tal_cual,azucar,max_semana=2,
+fruta,kiwi_oro,Kiwi amarillo,09520,crudo,,,FDC (ZESPRI SunGold) sin aminoácidos: se estiman por patrón
+fruta,mandarina_lata,Gajos de mandarina en almíbar ligero,09220,tal_cual,azucar,max_semana=2,
+f_seca,arandano_rojo_seco,Arándanos rojos deshidratados,09079,tal_cual,,,FDC sin aminoácidos: se estiman por patrón
+fruta,higo_chumbo,Higo chumbo,09287,crudo,,,FDC sin aminoácidos: se estiman por patrón
+fruta,carambola,Carambola,09060,crudo,,,
+fruta,melon_cantalupo,Melón cantalupo,09181,crudo,,,
+fruta,zumo_pomelo,Zumo de pomelo,09128,tal_cual,zumo,min_g=100;max_g=250;porcion_g=200;max_semana=3,FDC sin aminoácidos: se estiman por patrón
+fruta,zumo_mandarina,Zumo de mandarina,09221,tal_cual,zumo,min_g=100;max_g=250;porcion_g=200;max_semana=3,
+fruta,nectar_melocoton,Néctar de melocotón,09407,tal_cual,zumo;azucar,min_g=100;max_g=250;porcion_g=200;max_semana=2,FDC sin aminoácidos: se estiman por patrón
+f_seca,platano_seco,Plátano deshidratado,09041,tal_cual,,,
+f_seca,manzana_seca,Manzana deshidratada,09011,tal_cual,,,
+fsecos,coco_rallado,Coco rallado,12108,tal_cual,,min_g=5;max_g=30;porcion_g=15;max_semana=2,
+fruta,tamarindo,Tamarindo,09322,crudo,,min_g=20;max_g=80;porcion_g=40,FDC sin aminoácidos: se estiman por patrón
+fruta,kumquat,Kumquat,09149,crudo,,min_g=30;max_g=120;porcion_g=60,FDC sin aminoácidos: se estiman por patrón
+fruta,fresas_congeladas,Fresas congeladas,09318,tal_cual,,,
+fruta,cerezas_almibar,Cerezas en almíbar,09075,tal_cual,azucar,max_semana=2,FDC sin aminoácidos: se estiman por patrón
+fsecos,nueces_brasil,Nueces de Brasil,12078,tal_cual,,min_g=5;max_g=30;porcion_g=15,
+fsecos,pistachos_crudos,Pistachos crudos,12151,tal_cual,,,
+fsecos,anacardos_crudos,Anacardos crudos,12087,tal_cual,,,
+fsecos,semillas_canamo,Semillas de cáñamo peladas,12012,tal_cual,,,
+fsecos,crema_almendras,Crema de almendras,12195,tal_cual,,min_g=10;max_g=30;porcion_g=15,
+fsecos,crema_anacardos,Crema de anacardos,12088,tal_cual,,min_g=10;max_g=30;porcion_g=15,
+fsecos,castanas_cocidas,Castañas cocidas,12101,cocinado,,min_g=30;max_g=120;porcion_g=60;max_semana=2;fibra=2.7,FDC sin fibra en las cocidas: de las asadas (5.1 g) por la razón de energía 131/245
+grasa,aceite_girasol_oleico,Aceite de girasol alto oleico,04584,tal_cual,,,
+grasa,aceite_maiz,Aceite de maíz,04518,tal_cual,,,
+grasa,aceite_soja,Aceite de soja,04044,tal_cual,,,
+grasa,aceite_cacahuete,Aceite de cacahuete,04042,tal_cual,,,
+grasa,aceite_sesamo,Aceite de sésamo,04058,tal_cual,,,
+grasa,aceite_nuez,Aceite de nuez,04528,tal_cual,,,
+grasa,ghee,Ghee / mantequilla clarificada,01003,tal_cual,lacteo,origen=animal;patron_aa=lacteo;max_semana=2,
+dulce,bizcocho_chocolate,Bizcocho de chocolate,18101,tal_cual,huevo;lacteo,min_g=40;max_g=100;porcion_g=60;max_semana=1,
+dulce,tarta_queso,Tarta de queso,18147,tal_cual,lacteo;huevo,min_g=60;max_g=120;porcion_g=80;max_semana=1;patron_aa=lacteo,
+dulce,tarta_manzana,Tarta de manzana,18301,tal_cual,,min_g=60;max_g=150;porcion_g=100;max_semana=1,
+dulce,brownie,Brownie,18151,tal_cual,huevo,min_g=30;max_g=80;porcion_g=50;max_semana=1,
+dulce,galletas_avena,Galletas de avena,18178,tal_cual,,min_g=15;max_g=50;porcion_g=30;patron_aa=avena,
+dulce,galletas_mantequilla,Galletas de mantequilla,18155,tal_cual,lacteo,min_g=15;max_g=50;porcion_g=30,
+dulce,barquillos,Barquillos rellenos,18209,tal_cual,,min_g=10;max_g=40;porcion_g=20,
+dulce,chocolate_negro_50,Chocolate negro 45-59 %,19902,tal_cual,,min_g=10;max_g=40;porcion_g=20;patron_aa=frutos_secos,FDC sin aminoácidos: se estiman por patrón
+dulce,gominolas,Gominolas,19106,tal_cual,,min_g=10;max_g=40;porcion_g=20;patron_aa=ninguno;max_semana=1,
+dulce,sirope_arce,Sirope de arce,19353,tal_cual,,min_g=10;max_g=30;porcion_g=15;patron_aa=ninguno,
+dulce,sirope_agave,Sirope de agave,19912,tal_cual,,min_g=10;max_g=30;porcion_g=15;patron_aa=ninguno,
+dulce_l,pudin_chocolate,Pudin de chocolate (con leche entera),19189,tal_cual,,,FDC sin aminoácidos: se estiman por patrón
+dulce_l,mousse_chocolate,Mousse de chocolate,19182,tal_cual,huevo,min_g=60;max_g=120;porcion_g=80,FDC sin aminoácidos: se estiman por patrón
+dulce_l,yogur_helado,Yogur helado,19293,tal_cual,,min_g=60;max_g=150;porcion_g=100,
+dulce,profiteroles,Masa de profiteroles (choux),18237,tal_cual,huevo;lacteo,min_g=20;max_g=60;porcion_g=40;max_semana=1,
+dulce,tarta_cobertura_chocolate,Tarta con cobertura de chocolate,18140,tal_cual,huevo;lacteo,min_g=50;max_g=120;porcion_g=80;max_semana=1,FDC: bizcocho amarillo con cobertura de chocolate; sin aminoácidos (se estiman por patrón)
+supl,salvado_trigo,Salvado de trigo,20077,crudo,integral,min_g=5;max_g=30;porcion_g=15;patron_aa=trigo,
+supl,germen_trigo,Germen de trigo,20078,crudo,,min_g=5;max_g=30;porcion_g=15;patron_aa=trigo,

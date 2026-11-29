@@ -46,6 +46,9 @@ def test_alimentos_nuevos_con_composicion_fdc(base, ampliado):
 EXCEPCIONES_ATWATER = {
     "salvado_avena": "USDA SR 20033 da 246 kcal con factores específicos; CIQUAL (9640) da 361",
     "lima": "buena parte de los hidratos son ácidos orgánicos (cítrico), con menos energía (USDA 09159)",
+    "alga_nori": "USDA 11446 usa factores específicos para algas (proteína y hidratos poco digestibles)",
+    "espirulina": "USDA 11667 usa factores específicos para algas (proteína y hidratos poco digestibles)",
+    "salvado_trigo": "USDA 20077 usa factores específicos para el salvado (fibra insoluble, 43 g)",
 }
 
 

@@ -31,7 +31,7 @@ Plan: `../20_work/plan_cierre_comerciales.md`. Tabla europea: CIQUAL (no se pide
   - [x] Lote 1: catálogos con nombre (ADR-0010), `ampliado` con 225 alimentos (T14 revisada), elegible en CLI y MCP
   - [x] Lote 1b: emparejamiento CIQUAL de los nuevos → 200/225 alimentos con capa CIQUAL (`claude-provisional`), 25 pendientes con motivo; con el ampliado + CIQUAL, 91-94 % de los alimentos de cada menú salen de CIQUAL
   - [x] Lote 2: 132 alimentos sueltos más → **357** (`data/catalogos/lotes/lote2.csv`, `scripts/lote_catalogo.py`); 304/357 con CIQUAL; huecos de FDC rellenados solo de forma explícita y documentada
-  - [ ] Lote 3: hasta unos 600 alimentos sueltos
+  - [x] Lote 3: 173 alimentos más → **530** (`data/catalogos/lotes/lote3.csv`); 416/530 con CIQUAL. Descartados los que no tienen dato honrado (sin código USDA completo ni hermano del que deducirlo)
   - Fuera del catálogo a propósito: bebidas, condimentos e ingredientes de receta (van a encuestas y recetario); los platos (cocido, gazpacho, tortilla de patata…) van a T45
 - [ ] T35 Validación frente a Odimet en 20 registros con criterio prefijado (±5 % energía y proteína; ±10 % Na, K, P; Bland-Altman)
 - [ ] T44 Edición manual del menú con reoptimización del resto
@@ -39,6 +39,7 @@ Plan: `../20_work/plan_cierre_comerciales.md`. Tabla europea: CIQUAL (no se pide
 - [ ] T45 Recetario a unas 200 recetas con editor
 - [ ] T46 Documentos para el paciente o participante
 - [ ] T47–T48 Interfaz e instalación (solo si el uso lo pide)
+- [ ] T51 Decidir si los aminoácidos esenciales (sobre todo lisina en ERC) pasan a mínimo duro o con más peso: con el catálogo ampliado el menú ERC puede quedar un día ~9 % por debajo de lisina (objetivo blando). Cambiarlo altera los menús de la v1.0 y obliga a recongelar la regresión T19 → decisión de SM
 - [ ] T49 Cambio de nombre a **NutriCraft** con la v1.1 (paquete, CLI, MCP, servicio, menú, icono y repositorio público; redirección desde el nombre anterior)
 - [x] T50 Registro en la pasarela `craft` con el prefijo `nutri` (craft_gateway.py y craft_box.py de plataforma-creativa; lanzadores de ~/.local/bin con la ruta ~/Projects, visible dentro de la caja)
 
