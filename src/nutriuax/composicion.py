@@ -8,10 +8,16 @@ resultados de un estudio: `Composicion.fuente` lo deja dicho y la app lo muestra
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+import os
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import pandas as pd
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10
+    import tomli as tomllib
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
@@ -45,14 +51,43 @@ PATRONES_AA: dict[str, dict[str, float]] = {
     "ninguno":      {a: 0.0 for a in AMINOACIDOS},
 }
 
+# Composición por capas (T36, ADR-0008): cada nutriente se toma de la primera capa de su lista de prioridad que
+# tenga valor para ese alimento. Capas fijas: `fdc` (USDA, CC0) y `semilla`; extra: `data/capas/*.csv` (tablas
+# redistribuibles, p. ej. CIQUAL) y `$NUTRIUAX_TABLAS/*.csv` (tablas locales que no pueden ir al repositorio, p. ej.
+# BEDCA). Una capa extra solo actúa si la prioridad la nombra; así, añadir ficheros no cambia resultados.
+GRUPOS = {"macros": MACROS, "minerales": MINERALES, "aminoacidos": AMINOACIDOS}
+PRIORIDAD_DEFECTO: dict[str, list[str]] = {"*": ["fdc", "semilla"]}
+CAPAS_FIJAS = ("fdc", "semilla")
+CITAS_FIJAS = {
+    "fdc": "USDA FoodData Central SR Legacy (CC0 1.0)",
+    "semilla": "Tabla semilla de NutriUAX (desarrollo; no usar para resultados)",
+    "estimado": "Aminoácido estimado como proteína × patrón aminoacídico del grupo",
+}
+
+
+def dir_tablas_usuario() -> Path:
+    """Carpeta de tablas locales del usuario (fuera del repositorio)."""
+    env = os.environ.get("NUTRIUAX_TABLAS")
+    return Path(env).expanduser() if env else Path.home() / ".local" / "share" / "nutriuax" / "tablas"
+
+
 ROLES = ["lacteo", "cereal", "proteina", "legumbre", "verdura", "fruta", "grasa",
          "frutos_secos", "suplemento", "dulce"]
 
 
 @dataclass
 class Composicion:
-    tabla: pd.DataFrame  # índice = id; columnas de metadatos + NUTRIENTES por 100 g
-    fuente: str          # "semilla" | "fdc"
+    tabla: pd.DataFrame  # índice = id; metadatos + NUTRIENTES por 100 g + `fuente_<nutriente>`
+    fuente: str          # "semilla" | "fdc" | "mixta", más "+<capa>" por cada capa extra usada
+    citas: dict[str, str] = field(default_factory=dict)  # capa -> cita/licencia
+    avisos: list[str] = field(default_factory=list)
+
+    def procedencia(self, ids) -> pd.DataFrame:
+        """Capa de la que sale cada nutriente de cada alimento (índice = id, columnas = NUTRIENTES)."""
+        cols = [f"fuente_{n}" for n in NUTRIENTES]
+        out = self.tabla.loc[list(ids), cols].copy()
+        out.columns = NUTRIENTES
+        return out
 
     def nutr(self, id_: str, n: str) -> float:
         return float(self.tabla.at[id_, n])
@@ -63,10 +98,10 @@ class Composicion:
     def anadir(self, filas: list[pd.Series]) -> "Composicion":
         """Nueva Composicion con filas extra (p. ej. alimentos de la base FDC completa, id `fdc_<ndb>`).
         Las filas ya presentes se ignoran; el catálogo del generador no cambia de contenido."""
-        nuevas = [f for f in filas if f.name not in self.tabla.index]
+        nuevas = [_con_procedencia_fdc(f) for f in filas if f.name not in self.tabla.index]
         if not nuevas:
             return self
-        return Composicion(pd.concat([self.tabla, pd.DataFrame(nuevas)]), self.fuente)
+        return Composicion(pd.concat([self.tabla, pd.DataFrame(nuevas)]), self.fuente, self.citas, self.avisos)
 
     def calcular(self, items: pd.DataFrame) -> pd.DataFrame:
         """items: columnas `id` y `gramos` (+ las que sean). Devuelve items con nutrientes aportados."""
@@ -79,6 +114,86 @@ class Composicion:
             self.tabla.loc[out["id"], "origen"].to_numpy() == "animal", 0.0)
         out["proteina_vegetal"] = out["proteina"] - out["proteina_animal"]
         return out
+
+
+def _con_procedencia_fdc(f: pd.Series) -> pd.Series:
+    """Filas de la base FDC completa (base_fdc.fila): sus valores son de FDC salvo los aminoácidos estimados."""
+    f = f.copy()
+    for n in NUTRIENTES:
+        if f"fuente_{n}" not in f.index:
+            f[f"fuente_{n}"] = "estimado" if bool(f.get(f"{n}_estimado", False)) else "fdc"
+    return f
+
+
+def cuota_fuentes(comp: Composicion, items: pd.DataFrame) -> pd.DataFrame:
+    """Fracción de cada nutriente aportado por los `items` (con columnas id + nutrientes ya calculados) que sale de
+    cada capa. Columnas: nutriente, fuente, cantidad, fraccion."""
+    filas = []
+    for n in NUTRIENTES:
+        src = comp.tabla.loc[items["id"], f"fuente_{n}"].to_numpy()
+        tot = pd.Series(items[n].to_numpy(dtype=float)).groupby(src).sum()
+        total = float(tot.sum())
+        if total <= 0:
+            continue
+        for fuente, cant in tot.items():
+            filas.append({"nutriente": n, "fuente": fuente, "cantidad": float(cant), "fraccion": float(cant) / total})
+    return pd.DataFrame(filas, columns=["nutriente", "fuente", "cantidad", "fraccion"])
+
+
+def _leer_capa(ruta: Path) -> tuple[pd.DataFrame, str]:
+    df = pd.read_csv(ruta)
+    if "id" not in df.columns:
+        raise ValueError(f"capa {ruta.name}: falta la columna id")
+    if df["id"].duplicated().any():
+        raise ValueError(f"capa {ruta.name}: ids duplicados: {sorted(set(df.loc[df['id'].duplicated(), 'id']))}")
+    df = df.set_index("id")
+    cols = [n for n in NUTRIENTES if n in df.columns]
+    df = df[cols].apply(pd.to_numeric, errors="raise").astype(float)
+    if (df < 0).any().any():
+        raise ValueError(f"capa {ruta.name}: valores negativos")
+    meta = ruta.with_suffix(".toml")
+    cita = ruta.stem
+    if meta.exists():
+        with open(meta, "rb") as fh:
+            m = tomllib.load(fh)
+        cita = " · ".join(str(m[k]) for k in ("cita", "licencia") if m.get(k)) or cita
+    return df, cita
+
+
+def _capas_extra(d: Path) -> dict[str, tuple[pd.DataFrame, str]]:
+    capas: dict[str, tuple[pd.DataFrame, str]] = {}
+    rutas = sorted((d / "capas").glob("*.csv")) + sorted(dir_tablas_usuario().glob("*.csv"))
+    for r in rutas:
+        if r.stem in CAPAS_FIJAS or r.stem == "estimado":
+            raise ValueError(f"capa {r}: el nombre {r.stem!r} está reservado")
+        if r.stem in capas:
+            raise ValueError(f"capa {r.stem!r} duplicada (repositorio y tablas de usuario)")
+        capas[r.stem] = _leer_capa(r)
+    return capas
+
+
+def _leer_prioridad(d: Path) -> dict[str, list[str]] | None:
+    for ruta in (dir_tablas_usuario() / "fuentes.toml", d / "fuentes.toml"):
+        if ruta.exists():
+            with open(ruta, "rb") as fh:
+                return dict(tomllib.load(fh).get("prioridad", {}))
+    return None
+
+
+def _resolver_prioridad(prioridad: dict[str, list[str]]) -> dict[str, list[str]]:
+    """Lista de capas por nutriente: el nutriente manda sobre su grupo y el grupo sobre «*». La semilla siempre queda
+    como último recurso."""
+    for k in prioridad:
+        if k != "*" and k not in GRUPOS and k not in NUTRIENTES:
+            raise ValueError(f"prioridad: grupo o nutriente desconocido {k!r}")
+    out = {}
+    for n in NUTRIENTES:
+        grupo = next(gk for gk, ns in GRUPOS.items() if n in ns)
+        orden = list(prioridad.get(n) or prioridad.get(grupo) or prioridad.get("*") or PRIORIDAD_DEFECTO["*"])
+        if "semilla" not in orden:
+            orden.append("semilla")
+        out[n] = orden
+    return out
 
 
 def _estimar_aa(df: pd.DataFrame) -> pd.DataFrame:
@@ -122,21 +237,51 @@ def alergenos_derivados(id_: str, r) -> set[str]:
     return a
 
 
-def cargar(data_dir: Path | None = None) -> Composicion:
+def cargar(data_dir: Path | None = None, prioridad: dict[str, list[str]] | None = None) -> Composicion:
+    """Catálogo con su composición por capas. `prioridad` ({grupo|nutriente|"*": [capas]}) manda sobre
+    `$NUTRIUAX_TABLAS/fuentes.toml`, que manda sobre `data/fuentes.toml`; sin ninguno, FDC sobre la semilla (v1.0)."""
     d = Path(data_dir) if data_dir else DATA_DIR
     base = pd.read_csv(d / "alimentos.csv", dtype={"ndb": str}).set_index("id")
     fuente = "semilla"
+    capas: dict[str, tuple[pd.DataFrame, str]] = {}
+    semilla = base[[n for n in NUTRIENTES if n in base.columns]].astype(float)
+    capas["semilla"] = (semilla, CITAS_FIJAS["semilla"])
     fdc_path = d / "composicion_fdc.csv"
     if fdc_path.exists():
         fdc = pd.read_csv(fdc_path).set_index("id")
-        cols = [c for c in NUTRIENTES if c in fdc.columns]
-        comunes = base.index.intersection(fdc.index)
-        for c in cols:
-            if c not in base.columns:
-                base[c] = float("nan")
-            base.loc[comunes, c] = fdc.loc[comunes, c].combine_first(base.loc[comunes, c])
-        fuente = "fdc" if len(comunes) == len(base) else "mixta"
+        fdc = fdc[[n for n in NUTRIENTES if n in fdc.columns]].astype(float)
+        capas["fdc"] = (fdc, CITAS_FIJAS["fdc"])
+        fuente = "fdc" if len(base.index.intersection(fdc.index)) == len(base) else "mixta"
+    capas.update(_capas_extra(d))
+    orden = _resolver_prioridad(prioridad if prioridad is not None else (_leer_prioridad(d) or PRIORIDAD_DEFECTO))
+    usadas = {c for o in orden.values() for c in o}
+    desconocidas = usadas - set(capas) - {"fdc"}  # sin composicion_fdc.csv, «fdc» simplemente no aporta
+    if desconocidas:
+        raise ValueError(f"prioridad: capa desconocida {sorted(desconocidas)}; disponibles: {sorted(capas)}")
+    avisos = []
+    for nombre in sorted(usadas - set(CAPAS_FIJAS)):
+        fuera = sorted(set(capas[nombre][0].index) - set(base.index))
+        if fuera:
+            avisos.append(f"capa {nombre}: {len(fuera)} ids fuera del catálogo (ignorados): {', '.join(fuera[:10])}")
+    for n in NUTRIENTES:
+        valor = pd.Series(float("nan"), index=base.index)
+        src = pd.Series(None, index=base.index, dtype=object)
+        for nombre in orden[n]:
+            if nombre not in capas or n not in capas[nombre][0].columns:
+                continue
+            v = capas[nombre][0][n].reindex(base.index)
+            nuevo = valor.isna() & v.notna()
+            valor[nuevo] = v[nuevo]
+            src[nuevo] = nombre
+        base[n] = valor
+        base[f"fuente_{n}"] = src
     base = _estimar_aa(base)
+    for a in AMINOACIDOS:
+        base.loc[base[f"{a}_estimado"], f"fuente_{a}"] = "estimado"
+    extra = sorted({v for n in NUTRIENTES for v in base[f"fuente_{n}"].dropna()} - set(CAPAS_FIJAS) - {"estimado"})
+    fuente = "+".join([fuente, *extra])
+    citas = {k: CITAS_FIJAS.get(k) or capas[k][1] for k in [*CAPAS_FIJAS, "estimado", *extra]
+             if k in capas or k == "estimado"}
     base["comidas_set"] = base["comidas"].fillna("").map(lambda s: set(s.split(";")) - {""})
     base["etiquetas_set"] = base["etiquetas"].fillna("").map(lambda s: set(s.split(";")) - {""})
     # etiqueta derivada «carne» = roja ∪ blanca (AESAN 2022 cuenta la carne total; ADR-0004)
@@ -151,4 +296,4 @@ def cargar(data_dir: Path | None = None) -> Composicion:
     bad_roles = set(base["rol"]) - set(ROLES)
     if bad_roles:
         raise ValueError(f"rol desconocido: {bad_roles}")
-    return Composicion(base, fuente)
+    return Composicion(base, fuente, citas, avisos)

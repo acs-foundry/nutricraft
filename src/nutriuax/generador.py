@@ -18,7 +18,7 @@ from dataclasses import dataclass
 import pandas as pd
 import pulp
 
-from .composicion import AMINOACIDOS, NUTRIENTES, Composicion
+from .composicion import AMINOACIDOS, NUTRIENTES, Composicion, cuota_fuentes
 from .objetivos import DIAS, GRUPOS, NOMBRE_COMIDA, PLANTILLAS, REPARTO, Objetivos
 
 PESOS = dict(kcal=10.0, proteina=10.0, macro_pct=4.0, aa=6.0, mineral=5.0, fibra=3.0, aove=3.0,
@@ -35,6 +35,9 @@ class Menu:
     estado: str               # estado del solver
     objetivos: Objetivos
     fuente: str
+    procedencia: pd.DataFrame | None = None  # T36: capa de cada nutriente de cada alimento del menú (índice = id)
+    cuota: pd.DataFrame | None = None        # T36: fracción de cada nutriente por capa (composicion.cuota_fuentes)
+    citas: dict[str, str] | None = None
 
 
 def _redondear(g: float, paso: float = 5.0) -> float:
@@ -232,7 +235,8 @@ def evaluar(comp: Composicion, obj: Objetivos, items: pd.DataFrame, estado: str 
     res["bcaa_mg"] = res["leu"] + res["ile"] + res["val"]
     for a in ("leu", "ile", "val"):
         res[f"{a}_mgkg"] = res[a] / obj.kg_referencia
-    return Menu(calc, res.reset_index(), estado, obj, comp.fuente)
+    return Menu(calc, res.reset_index(), estado, obj, comp.fuente, procedencia=comp.procedencia(calc["id"].unique()),
+                cuota=cuota_fuentes(comp, calc), citas=dict(comp.citas))
 
 
 def comprobar(menu: Menu, tolerancia_kcal: float = 0.10) -> pd.DataFrame:

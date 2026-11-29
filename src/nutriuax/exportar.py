@@ -30,12 +30,22 @@ def a_excel(menu: Menu, persona: Persona) -> bytes:
             "kg de referencia para AA": o.kg_referencia,
             "Fuente de composición": menu.fuente,
             "Aviso": ("Tabla SEMILLA con aminoácidos estimados por patrón: no usar para resultados."
-                      if menu.fuente != "fdc" else "USDA FoodData Central SR Legacy (CC0)."),
+                      if menu.fuente.split("+")[0] != "fdc"
+                      else "Composición por capas: ver las hojas Procedencia y Fuentes."),
             **{f"Mín. {k}": round(v, 1) for k, v in o.minimos.items()},
             **{f"Máx. {k}": round(v, 1) for k, v in o.maximos.items()},
         }
         pd.DataFrame(list(params.items()), columns=["Parámetro", "Valor"]).to_excel(
             xw, sheet_name="Parámetros", index=False)
+        if menu.procedencia is not None:
+            nombres = menu.items.drop_duplicates("id").set_index("id")["nombre"]
+            proc = menu.procedencia.copy()
+            proc.insert(0, "nombre", nombres.reindex(proc.index).to_numpy())
+            proc.to_excel(xw, sheet_name="Procedencia", index=False)
+        if menu.cuota is not None:
+            cuota = menu.cuota.assign(fraccion=lambda d: d["fraccion"].round(3), cantidad=lambda d: d["cantidad"].round(1))
+            citas = pd.DataFrame(sorted((menu.citas or {}).items()), columns=["fuente", "cita"])
+            cuota.merge(citas, on="fuente", how="left").to_excel(xw, sheet_name="Fuentes", index=False)
         for ws in xw.book.worksheets:
             for col in ws.columns:
                 ws.column_dimensions[col[0].column_letter].width = max(

@@ -47,7 +47,8 @@ def test_excel_tiene_hojas():
     obj = o.calcular_objetivos(p, o.PERFILES["uax_mediterranea"])
     menu = g.generar(comp, obj, dias=1, tiempo_max=15)
     xls = pd.ExcelFile(io.BytesIO(exportar.a_excel(menu, p)))
-    assert xls.sheet_names == ["Menú", "Resumen diario", "Comprobación", "Lista de la compra", "Parámetros"]
+    assert xls.sheet_names == ["Menú", "Resumen diario", "Comprobación", "Lista de la compra", "Parámetros",
+                               "Procedencia", "Fuentes"]  # T36
 
 
 def _textos(at) -> str:
