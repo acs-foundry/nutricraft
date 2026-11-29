@@ -260,6 +260,32 @@ def _cmd_household_generate(args: dict[str, Any], sandbox: PathSandbox) -> dict[
     return salida
 
 
+def _cmd_recipe_calculate(args: dict[str, Any], sandbox: PathSandbox) -> dict[str, Any]:
+    """Editor de recetas (T45): calcula recetas propias (formato de data/recetas_base.json) por ración de adulto."""
+    datos = args.get("recetas")
+    if datos is None and args.get("ruta"):
+        datos = json.loads(sandbox.read_text_bounded(args["ruta"]))
+    if isinstance(datos, dict):
+        datos = datos.get("recetas", [datos])
+    if not datos:
+        raise ValueError("Pasa `recetas` (lista de recetas) o `ruta` a un JSON de recetas.")
+    minima = recetas.cobertura_minima()
+    salida = []
+    for r in datos:
+        x = recetas.calcular_receta(r)
+        salida.append({
+            "id": x.id, "nombre": x.nombre, "categoria": x.categoria, "rol": x.rol,
+            "cobertura": round(x.cobertura, 4), "valida": x.cobertura >= minima,
+            "gramos_crudo": round(x.gramos_crudo, 1),
+            "nutrientes": {k: round(v, 2) for k, v in x.nutrientes.items()},
+            "alergenos": sorted(x.alergenos),
+            "sin_equivalencia": [i["n"] for i in x.ingredientes if i["alimento"] is None],
+            "sin_gramos": [i["n"] for i in x.ingredientes if i["alimento"] is not None and i["gramos"] is None],
+            "avisos": x.avisos,
+        })
+    return {"recetas": salida, "cobertura_minima": minima, "todas_validas": all(r["valida"] for r in salida)}
+
+
 def _cmd_exchanges_guide(args: dict[str, Any], _sandbox: PathSandbox) -> dict[str, Any]:
     comp = composicion.cargar()
     grupo = args.get("grupo")
@@ -449,6 +475,19 @@ COMMANDS: dict[str, CommandSpec] = {
                 "additionalProperties": False,
             },
             handler=_cmd_diet_generate,
+        ),
+        CommandSpec(
+            id="recipe.calculate",
+            summary="Editor de recetas: calcula nutrientes por ración, cobertura de ingredientes, alérgenos UE-14 e ingredientes sin equivalencia de recetas propias.",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "recetas": {"type": "array", "items": {"type": "object"}},
+                    "ruta": {"type": "string", "description": "JSON con una receta o una lista de recetas"},
+                },
+                "additionalProperties": False,
+            },
+            handler=_cmd_recipe_calculate,
         ),
         CommandSpec(
             id="household.generate",

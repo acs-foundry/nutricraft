@@ -236,3 +236,9 @@ jamon.*,jamon_serrano,media,si
 (cinta de lomo|lomo de cerdo|lomo|solomillos? de cerdo|solomillo|cabezada|presa|secreto|carne magra de cerdo|magro de cerdo|chuletas? de cerdo).*,cerdo_magro,alta,no
 (cerdo|carne de cerdo|costillas?|codillo|carrilleras? de cerdo|panceta fresca|lacon|papada|papada de cerdo|rinones|higado de cerdo|higado|pies de cerdo|oreja).*,cerdo,alta,no
 (ternera|redondo|carrilleras?|carne de ternera|carne para guisar|morcillo|aguja|babilla|falda|filetes? de ternera|solomillo de ternera|entrecot|chuleton|rabo de toro|rabo|buey|vaca|carne)( .*)?,ternera,alta,no
+# --- T45 (recetario ampliado, lote 1)
+(tahini|tahin|pasta de sesamo).*,tahini,alta,no
+(garrofon|garrofo).*,garrofon,alta,no
+(grelos?|nabizas?).*,grelos,alta,no
+(cuajadas?).*,leche_oveja,media,si
+(ensalada mixta|ensalada verde).*,lechuga,media,si

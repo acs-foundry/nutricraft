@@ -41,10 +41,13 @@ Plan: `../20_work/plan_cierre_comerciales.md`. Tabla europea: CIQUAL (no se pide
 - [ ] T44 Edición manual del menú con reoptimización del resto
 - [ ] T41 Revisión clínica de perfiles y vademécum (cuando haya dietista)
 - [ ] T45 Recetario a unas 200 recetas con editor
+  - [x] Lote 1: `data/recetas_ampliadas.json` con **109** recetas (33 base + 76 españolas, cobertura 100 %) y editor `receta calcular` / `recipe.calculate` (ADR-0011)
+  - [ ] Lote 2: hasta unas 200 recetas
 - [ ] T46 Documentos para el paciente o participante
 - [ ] T47–T48 Interfaz e instalación (solo si el uso lo pide)
 - [ ] T51 Decidir si los aminoácidos esenciales (sobre todo lisina en ERC) pasan a mínimo duro o con más peso: con el catálogo ampliado el menú ERC puede quedar un día ~9 % por debajo de lisina (objetivo blando). Cambiarlo altera los menús de la v1.0 y obliga a recongelar la regresión T19 → decisión de SM
 - [ ] T52 Energía con un mismo convenio para todas las capas (p. ej. factores UE 1169/2011 desde los macros), a la vista del exploratorio de T35; cambia la v1.0 → decisión de SM
+- [ ] T53 Sal añadida en las recetas: hoy «sin aporte» (ADR-0006), así que el sodio de recetas no incluye la sal de cocinado; decidir si se cuenta (afecta a ERC y a la v1.0 del modo hogar)
 - [ ] T49 Cambio de nombre a **NutriCraft** con la v1.1 (paquete, CLI, MCP, servicio, menú, icono y repositorio público; redirección desde el nombre anterior)
 - [x] T50 Registro en la pasarela `craft` con el prefijo `nutri` (craft_gateway.py y craft_box.py de plataforma-creativa; lanzadores de ~/.local/bin con la ruta ~/Projects, visible dentro de la caja)
 

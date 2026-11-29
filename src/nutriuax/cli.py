@@ -145,6 +145,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_enc.add_argument("--peso", type=float, default=70.0)
     p_enc.add_argument("--ventana", choices=("1_ano", "8_semanas"), default="1_ano")
 
+    p_rec = sub.add_parser("receta", help="Editor de recetas: calcula recetas propias desde un JSON (T45)")
+    p_rec.add_argument("accion", choices=("calcular",))
+    p_rec.add_argument("archivo", type=Path, help="JSON con una receta o una lista (formato de data/recetas_base.json)")
+    p_rec.add_argument("--estricto", action="store_true", help="Sale con código 1 si alguna receta no llega a la cobertura mínima")
+
     p_adh = sub.add_parser("adherencia", help="Evalúa MEDAS-14, Maroni 24h y adherencia combinada desde un JSON")
     p_adh.add_argument("--entrada", type=Path, required=True)
 
@@ -314,6 +319,12 @@ def main(argv: list[str] | None = None) -> int:
             }
             _emit(dispatch("clinical.anthropometry", payload, sb_local), True)
             return 0
+
+        if a.orden == "receta":
+            datos = json.loads(a.archivo.read_text(encoding="utf-8"))
+            res = dispatch("recipe.calculate", {"recetas": datos if isinstance(datos, list) else [datos]}, sb_local)
+            _emit(res, True)
+            return 1 if a.estricto and not res["todas_validas"] else 0
 
         if a.orden == "intercambios":
             _emit(dispatch("exchanges.guide", {"grupo": a.grupo}, sb_local), True)

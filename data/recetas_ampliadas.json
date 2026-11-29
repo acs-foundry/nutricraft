@@ -1,0 +1,6198 @@
+[
+ {
+  "id": "es-lentejas-verduras",
+  "nombre": "Lentejas estofadas con verduras",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre",
+   "verdura"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 40,
+  "ingredientes": [
+   {
+    "n": "lentejas",
+    "q": 75,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "zanahoria",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-garbanzos-espinacas",
+  "nombre": "Garbanzos guisados con espinacas",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre",
+   "verdura"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 35,
+  "ingredientes": [
+   {
+    "n": "garbanzos",
+    "q": 75,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "espinacas",
+    "q": 120,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-alubias-verduras",
+  "nombre": "Alubias blancas con verduras de temporada",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre",
+   "verdura"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 45,
+  "ingredientes": [
+   {
+    "n": "alubias blancas",
+    "q": 75,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "calabacin",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "puerro",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-ensalada-garbanzos-atun",
+  "nombre": "Ensalada templada de garbanzos y atún",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "legumbre",
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "batch": true,
+  "congelable": false,
+  "nevera": 3,
+  "facil": true,
+  "minutos": 15,
+  "ingredientes": [
+   {
+    "n": "garbanzos",
+    "q": 65,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "atun",
+    "q": 80,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "tomate",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pepino",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-potaje-garbanzos-bacalao",
+  "nombre": "Potaje tradicional de garbanzos y bacalao",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre",
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": false,
+  "minutos": 45,
+  "ingredientes": [
+   {
+    "n": "garbanzos",
+    "q": 65,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "bacalao",
+    "q": 100,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "espinacas",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-lentejas-arroz",
+  "nombre": "Lentejas con arroz integral y zanahoria",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 40,
+  "ingredientes": [
+   {
+    "n": "lentejas",
+    "q": 60,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "arroz",
+    "q": 35,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "zanahoria",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-merluza-horno-patata",
+  "nombre": "Merluza al horno con patata panadera y cebolla",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "minutos": 30,
+  "ingredientes": [
+   {
+    "n": "lomos de merluza",
+    "q": 170,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "patatas",
+    "q": 160,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 70,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-salmon-brocoli-arroz",
+  "nombre": "Salmón a la plancha con brócoli y arroz",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "batch": true,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "minutos": 25,
+  "ingredientes": [
+   {
+    "n": "salmon",
+    "q": 150,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "brocoli",
+    "q": 150,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "arroz",
+    "q": 55,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-bacalao-tomate",
+  "nombre": "Bacalao con salsa de tomate natural y pimiento",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": true,
+  "minutos": 30,
+  "ingredientes": [
+   {
+    "n": "bacalao",
+    "q": 160,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "tomate",
+    "q": 160,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 70,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 140,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-dorada-verduras",
+  "nombre": "Dorada al horno con calabacín y patata",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "minutos": 30,
+  "ingredientes": [
+   {
+    "n": "dorada",
+    "q": 170,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "calabacin",
+    "q": 130,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 140,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-atun-encebollado-arroz",
+  "nombre": "Atún encebollado con guarnición de arroz",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": true,
+  "minutos": 25,
+  "ingredientes": [
+   {
+    "n": "atun",
+    "q": 150,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "cebolla",
+    "q": 120,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "arroz",
+    "q": 60,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-merluza-salsa-verde",
+  "nombre": "Merluza en salsa verde con guisantes y patata",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "batch": true,
+  "congelable": true,
+  "nevera": 2,
+  "facil": true,
+  "minutos": 25,
+  "ingredientes": [
+   {
+    "n": "lomos de merluza",
+    "q": 165,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "guisantes",
+    "q": 70,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 140,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-caballa-plancha-ensalada",
+  "nombre": "Caballa a la plancha con pimientos asados y patata",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "minutos": 20,
+  "ingredientes": [
+   {
+    "n": "caballa",
+    "q": 150,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 110,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 150,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-pollo-plancha-arroz-calabacin",
+  "nombre": "Pechuga de pollo a la plancha con arroz y calabacín",
+  "categoria": "ave",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "ave"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 25,
+  "ingredientes": [
+   {
+    "n": "pechuga de pollo",
+    "q": 150,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "arroz",
+    "q": 65,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "calabacin",
+    "q": 130,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 14,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-pollo-guisado-patata",
+  "nombre": "Pollo guisado con zanahoria, guisantes y patata",
+  "categoria": "ave",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "ave"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 40,
+  "ingredientes": [
+   {
+    "n": "pechuga de pollo",
+    "q": 140,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "patatas",
+    "q": 160,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "guisantes",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 14,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-pavo-salteado-verduras-quinoa",
+  "nombre": "Pavo salteado con verduras y quinoa",
+  "categoria": "ave",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "ave"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 25,
+  "ingredientes": [
+   {
+    "n": "pechuga de pavo",
+    "q": 150,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "quinoa",
+    "q": 65,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "brocoli",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 14,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-albondigas-pavo-tomate",
+  "nombre": "Albóndigas de pavo en salsa de tomate con patata",
+  "categoria": "ave",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "ave"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 35,
+  "ingredientes": [
+   {
+    "n": "pechuga de pavo",
+    "q": 145,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "tomate",
+    "q": 160,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 150,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 14,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-solomillo-cerdo-patata",
+  "nombre": "Solomillo de cerdo al horno con manzana y patata",
+  "categoria": "carne",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "carne_roja"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 35,
+  "ingredientes": [
+   {
+    "n": "lomo de cerdo",
+    "q": 140,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "patatas",
+    "q": 160,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 70,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "manzana",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-estofado-ternera-verduras",
+  "nombre": "Estofado magro de ternera con patata y zanahoria",
+  "categoria": "carne",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "carne_roja"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": false,
+  "minutos": 55,
+  "ingredientes": [
+   {
+    "n": "ternera",
+    "q": 140,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "patatas",
+    "q": 160,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-tortilla-patata-cebolla",
+  "nombre": "Tortilla española de patata y cebolla (AOVE)",
+  "categoria": "huevo",
+  "comidas": [
+   "cena",
+   "comida"
+  ],
+  "grupos": [
+   "huevo"
+  ],
+  "alergenos": [
+   "huevo"
+  ],
+  "batch": true,
+  "congelable": false,
+  "nevera": 3,
+  "facil": true,
+  "minutos": 30,
+  "ingredientes": [
+   {
+    "n": "huevos",
+    "q": 2,
+    "u": "ud",
+    "s": "lacteos"
+   },
+   {
+    "n": "patatas",
+    "q": 180,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 18,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-revuelto-espinacas-champinones",
+  "nombre": "Revuelto de espinacas y champiñones con patata cocida",
+  "categoria": "huevo",
+  "comidas": [
+   "cena"
+  ],
+  "grupos": [
+   "huevo",
+   "verdura"
+  ],
+  "alergenos": [
+   "huevo"
+  ],
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "minutos": 15,
+  "ingredientes": [
+   {
+    "n": "huevos",
+    "q": 2,
+    "u": "ud",
+    "s": "lacteos"
+   },
+   {
+    "n": "espinacas",
+    "q": 120,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "champinones",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 140,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 14,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-tortilla-calabacin-queso",
+  "nombre": "Tortilla jugosa de calabacín con queso fresco",
+  "categoria": "huevo",
+  "comidas": [
+   "cena"
+  ],
+  "grupos": [
+   "huevo",
+   "verdura"
+  ],
+  "alergenos": [
+   "huevo",
+   "leche"
+  ],
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "minutos": 20,
+  "ingredientes": [
+   {
+    "n": "huevos",
+    "q": 2,
+    "u": "ud",
+    "s": "lacteos"
+   },
+   {
+    "n": "calabacin",
+    "q": 160,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "queso fresco",
+    "q": 60,
+    "u": "g",
+    "s": "lacteos"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-huevos-pisto",
+  "nombre": "Huevos al plato sobre pisto de verduras",
+  "categoria": "huevo",
+  "comidas": [
+   "cena"
+  ],
+  "grupos": [
+   "huevo",
+   "verdura"
+  ],
+  "alergenos": [
+   "huevo"
+  ],
+  "batch": true,
+  "congelable": false,
+  "nevera": 3,
+  "facil": true,
+  "minutos": 25,
+  "ingredientes": [
+   {
+    "n": "huevos",
+    "q": 2,
+    "u": "ud",
+    "s": "lacteos"
+   },
+   {
+    "n": "calabacin",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 70,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 120,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-arroz-pollo-verduras",
+  "nombre": "Arroz meloso con pollo y verduras",
+  "categoria": "arroz_pasta",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "ave"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": true,
+  "minutos": 35,
+  "ingredientes": [
+   {
+    "n": "arroz",
+    "q": 75,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "pechuga de pollo",
+    "q": 120,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "guisantes",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 14,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-pasta-bolonesa-pavo",
+  "nombre": "Pasta integral a la boloñesa casera de pavo",
+  "categoria": "arroz_pasta",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "ave"
+  ],
+  "alergenos": [
+   "gluten"
+  ],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 25,
+  "ingredientes": [
+   {
+    "n": "pasta",
+    "q": 75,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "pechuga de pavo",
+    "q": 115,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "tomate",
+    "q": 140,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-pasta-salmon-calabacin",
+  "nombre": "Pasta con salmón fresco y calabacín salteado",
+  "categoria": "arroz_pasta",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "gluten",
+   "pescado"
+  ],
+  "batch": true,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "minutos": 20,
+  "ingredientes": [
+   {
+    "n": "pasta",
+    "q": 70,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "salmon",
+    "q": 110,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "calabacin",
+    "q": 110,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-arroz-tofu-verduras",
+  "nombre": "Salteado de arroz con tofu y brócoli (vegetal)",
+  "categoria": "arroz_pasta",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "legumbre"
+  ],
+  "alergenos": [
+   "soja"
+  ],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 25,
+  "ingredientes": [
+   {
+    "n": "arroz",
+    "q": 70,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "tofu",
+    "q": 140,
+    "u": "g",
+    "s": "refrigerados"
+   },
+   {
+    "n": "brocoli",
+    "q": 130,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 14,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-gazpacho-andaluz",
+  "nombre": "Gazpacho andaluz tradicional",
+  "categoria": "sopa_crema",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": false,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 10,
+  "ingredientes": [
+   {
+    "n": "tomate",
+    "q": 180,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pepino",
+    "q": 45,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimiento verde",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-crema-calabacin",
+  "nombre": "Crema suave de calabacín y puerro",
+  "categoria": "sopa_crema",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 25,
+  "ingredientes": [
+   {
+    "n": "calabacin",
+    "q": 180,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "puerro",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-crema-calabaza-zanahoria",
+  "nombre": "Crema de calabaza y zanahoria con AOVE",
+  "categoria": "sopa_crema",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 30,
+  "ingredientes": [
+   {
+    "n": "calabaza",
+    "q": 170,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-ensalada-mediterranea",
+  "nombre": "Ensalada mediterránea de tomate, pepino y lechuga",
+  "categoria": "entrante",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "minutos": 8,
+  "ingredientes": [
+   {
+    "n": "lechuga",
+    "q": 70,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 110,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pepino",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 25,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-judias-verdes-patata",
+  "nombre": "Judías verdes rehogadas con patata y ajo",
+  "categoria": "verdura",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "minutos": 25,
+  "ingredientes": [
+   {
+    "n": "judias verdes",
+    "q": 160,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 90,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-pisto-manchego",
+  "nombre": "Pisto manchego tradicional de verduras",
+  "categoria": "verdura",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "batch": true,
+  "congelable": true,
+  "nevera": 5,
+  "facil": true,
+  "minutos": 35,
+  "ingredientes": [
+   {
+    "n": "calabacin",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "berenjena",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 120,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ]
+ },
+ {
+  "id": "es-cocido-madrileno",
+  "nombre": "Cocido madrileño",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre",
+   "carne_roja",
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "garbanzos",
+    "q": 70,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "morcillo de ternera",
+    "q": 60,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "gallina",
+    "q": 50,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "chorizo",
+    "q": 20,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "tocino",
+    "q": 10,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "repollo",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "fideos",
+    "q": 15,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 180,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": false,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-fabada-asturiana",
+  "nombre": "Fabada asturiana",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre",
+   "carne_roja"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "alubias blancas",
+    "q": 80,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "chorizo",
+    "q": 25,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "morcilla",
+    "q": 25,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "panceta",
+    "q": 15,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "cebolla",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 150,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": false,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-lentejas-chorizo",
+  "nombre": "Lentejas con chorizo",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre",
+   "carne_roja"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "lentejas",
+    "q": 75,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "chorizo",
+    "q": 20,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "patatas",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimiento verde",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "pimenton",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 60,
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-garbanzos-langostinos",
+  "nombre": "Garbanzos con langostinos",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre",
+   "pescado"
+  ],
+  "alergenos": [
+   "crustaceos"
+  ],
+  "ingredientes": [
+   {
+    "n": "garbanzos",
+    "q": 70,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "langostinos",
+    "q": 80,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "tomate",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 50,
+  "batch": true,
+  "congelable": false,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-alubias-rojas",
+  "nombre": "Alubias rojas con verduras",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre",
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "alubias rojas",
+    "q": 80,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "cebolla",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "puerro",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 90,
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-ensalada-lentejas",
+  "nombre": "Ensalada de lentejas",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "legumbre",
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "lentejas cocidas",
+    "q": 180,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "tomate",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla morada",
+    "q": 20,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pepino",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "vinagre",
+    "q": 5,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 15,
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-empedrat",
+  "nombre": "Empedrat de alubias y bacalao",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "legumbre",
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "alubias blancas cocidas",
+    "q": 180,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "bacalao desalado",
+    "q": 60,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "tomate",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 20,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceitunas negras",
+    "q": 15,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 15,
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-olla-gitana",
+  "nombre": "Olla gitana",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre",
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "garbanzos",
+    "q": 60,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "judias verdes",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "calabaza",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pera",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 90,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-garbanzos-calabaza",
+  "nombre": "Garbanzos con calabaza y espinacas",
+  "categoria": "legumbre",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre",
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "garbanzos cocidos",
+    "q": 200,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "calabaza",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "espinacas",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "comino",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 30,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-hummus-crudites",
+  "nombre": "Hummus con crudités",
+  "categoria": "entrante",
+  "comidas": [
+   "comida",
+   "cena",
+   "merienda"
+  ],
+  "grupos": [
+   "legumbre",
+   "verdura"
+  ],
+  "alergenos": [
+   "sesamo"
+  ],
+  "ingredientes": [
+   {
+    "n": "garbanzos cocidos",
+    "q": 100,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "tahini",
+    "q": 10,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "zumo de limon",
+    "q": 10,
+    "u": "ml",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pepino",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "apio",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 15,
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-paella-valenciana",
+  "nombre": "Paella valenciana",
+  "categoria": "arroz_pasta",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "ave",
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "arroz",
+    "q": 80,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "pollo",
+    "q": 80,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "conejo",
+    "q": 50,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "judias verdes",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "garrofon",
+    "q": 20,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "tomate",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "azafran",
+    "q": 0.1,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 60,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": false,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-paella-marisco",
+  "nombre": "Paella de marisco",
+  "categoria": "arroz_pasta",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "crustaceos",
+   "moluscos"
+  ],
+  "ingredientes": [
+   {
+    "n": "arroz",
+    "q": 80,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "gambas",
+    "q": 50,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "mejillones",
+    "q": 60,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "calamar",
+    "q": 50,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "tomate",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 20,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 60,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": false,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-arroz-negro",
+  "nombre": "Arroz negro con sepia",
+  "categoria": "arroz_pasta",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "moluscos"
+  ],
+  "ingredientes": [
+   {
+    "n": "arroz",
+    "q": 80,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "sepia",
+    "q": 100,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "tinta de calamar",
+    "q": 4,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "cebolla",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 50,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": false,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-arroz-al-horno",
+  "nombre": "Arroz al horno",
+  "categoria": "arroz_pasta",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre",
+   "carne_roja"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "arroz",
+    "q": 80,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "garbanzos cocidos",
+    "q": 50,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "costillas de cerdo",
+    "q": 60,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "morcilla",
+    "q": 20,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "patatas",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 70,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": false,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-fideua",
+  "nombre": "Fideuá",
+  "categoria": "arroz_pasta",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "gluten",
+   "crustaceos",
+   "moluscos"
+  ],
+  "ingredientes": [
+   {
+    "n": "fideos",
+    "q": 80,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "gambas",
+    "q": 50,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "calamar",
+    "q": 50,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "rape",
+    "q": 40,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "tomate",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 45,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-macarrones-atun",
+  "nombre": "Macarrones con tomate y atún",
+  "categoria": "arroz_pasta",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "gluten",
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "macarrones",
+    "q": 80,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "tomate triturado",
+    "q": 120,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "atun en lata",
+    "q": 50,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "cebolla",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 25,
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-espaguetis-almejas",
+  "nombre": "Espaguetis con almejas",
+  "categoria": "arroz_pasta",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "gluten",
+   "moluscos"
+  ],
+  "ingredientes": [
+   {
+    "n": "espaguetis",
+    "q": 80,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "almejas",
+    "q": 100,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "perejil",
+    "q": 3,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 25,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-risotto-setas",
+  "nombre": "Arroz meloso de setas",
+  "categoria": "arroz_pasta",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [
+   "leche"
+  ],
+  "ingredientes": [
+   {
+    "n": "arroz",
+    "q": 75,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "setas",
+    "q": 120,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "queso parmesano",
+    "q": 10,
+    "u": "g",
+    "s": "lacteos"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 35,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-ensalada-pasta",
+  "nombre": "Ensalada de pasta con atún y verduras",
+  "categoria": "arroz_pasta",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "pescado",
+   "verdura"
+  ],
+  "alergenos": [
+   "gluten",
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "pasta",
+    "q": 70,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "atun en lata",
+    "q": 50,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "tomate",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "maiz dulce",
+    "q": 30,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 20,
+  "batch": false,
+  "congelable": false,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-merluza-romana",
+  "nombre": "Merluza a la romana",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "gluten",
+   "huevo",
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "lomos de merluza",
+    "q": 150,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "harina",
+    "q": 15,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "huevos",
+    "q": 0.5,
+    "u": "ud",
+    "s": "refrigerados"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "lechuga",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 20,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-bacalao-pilpil",
+  "nombre": "Bacalao al pil pil",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "bacalao desalado",
+    "q": 160,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 20,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 2,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 120,
+    "u": "g",
+    "s": "fruteria"
+   }
+  ],
+  "minutos": 30,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": false,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-marmitako",
+  "nombre": "Marmitako de bonito",
+  "categoria": "pescado",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "pescado",
+   "verdura"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "bonito",
+    "q": 130,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "patatas",
+    "q": 180,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimiento verde",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 45,
+  "batch": true,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-sardinas-asadas",
+  "nombre": "Sardinas asadas con ensalada",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado",
+   "verdura"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "sardinas",
+    "q": 160,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "tomate",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "lechuga",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 20,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 20,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-boquerones-vinagre",
+  "nombre": "Boquerones en vinagre",
+  "categoria": "entrante",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "boquerones",
+    "q": 100,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "vinagre",
+    "q": 20,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "perejil",
+    "q": 2,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 20,
+  "batch": false,
+  "congelable": false,
+  "nevera": 4,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-pulpo-gallega",
+  "nombre": "Pulpo a la gallega con cachelos",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "moluscos"
+  ],
+  "ingredientes": [
+   {
+    "n": "pulpo",
+    "q": 150,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "patatas",
+    "q": 150,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "pimenton",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 60,
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-mejillones-vapor",
+  "nombre": "Mejillones al vapor con limón",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "moluscos"
+  ],
+  "ingredientes": [
+   {
+    "n": "mejillones",
+    "q": 120,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "limon",
+    "q": 20,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "laurel",
+    "q": 1,
+    "u": "ud",
+    "s": "despensa"
+   },
+   {
+    "n": "pan",
+    "q": 40,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 15,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-gambas-ajillo",
+  "nombre": "Gambas al ajillo",
+  "categoria": "entrante",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "crustaceos"
+  ],
+  "ingredientes": [
+   {
+    "n": "gambas",
+    "q": 120,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 2,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "guindilla",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "pan",
+    "q": 40,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 15,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-calamares-tinta",
+  "nombre": "Calamares en su tinta con arroz blanco",
+  "categoria": "pescado",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "moluscos"
+  ],
+  "ingredientes": [
+   {
+    "n": "calamar",
+    "q": 150,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "tinta de calamar",
+    "q": 4,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "cebolla",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "arroz",
+    "q": 50,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 50,
+  "batch": true,
+  "congelable": true,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-dorada-espalda",
+  "nombre": "Dorada a la espalda con patata",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "dorada",
+    "q": 180,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "patatas",
+    "q": 150,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "vinagre",
+    "q": 5,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 35,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-trucha-navarra",
+  "nombre": "Trucha a la navarra",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "trucha",
+    "q": 170,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "jamon serrano",
+    "q": 15,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "ensalada mixta",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 25,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-salmon-papillote",
+  "nombre": "Salmón en papillote con verduras",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado",
+   "verdura"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "salmon",
+    "q": 140,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "calabacin",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "puerro",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "limon",
+    "q": 10,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 25,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-lubina-horno",
+  "nombre": "Lubina al horno con verduras",
+  "categoria": "pescado",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado",
+   "verdura"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "lubina",
+    "q": 170,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "patatas",
+    "q": 120,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 40,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-pollo-ajillo",
+  "nombre": "Pollo al ajillo",
+  "categoria": "ave",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "ave"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "pollo",
+    "q": 200,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 3,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "vino blanco",
+    "q": 30,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "patatas",
+    "q": 120,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 45,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-pollo-pepitoria",
+  "nombre": "Pollo en pepitoria",
+  "categoria": "ave",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "ave"
+  ],
+  "alergenos": [
+   "frutos_cascara",
+   "huevo"
+  ],
+  "ingredientes": [
+   {
+    "n": "pollo",
+    "q": 180,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "almendras",
+    "q": 15,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "huevos",
+    "q": 0.5,
+    "u": "ud",
+    "s": "refrigerados"
+   },
+   {
+    "n": "cebolla",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "vino blanco",
+    "q": 30,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "azafran",
+    "q": 0.1,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 60,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": false,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-conejo-ajillo",
+  "nombre": "Conejo al ajillo con patatas",
+  "categoria": "ave",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "ave"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "conejo",
+    "q": 180,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 3,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "patatas",
+    "q": 150,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomillo",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 50,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-lomo-pimientos",
+  "nombre": "Lomo de cerdo con pimientos",
+  "categoria": "carne",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "carne_roja",
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "lomo de cerdo",
+    "q": 140,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimiento verde",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 30,
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-albondigas-ternera",
+  "nombre": "Albóndigas de ternera en salsa",
+  "categoria": "carne",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "carne_roja"
+  ],
+  "alergenos": [
+   "gluten",
+   "huevo"
+  ],
+  "ingredientes": [
+   {
+    "n": "carne picada de ternera",
+    "q": 120,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "pan rallado",
+    "q": 10,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "huevos",
+    "q": 0.25,
+    "u": "ud",
+    "s": "refrigerados"
+   },
+   {
+    "n": "cebolla",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate triturado",
+    "q": 80,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "harina",
+    "q": 5,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "patatas",
+    "q": 120,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 60,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": false,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-ternera-guisada",
+  "nombre": "Carne guisada con patatas",
+  "categoria": "carne",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "carne_roja",
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "ternera",
+    "q": 150,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "patatas",
+    "q": 200,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "guisantes",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "vino tinto",
+    "q": 30,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 90,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-filete-ensalada",
+  "nombre": "Filete de ternera con ensalada",
+  "categoria": "carne",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "carne_roja",
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "filete de ternera",
+    "q": 140,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "lechuga",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 20,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 15,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-chuletas-cordero",
+  "nombre": "Chuletas de cordero con patatas asadas",
+  "categoria": "carne",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "carne_roja"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "chuletas de cordero",
+    "q": 150,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "patatas",
+    "q": 180,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "romero",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 40,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-callos-madrilena",
+  "nombre": "Callos a la madrileña",
+  "categoria": "carne",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "carne_roja"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "callos",
+    "q": 150,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "chorizo",
+    "q": 20,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "morcilla",
+    "q": 20,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "cebolla",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate triturado",
+    "q": 40,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "pimenton",
+    "q": 2,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 180,
+  "batch": true,
+  "congelable": true,
+  "nevera": 4,
+  "facil": false,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-solomillo-setas",
+  "nombre": "Solomillo de cerdo con setas",
+  "categoria": "carne",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "carne_roja",
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "solomillo de cerdo",
+    "q": 150,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "setas",
+    "q": 120,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 30,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-pinchos-morunos",
+  "nombre": "Pinchos morunos de pollo con ensalada",
+  "categoria": "ave",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "ave",
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "pechuga de pollo",
+    "q": 150,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "pimenton",
+    "q": 2,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "comino",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "lechuga",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 25,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-tortilla-espinacas",
+  "nombre": "Tortilla de espinacas",
+  "categoria": "huevo",
+  "comidas": [
+   "cena"
+  ],
+  "grupos": [
+   "huevo",
+   "verdura"
+  ],
+  "alergenos": [
+   "huevo"
+  ],
+  "ingredientes": [
+   {
+    "n": "huevos",
+    "q": 2,
+    "u": "ud",
+    "s": "refrigerados"
+   },
+   {
+    "n": "espinacas",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 15,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-revuelto-setas-gambas",
+  "nombre": "Revuelto de setas y gambas",
+  "categoria": "huevo",
+  "comidas": [
+   "cena"
+  ],
+  "grupos": [
+   "huevo",
+   "pescado"
+  ],
+  "alergenos": [
+   "huevo",
+   "crustaceos"
+  ],
+  "ingredientes": [
+   {
+    "n": "huevos",
+    "q": 2,
+    "u": "ud",
+    "s": "refrigerados"
+   },
+   {
+    "n": "setas",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "gambas",
+    "q": 50,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 15,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-huevos-flamenca",
+  "nombre": "Huevos a la flamenca",
+  "categoria": "huevo",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "huevo",
+   "verdura"
+  ],
+  "alergenos": [
+   "huevo"
+  ],
+  "ingredientes": [
+   {
+    "n": "huevos",
+    "q": 2,
+    "u": "ud",
+    "s": "refrigerados"
+   },
+   {
+    "n": "guisantes",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate triturado",
+    "q": 100,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "jamon serrano",
+    "q": 15,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 30,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-piperrada",
+  "nombre": "Piperrada con huevo",
+  "categoria": "huevo",
+  "comidas": [
+   "cena"
+  ],
+  "grupos": [
+   "huevo",
+   "verdura"
+  ],
+  "alergenos": [
+   "huevo"
+  ],
+  "ingredientes": [
+   {
+    "n": "huevos",
+    "q": 2,
+    "u": "ud",
+    "s": "refrigerados"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimiento verde",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 30,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-menestra",
+  "nombre": "Menestra de verduras",
+  "categoria": "verdura",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "alcachofas",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "judias verdes",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "guisantes",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "habas",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "jamon serrano",
+    "q": 10,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 45,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-escalivada",
+  "nombre": "Escalivada",
+  "categoria": "verdura",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "berenjena",
+    "q": 120,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimiento rojo",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 60,
+  "batch": false,
+  "congelable": false,
+  "nevera": 4,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-espinacas-catalana",
+  "nombre": "Espinacas a la catalana",
+  "categoria": "verdura",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [
+   "frutos_cascara"
+  ],
+  "ingredientes": [
+   {
+    "n": "espinacas",
+    "q": 200,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pasas",
+    "q": 15,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "pinones",
+    "q": 10,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 15,
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-alcachofas-jamon",
+  "nombre": "Alcachofas con jamón",
+  "categoria": "verdura",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "alcachofas",
+    "q": 200,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "jamon serrano",
+    "q": 20,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 30,
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-judias-tomate",
+  "nombre": "Judías verdes con tomate",
+  "categoria": "verdura",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "judias verdes",
+    "q": 200,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate triturado",
+    "q": 80,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "cebolla",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 30,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-berenjenas-rellenas",
+  "nombre": "Berenjenas rellenas de carne",
+  "categoria": "verdura",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "verdura",
+   "carne_roja"
+  ],
+  "alergenos": [
+   "leche"
+  ],
+  "ingredientes": [
+   {
+    "n": "berenjena",
+    "q": 200,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "carne picada de ternera",
+    "q": 70,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "cebolla",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "tomate triturado",
+    "q": 60,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "queso rallado",
+    "q": 15,
+    "u": "g",
+    "s": "lacteos"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 60,
+  "batch": true,
+  "congelable": true,
+  "nevera": 2,
+  "facil": false,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-champinones-ajillo",
+  "nombre": "Champiñones al ajillo",
+  "categoria": "entrante",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "champinones",
+    "q": 200,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 2,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "perejil",
+    "q": 3,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 15,
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-ensaladilla-rusa",
+  "nombre": "Ensaladilla rusa",
+  "categoria": "entrante",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "verdura",
+   "pescado"
+  ],
+  "alergenos": [
+   "huevo",
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "patatas",
+    "q": 150,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "guisantes",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "atun en lata",
+    "q": 40,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "mayonesa",
+    "q": 20,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "huevos",
+    "q": 0.5,
+    "u": "ud",
+    "s": "refrigerados"
+   },
+   {
+    "n": "aceitunas",
+    "q": 10,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 40,
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-ensalada-pimientos",
+  "nombre": "Ensalada de pimientos asados con ventresca",
+  "categoria": "entrante",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura",
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado"
+  ],
+  "ingredientes": [
+   {
+    "n": "pimiento rojo",
+    "q": 180,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "atun en aceite",
+    "q": 50,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 1,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 50,
+  "batch": false,
+  "congelable": false,
+  "nevera": 4,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-coliflor-ajoarriero",
+  "nombre": "Coliflor al ajoarriero",
+  "categoria": "verdura",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "coliflor",
+    "q": 250,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 2,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "pimenton",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 12,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "vinagre",
+    "q": 5,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 25,
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-salmorejo",
+  "nombre": "Salmorejo cordobés",
+  "categoria": "sopa_crema",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [
+   "gluten",
+   "huevo"
+  ],
+  "ingredientes": [
+   {
+    "n": "tomate",
+    "q": 250,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pan",
+    "q": 40,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 20,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 0.5,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "huevos",
+    "q": 0.5,
+    "u": "ud",
+    "s": "refrigerados"
+   },
+   {
+    "n": "jamon serrano",
+    "q": 10,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 15,
+  "batch": false,
+  "congelable": false,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-sopa-castellana",
+  "nombre": "Sopa castellana",
+  "categoria": "sopa_crema",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "huevo"
+  ],
+  "alergenos": [
+   "gluten",
+   "huevo"
+  ],
+  "ingredientes": [
+   {
+    "n": "pan",
+    "q": 50,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 2,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "jamon serrano",
+    "q": 20,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "huevos",
+    "q": 1,
+    "u": "ud",
+    "s": "refrigerados"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "pimenton",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "agua",
+    "q": 300,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 30,
+  "batch": false,
+  "congelable": false,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-caldo-gallego",
+  "nombre": "Caldo gallego",
+  "categoria": "sopa_crema",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "legumbre",
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "alubias blancas",
+    "q": 40,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "grelos",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 120,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "panceta",
+    "q": 20,
+    "u": "g",
+    "s": "carniceria"
+   },
+   {
+    "n": "agua",
+    "q": 350,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 120,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": false,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-ajoblanco",
+  "nombre": "Ajoblanco",
+  "categoria": "sopa_crema",
+  "comidas": [
+   "comida"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [
+   "gluten",
+   "frutos_cascara"
+  ],
+  "ingredientes": [
+   {
+    "n": "almendras",
+    "q": 30,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "pan",
+    "q": 30,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "dientes de ajo",
+    "q": 0.5,
+    "u": "ud",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 15,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "vinagre",
+    "q": 5,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "uvas",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "agua",
+    "q": 200,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 15,
+  "batch": false,
+  "congelable": false,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-sopa-pescado",
+  "nombre": "Sopa de pescado y marisco",
+  "categoria": "sopa_crema",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "pescado"
+  ],
+  "alergenos": [
+   "pescado",
+   "crustaceos"
+  ],
+  "ingredientes": [
+   {
+    "n": "merluza",
+    "q": 80,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "gambas",
+    "q": 40,
+    "u": "g",
+    "s": "pescaderia"
+   },
+   {
+    "n": "tomate",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "cebolla",
+    "q": 30,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "pan",
+    "q": 20,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "agua",
+    "q": 350,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 60,
+  "batch": true,
+  "congelable": true,
+  "nevera": 2,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-porrusalda",
+  "nombre": "Porrusalda",
+  "categoria": "sopa_crema",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "puerro",
+    "q": 150,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 150,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "agua",
+    "q": 350,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 40,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-crema-verduras",
+  "nombre": "Crema de verduras",
+  "categoria": "sopa_crema",
+  "comidas": [
+   "comida",
+   "cena"
+  ],
+  "grupos": [
+   "verdura"
+  ],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "calabacin",
+    "q": 150,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "puerro",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "zanahoria",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "patatas",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "agua",
+    "q": 300,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 30,
+  "batch": true,
+  "congelable": true,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-tostada-tomate",
+  "nombre": "Tostada con tomate y aceite",
+  "categoria": "desayuno",
+  "comidas": [
+   "desayuno",
+   "merienda"
+  ],
+  "grupos": [],
+  "alergenos": [
+   "gluten"
+  ],
+  "ingredientes": [
+   {
+    "n": "pan",
+    "q": 60,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "tomate",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 5,
+  "batch": false,
+  "congelable": false,
+  "nevera": 0,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-tostada-aguacate-huevo",
+  "nombre": "Tostada de aguacate con huevo",
+  "categoria": "desayuno",
+  "comidas": [
+   "desayuno",
+   "merienda"
+  ],
+  "grupos": [
+   "huevo"
+  ],
+  "alergenos": [
+   "gluten",
+   "huevo"
+  ],
+  "ingredientes": [
+   {
+    "n": "pan integral",
+    "q": 60,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "aguacate",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "huevos",
+    "q": 1,
+    "u": "ud",
+    "s": "refrigerados"
+   },
+   {
+    "n": "sal",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 10,
+  "batch": false,
+  "congelable": false,
+  "nevera": 0,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-gachas-avena-fruta",
+  "nombre": "Gachas de avena con fruta",
+  "categoria": "desayuno",
+  "comidas": [
+   "desayuno"
+  ],
+  "grupos": [],
+  "alergenos": [
+   "gluten",
+   "leche"
+  ],
+  "ingredientes": [
+   {
+    "n": "copos de avena",
+    "q": 40,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "leche semidesnatada",
+    "q": 200,
+    "u": "ml",
+    "s": "lacteos"
+   },
+   {
+    "n": "platano",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "canela",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 10,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-yogur-fruta-nueces",
+  "nombre": "Yogur con fruta y nueces",
+  "categoria": "desayuno",
+  "comidas": [
+   "desayuno",
+   "merienda"
+  ],
+  "grupos": [],
+  "alergenos": [
+   "leche",
+   "frutos_cascara"
+  ],
+  "ingredientes": [
+   {
+    "n": "yogur natural",
+    "q": 125,
+    "u": "g",
+    "s": "lacteos"
+   },
+   {
+    "n": "fresas",
+    "q": 100,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "nueces",
+    "q": 15,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "miel",
+    "q": 10,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 5,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-bocadillo-queso-fresco",
+  "nombre": "Bocadillo de queso fresco y tomate",
+  "categoria": "desayuno",
+  "comidas": [
+   "desayuno",
+   "merienda"
+  ],
+  "grupos": [],
+  "alergenos": [
+   "gluten",
+   "leche"
+  ],
+  "ingredientes": [
+   {
+    "n": "pan",
+    "q": 70,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "queso fresco",
+    "q": 50,
+    "u": "g",
+    "s": "lacteos"
+   },
+   {
+    "n": "tomate",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 5,
+    "u": "ml",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 5,
+  "batch": false,
+  "congelable": false,
+  "nevera": 0,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-pan-aceite-jamon",
+  "nombre": "Pan con aceite y jamón",
+  "categoria": "desayuno",
+  "comidas": [
+   "desayuno",
+   "merienda"
+  ],
+  "grupos": [],
+  "alergenos": [
+   "gluten"
+  ],
+  "ingredientes": [
+   {
+    "n": "pan",
+    "q": 60,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "aceite de oliva",
+    "q": 10,
+    "u": "ml",
+    "s": "despensa"
+   },
+   {
+    "n": "jamon serrano",
+    "q": 25,
+    "u": "g",
+    "s": "carniceria"
+   }
+  ],
+  "minutos": 5,
+  "batch": false,
+  "congelable": false,
+  "nevera": 0,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-arroz-con-leche",
+  "nombre": "Arroz con leche",
+  "categoria": "postre",
+  "comidas": [
+   "comida",
+   "cena",
+   "merienda"
+  ],
+  "grupos": [],
+  "alergenos": [
+   "leche"
+  ],
+  "ingredientes": [
+   {
+    "n": "arroz",
+    "q": 20,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "leche entera",
+    "q": 150,
+    "u": "ml",
+    "s": "lacteos"
+   },
+   {
+    "n": "azucar",
+    "q": 12,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "canela",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "limon",
+    "q": 2,
+    "u": "g",
+    "s": "fruteria"
+   }
+  ],
+  "minutos": 45,
+  "batch": true,
+  "congelable": false,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-natillas",
+  "nombre": "Natillas caseras",
+  "categoria": "postre",
+  "comidas": [
+   "comida",
+   "cena",
+   "merienda"
+  ],
+  "grupos": [],
+  "alergenos": [
+   "leche",
+   "huevo"
+  ],
+  "ingredientes": [
+   {
+    "n": "leche entera",
+    "q": 125,
+    "u": "ml",
+    "s": "lacteos"
+   },
+   {
+    "n": "huevos",
+    "q": 0.5,
+    "u": "ud",
+    "s": "refrigerados"
+   },
+   {
+    "n": "azucar",
+    "q": 12,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "maicena",
+    "q": 4,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "canela",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 25,
+  "batch": true,
+  "congelable": false,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-flan-huevo",
+  "nombre": "Flan de huevo",
+  "categoria": "postre",
+  "comidas": [
+   "comida",
+   "cena",
+   "merienda"
+  ],
+  "grupos": [],
+  "alergenos": [
+   "leche",
+   "huevo"
+  ],
+  "ingredientes": [
+   {
+    "n": "leche entera",
+    "q": 100,
+    "u": "ml",
+    "s": "lacteos"
+   },
+   {
+    "n": "huevos",
+    "q": 1,
+    "u": "ud",
+    "s": "refrigerados"
+   },
+   {
+    "n": "azucar",
+    "q": 15,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 60,
+  "batch": true,
+  "congelable": false,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-macedonia",
+  "nombre": "Macedonia de frutas",
+  "categoria": "postre",
+  "comidas": [
+   "comida",
+   "cena",
+   "merienda"
+  ],
+  "grupos": [],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "naranja",
+    "q": 80,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "manzana",
+    "q": 60,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "platano",
+    "q": 50,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "fresas",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "kiwi",
+    "q": 40,
+    "u": "g",
+    "s": "fruteria"
+   }
+  ],
+  "minutos": 10,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-manzana-asada",
+  "nombre": "Manzana asada con canela",
+  "categoria": "postre",
+  "comidas": [
+   "comida",
+   "cena",
+   "merienda"
+  ],
+  "grupos": [],
+  "alergenos": [],
+  "ingredientes": [
+   {
+    "n": "manzana",
+    "q": 200,
+    "u": "g",
+    "s": "fruteria"
+   },
+   {
+    "n": "canela",
+    "q": 1,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "miel",
+    "q": 5,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 35,
+  "batch": false,
+  "congelable": false,
+  "nevera": 3,
+  "facil": true,
+  "revision": "claude-provisional"
+ },
+ {
+  "id": "es-cuajada-miel",
+  "nombre": "Cuajada con miel y nueces",
+  "categoria": "postre",
+  "comidas": [
+   "comida",
+   "cena",
+   "merienda"
+  ],
+  "grupos": [],
+  "alergenos": [
+   "leche",
+   "frutos_cascara"
+  ],
+  "ingredientes": [
+   {
+    "n": "cuajada",
+    "q": 125,
+    "u": "g",
+    "s": "lacteos"
+   },
+   {
+    "n": "miel",
+    "q": 10,
+    "u": "g",
+    "s": "despensa"
+   },
+   {
+    "n": "nueces",
+    "q": 10,
+    "u": "g",
+    "s": "despensa"
+   }
+  ],
+  "minutos": 5,
+  "batch": false,
+  "congelable": false,
+  "nevera": 1,
+  "facil": true,
+  "revision": "claude-provisional"
+ }
+]

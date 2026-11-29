@@ -39,7 +39,7 @@ NutriUAX runs **100 % locally** with zero cloud telemetry, zero patient data lea
 - **24-Drug Clinical Interaction Vademecum (`farmacos.py`)**: Checks anticoagulants (vitamin K), levothyroxine, ACEi/ARB, spironolactone, diuretics, statins, levodopa (LNAA competition), metformin, bisphosphonates, phosphate binders, corticosteroids, lithium, MAOIs, GLP-1, SGLT2, and more directly against the generated menu.
 - **Clinical Anthropometry & Screening (`clinica.py`)**: WHO BMI, WHtR/WHR, Devine IBW, Adjusted BW, Boer LBM, **5 TMB/EER equations** (Mifflin-St Jeor, Harris-Benedict 1984, Owen, Cunningham, IOM 2005 EER), **MUST** & **MNA-SF** screening, **PRAL** renal acid load (Remer & Manz 1995), and **WHO 2007 AAS** + per-meal Leucine anabolic trigger (`>= 2.5 g`).
 - **Dietary Surveys & Adherence (`encuestas.py`)**: N-day food diary, 9-category PREDIMED-Plus FFQ, **MEDAS-14** score, **Maroni (1985)** 24 h urinary urea nitrogen protein estimation, and combined adherence classification (`config/adherencia.toml`).
-- **Multi-Member Household Planner (`hogar.py` + `data/recetas_base.json`)**: 33 built-in MIT Spanish/Mediterranean recipes, shared main dishes with per-member portion scaling `k`, hard EU-14 allergen exclusion, seasonal weights, and batch cooking.
+- **Multi-Member Household Planner (`hogar.py` + `data/recetas_base.json`)**: 33 built-in MIT Spanish/Mediterranean recipes (109 in the optional extended library `data/recetas_ampliadas.json`), shared main dishes with per-member portion scaling `k`, hard EU-14 allergen exclusion, seasonal weights, and batch cooking.
 - **Anything-Craft Compatible CLI & Hardened MCP Server**: Standalone CLI (`nutriuax-cli`) and JSON-RPC 2.0 STDIO MCP server (`nutriuax-cli mcp`) with `--automation-read-root` / `--automation-write-root` symlink-safe sandboxing and 8 MiB line limits — ready for AI agents and `craft_box.py`, with optional ArtCraft Office bridge (`wordcraft-cli`) for `.docx`/`.pdf` dossiers.
 
 ---
@@ -80,7 +80,7 @@ nutriuax --modo hogar
 ### 2. Anything-Craft CLI (`nutriuax-cli`)
 
 ```bash
-# Inspect all 12 symmetrical CLI/MCP commands
+# Inspect all 13 symmetrical CLI/MCP commands
 nutriuax-cli commands
 nutriuax-cli describe diet.generate
 
@@ -94,7 +94,10 @@ nutriuax-cli dieta --perfil erc_nd --peso 72 --dias 3 --farmaco ieca_ara2 --farm
 nutriuax-cli intercambios --grupo cereales_legumbres
 nutriuax-cli exportar --perfil uax_mediterranea --dias 3 --salida-dir ./dossier_out
 
-# Household JSON v1 menu (uses built-in 33 MIT recipes by default)
+# Recipe editor: nutrients per serving, ingredient coverage, EU-14 allergens and unmatched ingredients
+nutriuax-cli receta calcular my_recipes.json --estricto
+
+# Household JSON v1 menu (uses built-in 33 MIT recipes by default; add --recetas data/recetas_ampliadas.json for 109)
 nutriuax-cli menu --entrada docs/ejemplos/entrada_hogar_sintetico.json --salida menu.json
 ```
 
@@ -108,7 +111,7 @@ nutriuax-cli mcp \
   --automation-write-root /path/to/output
 ```
 
-Exposes 12 sandboxed MCP tools: `nutriuax_doctor`, `nutriuax_profiles_list`, `nutriuax_foods_search`, `nutriuax_clinical_anthropometry`, `nutriuax_diet_generate`, `nutriuax_household_generate`, `nutriuax_exchanges_guide`, `nutriuax_drugs_check`, `nutriuax_survey_diary`, `nutriuax_survey_ffq`, `nutriuax_survey_adherence`, and `nutriuax_report_export`.
+Exposes 13 sandboxed MCP tools: `nutriuax_doctor`, `nutriuax_recipe_calculate`, `nutriuax_profiles_list`, `nutriuax_foods_search`, `nutriuax_clinical_anthropometry`, `nutriuax_diet_generate`, `nutriuax_household_generate`, `nutriuax_exchanges_guide`, `nutriuax_drugs_check`, `nutriuax_survey_diary`, `nutriuax_survey_ffq`, `nutriuax_survey_adherence`, and `nutriuax_report_export`.
 
 ---
 

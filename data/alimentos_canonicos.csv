@@ -205,3 +205,7 @@ manteca,04002,Lard,,0.9,,True,manteca de cerdo
 boniato,11507,"Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",250,,,True,batata
 mermelada,19297,Jams and preserves,,1.3,,True,
 yogur_desnatado,01118,"Yogurt, plain, skim milk",125,1.03,leche,True,
+tahini,12166,"Seeds, sesame butter, tahini, from roasted and toasted kernels",,,sesamo,True,T45
+garrofon,16071,"Lima beans, large, mature seeds, raw",,,,True,T45: judión valenciano seco
+grelos,11568,"Turnip greens, raw",,,,True,T45
+leche_oveja,01109,"Milk, sheep, fluid",,1.04,leche,True,T45: la cuajada es leche de oveja cuajada
