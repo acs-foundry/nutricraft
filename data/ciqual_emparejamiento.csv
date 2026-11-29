@@ -1,0 +1,70 @@
+id,alim_code,revision,nota
+leche_entera,19016,claude-provisional,media de leche entera
+leche_semi,19041,claude-provisional,UHT
+yogur_natural,19593,claude-provisional,yogur natural medio (1.7 % grasa) frente a entero en FDC (3.3 %)
+yogur_griego,,pendiente,el «Greek-style» de CIQUAL no está colado (3 g de proteína frente a 10 g)
+queso_fresco,,pendiente,sin equivalente de queso fresco tipo Burgos de vaca
+queso_curado,,pendiente,sin manchego; los quesos de oveja prensados de CIQUAL tienen la mitad de sodio
+requeson,,pendiente,ricotta sin energía en CIQUAL; sin cottage
+huevo,22010,claude-provisional,
+clara_huevo,22001,claude-provisional,
+pollo_pechuga,36018,claude-provisional,a la plancha sin piel (FDC: asada)
+pavo_pechuga,36308,claude-provisional,escalope asado
+ternera_magra,6207,claude-provisional,cadera (rump) a la plancha
+lomo_cerdo,28202,claude-provisional,solomillo asado (el lomo de CIQUAL incluye la grasa)
+conejo,34002,claude-provisional,
+jamon_serrano,28845,claude-provisional,
+merluza,26120,claude-provisional,braseada
+salmon,26230,claude-provisional,
+sardinas,26136,claude-provisional,a la plancha sin grasa añadida
+atun_lata,26181,claude-provisional,rabil al natural
+bacalao,26023,claude-provisional,
+gambas,10007,claude-provisional,
+mejillones,10013,claude-provisional,
+lentejas,20360,claude-provisional,
+garbanzos,20507,claude-provisional,
+alubias,20502,claude-provisional,
+tofu,20904,claude-provisional,
+arroz_blanco,9104,claude-provisional,
+arroz_integral,9103,claude-provisional,menos agua absorbida que en FDC (187 frente a 123 kcal)
+pasta,9811,claude-provisional,
+pasta_integral,9871,claude-provisional,
+pan_blanco,7001,claude-provisional,baguette
+pan_integral,7110,claude-provisional,
+avena,32140,claude-provisional,
+cuscus,9683,claude-provisional,menos agua absorbida que en FDC
+quinoa,9341,claude-provisional,
+patata,4003,claude-provisional,
+boniato,4102,claude-provisional,
+tomate,20385,claude-provisional,
+lechuga,20171,claude-provisional,
+espinacas,20336,claude-provisional,
+brocoli,20350,claude-provisional,
+judias_verdes,20320,claude-provisional,
+calabacin,20021,claude-provisional,
+pimiento_rojo,20087,claude-provisional,
+zanahoria,20009,claude-provisional,
+cebolla,20034,claude-provisional,
+berenjena,20002,claude-provisional,
+coliflor,20017,claude-provisional,
+champinon,20010,claude-provisional,
+manzana,13039,claude-provisional,
+naranja,13034,claude-provisional,
+platano,13005,claude-provisional,
+fresas,13014,claude-provisional,
+pera,13037,claude-provisional,
+kiwi,13021,claude-provisional,
+melocoton,13043,claude-provisional,
+uvas,13395,claude-provisional,
+sandia,13036,claude-provisional,
+pina,13002,claude-provisional,
+aove,17270,claude-provisional,
+nueces,15005,claude-provisional,
+almendras,15000,claude-provisional,
+cacahuetes,15001,claude-provisional,
+aguacate,13004,claude-provisional,
+aceitunas,13032,claude-provisional,negras en salmuera
+proteina_suero,,pendiente,sin aislado de suero en CIQUAL
+miel,31008,claude-provisional,
+mermelada,31006,claude-provisional,media de mermeladas no reducidas en azúcar
+chocolate_negro,31074,claude-provisional,70 % cacao

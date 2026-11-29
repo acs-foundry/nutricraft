@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<TABLE>
+   <ALIM><alim_code> 19024 </alim_code><alim_nom_fr> Lait entier, UHT </alim_nom_fr><alim_nom_eng> Milk, whole, UHT </alim_nom_eng><alim_grp_code> 07 </alim_grp_code></ALIM>
+   <ALIM><alim_code> 20048 </alim_code><alim_nom_fr> Pois chiche, cuit </alim_nom_fr><alim_nom_eng> Chickpea, cooked </alim_nom_eng><alim_grp_code> 02 </alim_grp_code></ALIM>
+   <ALIM><alim_code> 20049 </alim_code><alim_nom_fr> Pois chiche, sec </alim_nom_fr><alim_nom_eng> Chickpea, dried, raw </alim_nom_eng><alim_grp_code> 02 </alim_grp_code></ALIM>
+   <ALIM><alim_code> 36005 </alim_code><alim_nom_fr> Poulet, filet, cuit </alim_nom_fr><alim_nom_eng> Chicken, breast, cooked </alim_nom_eng><alim_grp_code> 04 </alim_grp_code></ALIM>
+</TABLE>

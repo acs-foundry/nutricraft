@@ -131,4 +131,5 @@ Includes unit tests, clinical regression lock (`tests/test_regresion_uax.py`), h
 
 - **Source code, recipes (`data/recetas_base.json`), and SVG assets**: [MIT License](LICENSE).
 - **Food composition data (`data/composicion_fdc.csv`, `data/fdc_completa.csv.gz`)**: U.S. Department of Agriculture, Agricultural Research Service — FoodData Central SR Legacy (**CC0 1.0 Public Domain**).
+- **European composition layer (`data/capas/ciqual.csv`, optional)**: ANSES (2025). Table de composition nutritionnelle des aliments Ciqual 2025, doi:[10.57745/RDMHWY](https://doi.org/10.57745/RDMHWY) — **Etalab 2.0 Open Licence**. Values converted to the catalog definitions (see ADR-0009); matches are provisional until reviewed by a dietitian.
 - **Optimization solver**: HiGHS (MIT) via PuLP (MIT).

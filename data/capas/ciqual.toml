@@ -1,0 +1,8 @@
+cita = "ANSES (2025). Table de composition nutritionnelle des aliments Ciqual 2025. Recherche Data Gouv, doi:10.57745/RDMHWY"
+licencia = "Etalab 2.0 (Licence Ouverte)"
+version = "2025-11-03"
+nota = "hc por diferencia (disponibles + fibra), como en FDC; energía UE 1169/2011; «traces» = 0 y «< x» = x/2; sin aminoácidos"
+
+[sha256]
+"alim_2025_11_03.xml" = "e0b1de25b3039028205e9d54a96892e403e1b313c2efeb41180fabe132627478"
+"compo_2025_11_03.xml" = "8c46a9032ece4eab4ffccc9dfcb0c490ec2f416aa664cc1ee013b241c6bdd4af"

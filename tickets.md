@@ -26,7 +26,7 @@
 Plan: `../20_work/plan_cierre_comerciales.md`. Tabla europea: CIQUAL (no se pide BEDCA por ahora); sin dietista revisora todavía.
 
 - [x] T36 Composición por capas con procedencia por nutriente (ADR-0008): capas en `data/capas/` y `$NUTRIUAX_TABLAS`, prioridad por grupo o nutriente, hojas «Procedencia» y «Fuentes» en el Excel; regresión T19 intacta
-- [ ] T38 Importador CIQUAL 2020 → capa `ciqual` (emparejamiento con el catálogo y con FDC, puntuación de confianza y cola de revisión)
+- [x] T38 Importador CIQUAL 2025 → capa `ciqual` (ADR-0009): 64/69 alimentos emparejados (`claude-provisional`), macros en bloque, hidratos por diferencia; capa fuera de la prioridad por defecto hasta T35
 - [ ] T37 Catálogo activo de 69 a unos 600 alimentos (por lotes; revisión provisional de Claude marcada como tal hasta que haya dietista)
 - [ ] T35 Validación frente a Odimet en 20 registros con criterio prefijado (±5 % energía y proteína; ±10 % Na, K, P; Bland-Altman)
 - [ ] T44 Edición manual del menú con reoptimización del resto
@@ -34,4 +34,6 @@ Plan: `../20_work/plan_cierre_comerciales.md`. Tabla europea: CIQUAL (no se pide
 - [ ] T45 Recetario a unas 200 recetas con editor
 - [ ] T46 Documentos para el paciente o participante
 - [ ] T47–T48 Interfaz e instalación (solo si el uso lo pide)
+- [ ] T49 Cambio de nombre a **NutriCraft** con la v1.1 (paquete, CLI, MCP, servicio, menú, icono y repositorio público; redirección desde el nombre anterior)
+- [ ] T50 Registro en la pasarela `craft` con el prefijo `nutri`
 
