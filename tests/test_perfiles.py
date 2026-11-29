@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from nutriuax import objetivos as o
-from nutriuax.perfiles import PerfilInvalido, cargar_perfiles
+from nutricraft import objetivos as o
+from nutricraft.perfiles import PerfilInvalido, cargar_perfiles
 
 BASE = 'nombre = "Base"\ndescripcion = "d"\nfuentes = ["f"]\nproteina_gkg = [1.0, 1.2]\n'
 

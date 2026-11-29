@@ -1,4 +1,4 @@
-"""Anything-Craft standard CLI for NutriUAX (`nutriuax-cli` and `python -m nutriuax`).
+"""Anything-Craft standard CLI for NutriCraft (`nutricraft-cli` and `python -m nutricraft`).
 
 Supports:
 - Craft-Anything standard verbs: `version`, `doctor`, `commands`, `describe`, `run`, `mcp`
@@ -19,6 +19,7 @@ from . import __version__
 from .commands import COMMANDS, dispatch, parse_cmd_spec
 from .mcp import serve_stdio
 from .sandbox import PathSandbox, SandboxError
+from . import entorno
 
 RAIZ = Path(__file__).resolve().parents[2]
 
@@ -31,14 +32,14 @@ def _emit(data: object, as_json: bool = True) -> None:
 
 
 def launch_gui(argv: list[str] | None = None) -> int:
-    """Launches the local Streamlit Studio GUI (`nutriuax` binary)."""
-    ap = argparse.ArgumentParser(prog="nutriuax", description="NutriUAX Studio (GUI local)")
-    ap.add_argument("--modo", choices=("estudio", "consulta", "hogar"), default=os.environ.get("NUTRIUAX_MODO", "consulta"))
+    """Launches the local Streamlit Studio GUI (`nutricraft` binary)."""
+    ap = argparse.ArgumentParser(prog="nutricraft", description="NutriCraft Studio (GUI local)")
+    ap.add_argument("--modo", choices=("estudio", "consulta", "hogar"), default=entorno("MODO", "consulta"))
     ap.add_argument("--port", type=int, default=8501)
     ap.add_argument("--headless", action="store_true")
     a = ap.parse_args(argv)
     env = os.environ.copy()
-    env["NUTRIUAX_MODO"] = a.modo
+    env["NUTRICRAFT_MODO"] = a.modo
     env["PYTHONPATH"] = str(RAIZ / "src") + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
     cmd = [
         sys.executable,
@@ -65,14 +66,14 @@ def _add_sandbox_args(p: argparse.ArgumentParser) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
-        prog="nutriuax-cli",
-        description="NutriUAX · Nutrición clínica, optimización de BCAA, encuestas y CLI/MCP compatible con Anything-Craft",
+        prog="nutricraft-cli",
+        description="NutriCraft · Nutrición clínica, optimización de BCAA, encuestas y CLI/MCP compatible con Anything-Craft",
     )
-    ap.add_argument("--version", action="version", version=f"nutriuax {__version__}")
+    ap.add_argument("--version", action="version", version=f"nutricraft {__version__}")
     sub = ap.add_subparsers(dest="orden", required=True)
 
     # --- Craft-Anything standard commands ---
-    sub.add_parser("version", help="Imprime la versión de NutriUAX")
+    sub.add_parser("version", help="Imprime la versión de NutriCraft")
 
     p_doc = sub.add_parser("doctor", help="Comprueba solver HiGHS, base FDC, recetas MIT y puente ArtCraft")
     p_doc.add_argument("--json", action="store_true", dest="as_json")
@@ -185,7 +186,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_exp.add_argument("--farmaco", action="append", default=[])
     p_exp.add_argument("--salida-dir", type=Path, required=True)
 
-    p_gui = sub.add_parser("gui", help="Abre la interfaz gráfica local de NutriUAX Studio")
+    p_gui = sub.add_parser("gui", help="Abre la interfaz gráfica local de NutriCraft Studio")
     p_gui.add_argument("--modo", choices=("estudio", "consulta", "hogar"), default="consulta")
     p_gui.add_argument("--port", type=int, default=8501)
     return ap
@@ -196,7 +197,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
 
     if a.orden == "version":
-        print(f"nutriuax {__version__}")
+        print(f"nutricraft {__version__}")
         return 0
 
     if a.orden == "gui":
@@ -210,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             status = "OK" if info["ok"] else "WARN"
             print(
-                f"NutriUAX {info['version']} [{status}] · Python {info['python']} · HiGHS={info['highs_available']} · "
+                f"NutriCraft {info['version']} [{status}] · Python {info['python']} · HiGHS={info['highs_available']} · "
                 f"Catálogo={info['catalog_foods']} ({info['catalog_source']}) · FDC={info['fdc_full_foods']} · "
                 f"Recetas MIT={info['builtin_recipes']} · Perfiles={info['profiles_count']} · Fármacos={info['drug_rules_count']}"
             )
@@ -221,7 +222,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.orden == "commands":
         q = a.search.lower().strip()
         items = [
-            {"id": c.id, "mcp_tool": "nutriuax_" + c.id.replace(".", "_"), "summary": c.summary}
+            {"id": c.id, "mcp_tool": "nutricraft_" + c.id.replace(".", "_"), "summary": c.summary}
             for c in COMMANDS.values()
             if not q or q in c.id.lower() or q in c.summary.lower()
         ]
@@ -239,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
         spec = COMMANDS[a.command_id]
         doc = {
             "id": spec.id,
-            "mcp_tool": "nutriuax_" + spec.id.replace(".", "_"),
+            "mcp_tool": "nutricraft_" + spec.id.replace(".", "_"),
             "summary": spec.summary,
             "inputSchema": spec.input_schema,
         }

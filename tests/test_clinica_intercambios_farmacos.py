@@ -1,7 +1,7 @@
 """Tests de intercambios EasyDiet, vademécum fármaco-nutriente, índices clínicos y recetas MIT."""
 import pytest
 
-from nutriuax import clinica, composicion, farmacos, generador, intercambios, objetivos, recetas
+from nutricraft import clinica, composicion, farmacos, generador, intercambios, objetivos, recetas
 
 
 def test_recetas_base_mit_cobertura_total():

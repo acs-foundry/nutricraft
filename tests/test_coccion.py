@@ -2,7 +2,7 @@
 import pandas as pd
 import pytest
 
-from nutriuax import base_fdc, coccion, composicion, generador, objetivos
+from nutricraft import base_fdc, coccion, composicion, generador, objetivos
 
 
 def test_crudo_cocinado_ida_y_vuelta():

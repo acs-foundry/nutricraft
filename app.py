@@ -1,6 +1,6 @@
-"""NutriUAX Studio · Planificador clínico, control de BCAA, intercambios, fármacos y encuestas.
+"""NutriCraft Studio · Planificador clínico, control de BCAA, intercambios, fármacos y encuestas.
 
-Arranque:  streamlit run app.py   (o `nutriuax`; se abre en http://127.0.0.1:8501, 100 % local)
+Arranque:  streamlit run app.py   (o `nutricraft`; se abre en http://127.0.0.1:8501, 100 % local)
 """
 from __future__ import annotations
 
@@ -12,7 +12,8 @@ import pandas as pd
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent / "src"))
-from nutriuax import (  # noqa: E402
+from nutricraft import (  # noqa: E402
+    entorno,
     base_fdc as bf,
     clinica,
     coccion,
@@ -28,17 +29,17 @@ from nutriuax import (  # noqa: E402
 )
 
 # Modo de uso (ADR-0007 §3): estudio (cabecera clínica) · consulta (neutro, todos los perfiles) · hogar
-MODO = os.environ.get("NUTRIUAX_MODO", "estudio").strip().lower()
+MODO = entorno("MODO", "estudio").strip().lower()
 if MODO not in ("estudio", "consulta", "hogar"):
     MODO = "estudio"
 if MODO == "estudio":
-    st.set_page_config(page_title="NutriUAX Studio", layout="wide",
+    st.set_page_config(page_title="NutriCraft Studio", layout="wide",
                        page_icon=str(estilo.FAVICON) if estilo.FAVICON.exists() else None)
     estilo.aplicar(st)
 else:
     st.set_page_config(page_title="Planificador de menús", layout="wide")
 if MODO == "hogar":
-    from nutriuax import ui_hogar  # noqa: E402
+    from nutricraft import ui_hogar  # noqa: E402
     ui_hogar.pagina(st)
     st.stop()
 
@@ -123,7 +124,7 @@ with st.sidebar:
     dias = st.slider("Días", 1, 7, 7)
 
 if perfil.ambito == "hogar":                  # perfiles domésticos: siempre con suelos de seguridad
-    from nutriuax.seguridad import PerfilNoPermitido, objetivos_seguros  # noqa: E402
+    from nutricraft.seguridad import PerfilNoPermitido, objetivos_seguros  # noqa: E402
     try:
         obj = objetivos_seguros(persona, perfil)
     except PerfilNoPermitido as e:
@@ -239,7 +240,7 @@ with t_edit:
     st.write("Cambia alimentos o gramos y pulsa **Recalcular**. Las comprobaciones se rehacen con tus cambios.")
     with st.expander("Añadir un alimento de la base completa USDA (≈ 7.800 alimentos)"):
         if base_fdc is None:
-            st.info("Falta la base completa: ejecuta `python -m nutriuax.importar_fdc ZIP` (ver README).")
+            st.info("Falta la base completa: ejecuta `python -m nutricraft.importar_fdc ZIP` (ver README).")
         else:
             q = st.text_input("Buscar (en español o en inglés; p. ej. «garbanzos cocidos», «pechuga de pavo»)",
                               key="q_fdc")

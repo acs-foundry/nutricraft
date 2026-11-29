@@ -1,14 +1,14 @@
-"""T35 · Validación de NutriUAX frente a Odimet (protocolo prefijado en validacion/t35/protocolo.md).
+"""T35 · Validación de NutriCraft frente a Odimet (protocolo prefijado en validacion/t35/protocolo.md).
 
-    python -m nutriuax.validacion generar --dir validacion/t35   # registros sintéticos + cálculo de NutriUAX
-    python -m nutriuax.validacion cofid --dir validacion/t35 --cofid CoFID_2021.xlsx   # referencia CoFID (enmienda 1)
-    python -m nutriuax.validacion analizar --dir validacion/t35 --referencia cofid
+    python -m nutricraft.validacion generar --dir validacion/t35   # registros sintéticos + cálculo de NutriCraft
+    python -m nutricraft.validacion cofid --dir validacion/t35 --cofid CoFID_2021.xlsx   # referencia CoFID (enmienda 1)
+    python -m nutricraft.validacion analizar --dir validacion/t35 --referencia cofid
 
 Los menús se generan con el catálogo `base` (69 alimentos comunes en España, fáciles de encontrar en Odimet) y se
 calculan con el `ampliado`, que lo contiene sin cambios. Configuraciones comparadas:
   A_fdc     composición de la v1.0 (USDA FDC sobre la semilla);
   B_ciqual  capa CIQUAL para macros y minerales y FDC para aminoácidos (ADR-0008 y ADR-0009).
-Odimet es la referencia. Diferencia relativa = (NutriUAX − Odimet) / Odimet; Bland-Altman con límites ±1,96 DE.
+Odimet es la referencia. Diferencia relativa = (NutriCraft − Odimet) / Odimet; Bland-Altman con límites ±1,96 DE.
 """
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def _totales(comp: c.Composicion, items: pd.DataFrame) -> dict[str, float]:
 
 def generar(d: Path, n_por_perfil: int = 4, perfiles=PERFILES_VALIDACION, tiempo_max: int = 25,
             catalogo_menu: str = "base") -> None:
-    """Genera los registros (menús de un día), el cálculo de NutriUAX en A y B y la plantilla para Odimet."""
+    """Genera los registros (menús de un día), el cálculo de NutriCraft en A y B y la plantilla para Odimet."""
     d = Path(d)
     d.mkdir(parents=True, exist_ok=True)
     comp_a = c.cargar(catalogo="ampliado", prioridad={"*": ["fdc", "semilla"]})
@@ -72,7 +72,7 @@ def generar(d: Path, n_por_perfil: int = 4, perfiles=PERFILES_VALIDACION, tiempo
                 resultados.append({"registro": rid, "configuracion": nombre, **_totales(comp, it)})
     reg = pd.DataFrame(registros)
     reg.to_csv(d / "registros.csv", index=False)
-    pd.DataFrame(resultados).round(3).to_csv(d / "nutriuax_resultados.csv", index=False)
+    pd.DataFrame(resultados).round(3).to_csv(d / "nutricraft_resultados.csv", index=False)
     plantilla = d / "odimet_resultados.csv"
     if plantilla.exists() and pd.read_csv(plantilla)[VARIABLES].notna().any().any():
         print(f"{plantilla.name} ya tiene valores de Odimet: no se toca")
@@ -136,8 +136,8 @@ def referencia_desde_tabla(d: Path, tabla: pd.DataFrame, emparejamiento: pd.Data
 
 
 def comparar_lineas(d: Path, tabla: pd.DataFrame, emparejamiento: pd.DataFrame, nombre: str):
-    """Enmienda 2: para cada registro y variable, suma la referencia y NutriUAX (A y B) sobre las mismas líneas (alimento
-    emparejado y con valor en la referencia). Escribe `<nombre>_resultados.csv`, `nutriuax_<nombre>_resultados.csv` y
+    """Enmienda 2: para cada registro y variable, suma la referencia y NutriCraft (A y B) sobre las mismas líneas (alimento
+    emparejado y con valor en la referencia). Escribe `<nombre>_resultados.csv`, `nutricraft_<nombre>_resultados.csv` y
     `<nombre>_cobertura.csv` (fracción de la energía de A que entra en la comparación)."""
     d = Path(d)
     reg = pd.read_csv(d / "registros.csv")
@@ -171,7 +171,7 @@ def comparar_lineas(d: Path, tabla: pd.DataFrame, emparejamiento: pd.DataFrame, 
         filas_nux += list(fila_nux.values())
     ref, nux, cob = pd.DataFrame(filas_ref), pd.DataFrame(filas_nux), pd.DataFrame(filas_cob)
     ref.round(3).to_csv(d / f"{nombre}_resultados.csv", index=False)
-    nux.round(3).to_csv(d / f"nutriuax_{nombre}_resultados.csv", index=False)
+    nux.round(3).to_csv(d / f"nutricraft_{nombre}_resultados.csv", index=False)
     cob.round(4).to_csv(d / f"{nombre}_cobertura.csv", index=False)
     return ref, nux, cob
 
@@ -184,8 +184,8 @@ def analizar(d: Path, referencia: str = "odimet") -> dict:
     if ref.isna().all().all():
         raise ValueError(f"sin valores de {NOMBRES_REFERENCIA.get(referencia, referencia)}: rellena "
                          f"{referencia}_resultados.csv")
-    propio = d / f"nutriuax_{referencia}_resultados.csv"  # enmienda 2: NutriUAX sobre las mismas líneas
-    res = pd.read_csv(propio if propio.exists() else d / "nutriuax_resultados.csv")
+    propio = d / f"nutricraft_{referencia}_resultados.csv"  # enmienda 2: NutriCraft sobre las mismas líneas
+    res = pd.read_csv(propio if propio.exists() else d / "nutricraft_resultados.csv")
     filas = []
     for conf, grupo in res.groupby("configuracion"):
         x = grupo.set_index("registro")
@@ -213,7 +213,7 @@ def analizar(d: Path, referencia: str = "odimet") -> dict:
 def _informe(d: Path, referencia: str, tabla: pd.DataFrame, n: int, cumple: dict, mejor_b: int, activar: bool) -> None:
     pct = lambda x: f"{100 * x:+.1f} %"  # noqa: E731
     nombre = NOMBRES_REFERENCIA.get(referencia, referencia)
-    lineas = [f"# T35 · NutriUAX frente a {nombre}", "", f"Registros con algún dato de referencia: {n}.", "",
+    lineas = [f"# T35 · NutriCraft frente a {nombre}", "", f"Registros con algún dato de referencia: {n}.", "",
               "| Configuración | Variable | n | Sesgo | LdA 95 % | Límite | Cumple |", "|---|---|---|---|---|---|---|"]
     for r in tabla.itertuples():
         lim = f"±{100 * r.limite:.0f} %" if pd.notna(r.limite) else "—"
@@ -228,7 +228,7 @@ def _informe(d: Path, referencia: str, tabla: pd.DataFrame, n: int, cumple: dict
 
 
 def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(prog="python -m nutriuax.validacion", description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(prog="python -m nutricraft.validacion", description=__doc__.split("\n")[0])
     ap.add_argument("orden", choices=("generar", "cofid", "analizar"))
     ap.add_argument("--dir", type=Path, default=Path("validacion/t35"))
     ap.add_argument("--cofid", type=Path, help="CoFID 2021 (.xlsx) para la orden cofid")
@@ -236,7 +236,7 @@ def main(argv: list[str] | None = None) -> None:
     a = ap.parse_args(argv)
     if a.orden == "generar":
         generar(a.dir)
-        print(f"registros y resultados de NutriUAX en {a.dir}")
+        print(f"registros y resultados de NutriCraft en {a.dir}")
     elif a.orden == "cofid":
         emp = pd.read_csv(a.dir / "cofid_emparejamiento.csv", dtype=str, keep_default_na=False)
         _, _, cob = comparar_lineas(a.dir, leer_cofid(a.cofid), emp, "cofid")

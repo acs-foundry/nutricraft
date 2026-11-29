@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/S-Mas/nutriuax/schema/salida_v1.json",
-  "title": "NutriUAX · salida v1",
+  "$id": "https://github.com/S-Mas/nutricraft/schema/salida_v1.json",
+  "title": "NutriCraft · salida v1",
   "type": "object",
   "required": ["version", "modo", "semana", "menu", "nutrientes", "objetivos", "compra", "avisos"],
   "additionalProperties": false,

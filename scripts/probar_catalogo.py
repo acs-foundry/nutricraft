@@ -7,7 +7,7 @@ from pathlib import Path
 
 REPO = Path(sys.argv[1])
 sys.path.insert(0, str(REPO / "src"))
-from nutriuax import composicion as c, generador as g, importar_fdc, objetivos as o  # noqa: E402
+from nutricraft import composicion as c, generador as g, importar_fdc, objetivos as o  # noqa: E402
 
 tmp = Path(tempfile.mkdtemp(dir=Path(sys.argv[2])))
 shutil.copy(REPO / "data" / "catalogo_propuesto.csv", tmp / "alimentos.csv")

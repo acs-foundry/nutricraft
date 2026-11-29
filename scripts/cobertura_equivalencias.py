@@ -18,7 +18,7 @@ import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
-from nutriuax import equivalencias as eq  # noqa: E402
+from nutricraft import equivalencias as eq  # noqa: E402
 
 G_UD_DESCONOCIDO = 50.0
 

@@ -27,7 +27,7 @@ española de referencia (Odimet)? ¿Mejora la concordancia la capa europea CIQUA
 Energía (kcal), proteína, grasa, hidratos **disponibles** (NutriUAX guarda hidratos por diferencia, que incluyen la
 fibra; se compara `hc − fibra`), fibra, sodio, potasio, fósforo y calcio, por registro.
 
-## Cómo introducir los registros en Odimet (SM)
+## Cómo introducir los registros en Odimet (responsable del estudio)
 
 1. Para cada registro (R01…R20), crear un día en Odimet con sus alimentos y gramos de `registros.csv`.
 2. Elegir en Odimet el alimento que mejor corresponda al nombre **y al estado** (cocinado frente a crudo). Si no existe,
@@ -62,7 +62,7 @@ fibra; se compara `hc − fibra`), fibra, sodio, potasio, fósforo y calcio, por
 
 ## Enmienda 1 (29-11-2026), antes de ver ningún dato de referencia
 
-SM no tiene acceso a Odimet. Por decisión de SM, la referencia pasa a ser **CoFID 2021** (McCance and Widdowson's
+El responsable del estudio no tiene acceso a Odimet. Por su decisión, la referencia pasa a ser **CoFID 2021** (McCance and Widdowson's
 The Composition of Foods Integrated Dataset, Reino Unido; Open Government Licence), independiente de USDA FDC y de
 CIQUAL. Esta enmienda se registra en git antes de descargar CoFID.
 

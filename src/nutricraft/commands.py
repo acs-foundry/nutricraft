@@ -1,4 +1,4 @@
-"""Symmetrical command registry shared by `nutriuax-cli` (run/commands/describe) and `nutriuax-cli mcp`.
+"""Symmetrical command registry shared by `nutricraft-cli` (run/commands/describe) and `nutricraft-cli mcp`.
 
 Follows the Anything-Craft (`craft-anything` / `craft_box.py`) architecture: every domain operation
 is exposed as a declarative, self-describing command with JSON Schema input validation and sandboxed
@@ -65,7 +65,7 @@ def _cmd_doctor(args: dict[str, Any], sandbox: PathSandbox) -> dict[str, Any]:
     except Exception:
         solver_ok = False
     return {
-        "app": "nutriuax",
+        "app": "nutricraft",
         "version": __version__,
         "python": platform.python_version(),
         "platform": platform.platform(),

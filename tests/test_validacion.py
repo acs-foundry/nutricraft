@@ -1,11 +1,11 @@
 """T35: validación frente a Odimet (protocolo en validacion/t35/protocolo.md). Aquí se prueban la generación
-determinista de los registros y el análisis con valores de Odimet simulados; los reales los introduce SM."""
+determinista de los registros y el análisis con valores de Odimet simulados; los reales los introduce el responsable del estudio."""
 from __future__ import annotations
 
 import pandas as pd
 import pytest
 
-from nutriuax import validacion as v
+from nutricraft import validacion as v
 
 
 @pytest.fixture(scope="module")
@@ -20,7 +20,7 @@ def test_generar_crea_registros_resultados_y_plantilla(generado):
     assert set(reg.columns) >= {"registro", "linea", "alimento_id", "nombre", "estado", "gramos"}
     assert reg["registro"].nunique() == 2
     assert (reg["gramos"] > 0).all() and (reg["gramos"] % 5 == 0).all()
-    res = pd.read_csv(generado / "nutriuax_resultados.csv")
+    res = pd.read_csv(generado / "nutricraft_resultados.csv")
     assert set(res["configuracion"]) == {"A_fdc", "B_ciqual"}
     assert set(v.VARIABLES) <= set(res.columns)
     plantilla = pd.read_csv(generado / "odimet_resultados.csv")
@@ -30,12 +30,12 @@ def test_generar_crea_registros_resultados_y_plantilla(generado):
 
 def test_generar_es_determinista(generado, tmp_path):
     v.generar(tmp_path, n_por_perfil=1, perfiles=("uax_mediterranea", "erc_nd"), tiempo_max=10)
-    for f in ("registros.csv", "nutriuax_resultados.csv"):
+    for f in ("registros.csv", "nutricraft_resultados.csv"):
         pd.testing.assert_frame_equal(pd.read_csv(generado / f), pd.read_csv(tmp_path / f))
 
 
 def test_hidratos_disponibles_es_hc_menos_fibra(generado):
-    res = pd.read_csv(generado / "nutriuax_resultados.csv")
+    res = pd.read_csv(generado / "nutricraft_resultados.csv")
     assert (res["hc_disp"] - (res["hc_dif"] - res["fibra"])).abs().max() < 2e-3  # redondeo a 3 decimales
 
 
@@ -46,7 +46,7 @@ def test_analizar_sin_datos_de_odimet_avisa(generado):
 
 def _simular_odimet(d, factor_a: float, factor_b: float):
     """Odimet simulado: A difiere de Odimet en `factor_a`, B en `factor_b` (relativo)."""
-    res = pd.read_csv(d / "nutriuax_resultados.csv")
+    res = pd.read_csv(d / "nutricraft_resultados.csv")
     b = res[res["configuracion"] == "B_ciqual"].set_index("registro")[v.VARIABLES]
     a = res[res["configuracion"] == "A_fdc"].set_index("registro")[v.VARIABLES]
     # Odimet tal que B = Odimet·(1+factor_b); A se ignora para el valor, pero el sesgo de A sale de los datos
@@ -56,7 +56,7 @@ def _simular_odimet(d, factor_a: float, factor_b: float):
 
 
 def test_analizar_calcula_sesgo_y_limites(generado, tmp_path):
-    for f in ("registros.csv", "nutriuax_resultados.csv"):
+    for f in ("registros.csv", "nutricraft_resultados.csv"):
         (tmp_path / f).write_bytes((generado / f).read_bytes())
     _simular_odimet(tmp_path, 0.0, 0.03)
     inf = v.analizar(tmp_path)
@@ -68,7 +68,7 @@ def test_analizar_calcula_sesgo_y_limites(generado, tmp_path):
 
 
 def test_regla_de_decision(generado, tmp_path):
-    for f in ("registros.csv", "nutriuax_resultados.csv"):
+    for f in ("registros.csv", "nutricraft_resultados.csv"):
         (tmp_path / f).write_bytes((generado / f).read_bytes())
     _simular_odimet(tmp_path, 0.0, 0.02)  # B dentro de criterio
     assert v.analizar(tmp_path)["cumple_B"] is True
@@ -122,9 +122,9 @@ def test_referencia_desde_tabla_por_variable(tmp_path):
 
 
 def test_analizar_por_variable_con_huecos(generado, tmp_path):
-    for f in ("registros.csv", "nutriuax_resultados.csv"):
+    for f in ("registros.csv", "nutricraft_resultados.csv"):
         (tmp_path / f).write_bytes((generado / f).read_bytes())
-    res = pd.read_csv(tmp_path / "nutriuax_resultados.csv")
+    res = pd.read_csv(tmp_path / "nutricraft_resultados.csv")
     ref = res[res["configuracion"] == "B_ciqual"].set_index("registro")[v.VARIABLES].copy()
     ref.iloc[0, ref.columns.get_loc("fosforo")] = float("nan")
     ref.reset_index().to_csv(tmp_path / "cofid_resultados.csv", index=False)
@@ -135,7 +135,7 @@ def test_analizar_por_variable_con_huecos(generado, tmp_path):
 
 
 def test_comparar_lineas_emparejadas(tmp_path):
-    """Enmienda 2: NutriUAX y la referencia se suman sobre las mismas líneas (emparejadas y con valor)."""
+    """Enmienda 2: NutriCraft y la referencia se suman sobre las mismas líneas (emparejadas y con valor)."""
     _cofid_mini(tmp_path / "c.xlsx")
     tabla = v.leer_cofid(tmp_path / "c.xlsx")
     pd.DataFrame({"registro": ["R01", "R01", "R01"], "linea": [1, 2, 3],
@@ -147,9 +147,9 @@ def test_comparar_lineas_emparejadas(tmp_path):
     ref, nux = ref.set_index("registro"), nux.set_index(["registro", "configuracion"])
     assert ref.loc["R01", "proteina"] == pytest.approx(2 * 10 + 1 * 1.0)  # tofu fuera
     assert ref.loc["R01", "grasa"] == pytest.approx(2 * 2.0)  # garbanzos sin dato de grasa en la referencia: fuera
-    from nutriuax import composicion as c
+    from nutricraft import composicion as c
     comp = c.cargar(catalogo="ampliado", prioridad={"*": ["fdc", "semilla"]})
     esperado = 2 * comp.tabla.at["leche_entera", "grasa"]
     assert nux.loc[("R01", "A_fdc"), "grasa"] == pytest.approx(esperado)  # misma línea que la referencia
     assert 0 < cob.set_index("registro").loc["R01", "cobertura_kcal"] < 1
-    assert (tmp_path / "nutriuax_cofid_resultados.csv").exists()
+    assert (tmp_path / "nutricraft_cofid_resultados.csv").exists()

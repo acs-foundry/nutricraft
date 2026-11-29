@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import pytest
 
-from nutriuax import composicion as c
-from nutriuax import generador as g
-from nutriuax import objetivos as o
+from nutricraft import composicion as c
+from nutricraft import generador as g
+from nutricraft import objetivos as o
 
 
 @pytest.fixture(scope="module")
@@ -69,9 +69,9 @@ def test_errores_claros(base):
 def test_comando_y_cli_reoptimizar(base, tmp_path, capsys):
     import json
 
-    from nutriuax import commands
-    from nutriuax.__main__ import main as cli
-    from nutriuax.sandbox import PathSandbox
+    from nutricraft import commands
+    from nutricraft.__main__ import main as cli
+    from nutricraft.sandbox import PathSandbox
 
     comp, obj, menu = base
     entrada = {"perfil": "uax_mediterranea", "sexo": "M", "edad": 40, "peso": 65, "talla": 165, "tiempo_max": 20,
@@ -90,7 +90,7 @@ def test_lineas_puestas_a_mano_fuera_del_catalogo_se_mantienen(base):
     """Un alimento añadido de la base USDA completa (o puesto en una comida no habitual) no desaparece al reoptimizar."""
     import pandas as pd
 
-    from nutriuax import base_fdc
+    from nutricraft import base_fdc
 
     comp, obj, menu = base
     if base_fdc.cargar_completa() is None:

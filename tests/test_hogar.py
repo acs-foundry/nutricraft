@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from nutriuax import base_fdc, composicion as c, hogar as h, recetas as rc
+from nutricraft import base_fdc, composicion as c, hogar as h, recetas as rc
 
 MINI = Path(__file__).resolve().parent / "fixtures" / "biblioteca_mini.json"
 

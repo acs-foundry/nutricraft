@@ -7,12 +7,12 @@ import stat
 import pandas as pd
 import pytest
 
-from nutriuax import dashboard, hogares
+from nutricraft import dashboard, hogares
 
 
 @pytest.fixture(autouse=True)
 def dir_hogares(tmp_path, monkeypatch):
-    monkeypatch.setenv("NUTRIUAX_HOGARES", str(tmp_path / "hogares"))
+    monkeypatch.setenv("NUTRICRAFT_HOGARES", str(tmp_path / "hogares"))
     return tmp_path / "hogares"
 
 
@@ -34,7 +34,7 @@ def test_guardar_cargar_y_por_defecto(dir_hogares):
 
 
 def test_importar_del_dashboard_conserva_peso_y_talla():
-    doc = {"formato": "menu-familiar→nutriuax", "version": 1,
+    doc = {"formato": "menu-familiar→nutricraft", "version": 1,
            "miembros": [{"id": "papa", "nombre": "Papá", "edad": "50 años", "objetivo": "control", "factor": 1.2,
                          "alergias": ["lacteos"]},
                         {"id": "nuevo", "nombre": "Abuela", "edad": "76", "objetivo": "mantenimiento", "alergias": []}],
@@ -57,7 +57,7 @@ def test_exportar_al_dashboard():
                                  dict(miembro="hijo", n_dia=1, comida="C", rol="principal", k=1.5),
                                  dict(miembro="papa", n_dia=2, comida="X", rol="principal", k=1.0)])
     out = dashboard.exportar(M, dt.date(2026, 11, 2))
-    assert out["formato"] == "nutriuax→menu-familiar" and out["semana"] == "2026-11-02"
+    assert out["formato"] == "nutricraft→menu-familiar" and out["semana"] == "2026-11-02"
     c = out["menu"]["2026-11-02"]["comida"]
     assert c["receta"] == "r-lentejas" and c["quien"] == ["hijo", "papa"]
     assert "papa ×1,20" in c["nota"] and "Ensalada" in c["nota"]

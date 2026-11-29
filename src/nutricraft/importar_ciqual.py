@@ -9,8 +9,8 @@ Flujo:
 CIQUAL no trae aminoácidos: siguen saliendo de USDA FDC. Los hidratos se guardan *por diferencia* como en FDC
 (disponibles + fibra); la energía es la del Reglamento UE 1169/2011.
 
-    python -m nutriuax.importar_ciqual proponer --ciqual DIR --salida data/ciqual_revision.csv
-    python -m nutriuax.importar_ciqual capa --ciqual DIR --emparejamiento data/ciqual_emparejamiento.csv
+    python -m nutricraft.importar_ciqual proponer --ciqual DIR --salida data/ciqual_revision.csv
+    python -m nutricraft.importar_ciqual capa --ciqual DIR --emparejamiento data/ciqual_emparejamiento.csv
 """
 from __future__ import annotations
 
@@ -210,7 +210,7 @@ def escribir_capa(filas: pd.DataFrame, destino: Path, origen: Path) -> Path:
 
 
 def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(prog="python -m nutriuax.importar_ciqual", description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(prog="python -m nutricraft.importar_ciqual", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="orden", required=True)
     p = sub.add_parser("proponer", help="candidatos CIQUAL por alimento del catálogo")
     p.add_argument("--ciqual", type=Path, required=True, help="carpeta con alim_*.xml y compo_*.xml")

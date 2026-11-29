@@ -1,7 +1,7 @@
 """Tests del calculador de encuestas dietéticas (registro 3 días, FFQ PREDIMED, MEDAS-14 y Maroni; T08-T10)."""
 import pytest
 
-from nutriuax import composicion, encuestas
+from nutricraft import composicion, encuestas
 
 
 def test_registro_diario_3_dias_con_crudo_cocinado_y_aa():

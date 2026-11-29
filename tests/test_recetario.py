@@ -1,5 +1,5 @@
 """T45: recetario ampliado (data/recetas_ampliadas.json = base de la v1.0 sin cambios + recetas españolas propias) y
-editor de recetas (`nutriuax-cli receta calcular`, comando MCP `recipe.calculate`)."""
+editor de recetas (`nutricraft-cli receta calcular`, comando MCP `recipe.calculate`)."""
 from __future__ import annotations
 
 import json
@@ -8,10 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from nutriuax import commands
-from nutriuax import recetas as rc
-from nutriuax.__main__ import main as cli
-from nutriuax.sandbox import PathSandbox
+from nutricraft import commands
+from nutricraft import recetas as rc
+from nutricraft.__main__ import main as cli
+from nutricraft.sandbox import PathSandbox
 
 RAIZ = Path(__file__).resolve().parents[1]
 BASE = RAIZ / "data" / "recetas_base.json"
@@ -116,5 +116,5 @@ def test_cli_receta_calcular(tmp_path, capsys):
     ("higado de ternera", "higado_ternera"), ("cardo", "cardo"), ("arandanos", "arandano"),
 ])
 def test_equivalencias_corregidas(nombre, alimento):
-    from nutriuax import equivalencias as eq
+    from nutricraft import equivalencias as eq
     assert eq.resolver(nombre, 100, "g", eq.cargar()).alimento == alimento

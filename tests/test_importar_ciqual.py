@@ -8,8 +8,8 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from nutriuax import composicion as c
-from nutriuax import importar_ciqual as ic
+from nutricraft import composicion as c
+from nutricraft import importar_ciqual as ic
 
 FIX = Path(__file__).parent / "fixtures" / "ciqual_mini"
 DATA = Path(c.DATA_DIR)
@@ -72,7 +72,7 @@ def test_capa_rechaza_codigos_inexistentes_e_ids_duplicados():
 def test_escribir_capa_y_usarla_desde_composicion(tmp_path, monkeypatch):
     for f in ("alimentos.csv", "composicion_fdc.csv"):
         shutil.copy(DATA / f, tmp_path / f)
-    monkeypatch.setenv("NUTRIUAX_TABLAS", str(tmp_path / "nada"))
+    monkeypatch.setenv("NUTRICRAFT_TABLAS", str(tmp_path / "nada"))
     emp = pd.DataFrame({"id": ["leche_entera", "garbanzos"], "alim_code": [19024, 20048],
                         "revision": ["claude-provisional", "claude-provisional"], "nota": ["", ""]})
     ic.escribir_capa(ic.capa(ic.leer(FIX), emp), tmp_path / "capas", origen=FIX)

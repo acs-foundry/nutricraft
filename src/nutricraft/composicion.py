@@ -1,7 +1,7 @@
 """Tabla de composición de alimentos (por 100 g de porción comestible).
 
 Fuente de verdad (ADR-0001): USDA FoodData Central SR Legacy (CC0), importada con
-`python -m nutriuax.importar_fdc`. Mientras no exista `data/composicion_fdc.csv`, se usa la
+`python -m nutricraft.importar_fdc`. Mientras no exista `data/composicion_fdc.csv`, se usa la
 tabla semilla de `data/alimentos.csv`, cuyos aminoácidos se ESTIMAN como proteína × patrón
 aminoacídico del grupo (PATRONES_AA). La semilla sirve para desarrollar y probar, nunca para
 resultados de un estudio: `Composicion.fuente` lo deja dicho y la app lo muestra.
@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import pandas as pd
+from . import entorno
 
 try:
     import tomllib
@@ -53,14 +54,14 @@ PATRONES_AA: dict[str, dict[str, float]] = {
 
 # Composición por capas (T36, ADR-0008): cada nutriente se toma de la primera capa de su lista de prioridad que
 # tenga valor para ese alimento. Capas fijas: `fdc` (USDA, CC0) y `semilla`; extra: `data/capas/*.csv` (tablas
-# redistribuibles, p. ej. CIQUAL) y `$NUTRIUAX_TABLAS/*.csv` (tablas locales que no pueden ir al repositorio, p. ej.
+# redistribuibles, p. ej. CIQUAL) y `$NUTRICRAFT_TABLAS/*.csv` (tablas locales que no pueden ir al repositorio, p. ej.
 # BEDCA). Una capa extra solo actúa si la prioridad la nombra; así, añadir ficheros no cambia resultados.
 GRUPOS = {"macros": MACROS, "minerales": MINERALES, "aminoacidos": AMINOACIDOS}
 PRIORIDAD_DEFECTO: dict[str, list[str]] = {"*": ["fdc", "semilla"]}
 CAPAS_FIJAS = ("fdc", "semilla")
 CITAS_FIJAS = {
     "fdc": "USDA FoodData Central SR Legacy (CC0 1.0)",
-    "semilla": "Tabla semilla de NutriUAX (desarrollo; no usar para resultados)",
+    "semilla": "Tabla semilla de NutriCraft (desarrollo; no usar para resultados)",
     "estimado": "Aminoácido estimado como proteína × patrón aminoacídico del grupo",
 }
 
@@ -84,8 +85,8 @@ def _ruta_catalogo(d: Path, catalogo: str | Path) -> Path:
 
 def dir_tablas_usuario() -> Path:
     """Carpeta de tablas locales del usuario (fuera del repositorio)."""
-    env = os.environ.get("NUTRIUAX_TABLAS")
-    return Path(env).expanduser() if env else Path.home() / ".local" / "share" / "nutriuax" / "tablas"
+    env = entorno("TABLAS")
+    return Path(env).expanduser() if env else Path.home() / ".local" / "share" / "nutricraft" / "tablas"
 
 
 ROLES = ["lacteo", "cereal", "proteina", "legumbre", "verdura", "fruta", "grasa",
@@ -257,7 +258,7 @@ def alergenos_derivados(id_: str, r) -> set[str]:
 def cargar(data_dir: Path | None = None, prioridad: dict[str, list[str]] | None = None,
            catalogo: str | Path = "base") -> Composicion:
     """Catálogo con su composición por capas. `prioridad` ({grupo|nutriente|"*": [capas]}) manda sobre
-    `$NUTRIUAX_TABLAS/fuentes.toml`, que manda sobre `data/fuentes.toml`; sin ninguno, FDC sobre la semilla (v1.0)."""
+    `$NUTRICRAFT_TABLAS/fuentes.toml`, que manda sobre `data/fuentes.toml`; sin ninguno, FDC sobre la semilla (v1.0)."""
     d = Path(data_dir) if data_dir else DATA_DIR
     base = pd.read_csv(_ruta_catalogo(d, catalogo), dtype={"ndb": str}).set_index("id")
     fuente = "semilla"

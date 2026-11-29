@@ -1,9 +1,9 @@
 """Intercambio con el dashboard «Menú Familiar» (artifact de claude.ai) por JSON copiado y pegado (T32).
 
-- Del dashboard a NutriUAX («Exportar al planificador»): `{"formato": "menu-familiar→nutriuax", "version": 1,
-  "miembros": [{id, nombre, edad, objetivo, factor, alergias}], "valoraciones": {receta: media}}`. NutriUAX une los
+- Del dashboard a NutriCraft («Exportar al planificador»): `{"formato": "menu-familiar→nutricraft", "version": 1,
+  "miembros": [{id, nombre, edad, objetivo, factor, alergias}], "valoraciones": {receta: media}}`. NutriCraft une los
   miembros con el hogar local (peso, talla y actividad solo viven aquí) y usa las valoraciones como preferencia.
-- De NutriUAX al dashboard («Importar del planificador»): `{"formato": "nutriuax→menu-familiar", "version": 1,
+- De NutriCraft al dashboard («Importar del planificador»): `{"formato": "nutricraft→menu-familiar", "version": 1,
   "menu": {fecha: {"comida": {receta, quien, nota}, "cena": {…}}}}`. El dashboard escribe solo comida y cena de esas
   fechas; desayuno y merienda no se tocan. La nota lleva las raciones por persona (k × ración de adulto).
 """
@@ -13,9 +13,9 @@ import datetime as dt
 
 import pandas as pd
 
-FORMATO_ENTRADA = "menu-familiar→nutriuax"
-FORMATO_SALIDA = "nutriuax→menu-familiar"
-# alérgenos del dashboard → UE-14 de NutriUAX (solo cambia «lacteos»)
+FORMATO_ENTRADA = "menu-familiar→nutricraft"
+FORMATO_SALIDA = "nutricraft→menu-familiar"
+# alérgenos del dashboard → UE-14 de NutriCraft (solo cambia «lacteos»)
 ALERGENO = {"lacteos": "leche"}
 OBJETIVO = {"mantenimiento": "mantenimiento", "control": "control", "volumen": "volumen",
             "crecimiento": "crecimiento_adolescente"}

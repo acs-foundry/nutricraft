@@ -25,7 +25,7 @@ from .composicion import AMINOACIDOS, MACROS, MINERALES, NUTRIENTES
 
 RAIZ = Path(__file__).resolve().parents[2]
 
-# alérgenos declarados en la biblioteca → nombres UE-14 de NutriUAX
+# alérgenos declarados en la biblioteca → nombres UE-14 de NutriCraft
 ALERGENOS_BIBLIOTECA = {"lacteos": "leche", "leche": "leche", "huevo": "huevo", "gluten": "gluten",
                         "pescado": "pescado", "sulfitos": "sulfitos", "crustaceos": "crustaceos",
                         "frutos_cascara": "frutos_cascara", "moluscos": "moluscos", "apio": "apio",

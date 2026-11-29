@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/S-Mas/nutriuax/schema/entrada_v1.json",
-  "title": "NutriUAX · entrada v1 (menú de hogar / consulta)",
-  "description": "Datos de una llamada a nutriuax.api.generar_menu. Edad, peso y talla son datos de salud: solo en memoria, nunca se guardan.",
+  "$id": "https://github.com/S-Mas/nutricraft/schema/entrada_v1.json",
+  "title": "NutriCraft · entrada v1 (menú de hogar / consulta)",
+  "description": "Datos de una llamada a nutricraft.api.generar_menu. Edad, peso y talla son datos de salud: solo en memoria, nunca se guardan.",
   "type": "object",
   "required": ["version", "hogar"],
   "additionalProperties": false,

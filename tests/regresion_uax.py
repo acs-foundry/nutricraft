@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from nutriuax import composicion as c, generador as g, objetivos as o
+from nutricraft import composicion as c, generador as g, objetivos as o
 
 DIR = Path(__file__).resolve().parent / "regresion"
 PERSONA = dict(codigo="SINT01", sexo="H", edad=23, peso=75.0, talla=178.0, factor_actividad=1.6)

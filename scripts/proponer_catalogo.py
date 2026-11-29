@@ -13,7 +13,7 @@ import pandas as pd
 
 REPO = Path(sys.argv[1])
 sys.path.insert(0, str(REPO / "src"))
-from nutriuax import base_fdc as b  # noqa: E402
+from nutricraft import base_fdc as b  # noqa: E402
 
 P = {  # plantilla: grupo, rol, origen, patron_aa, comidas, min_g, max_g, porcion_g, max_semana, etiquetas
     "lac": ("lacteos", "lacteo", "animal", "lacteo", "D;MM;M;X", 100, 250, 125, 14, "lacteo"),

@@ -3,7 +3,7 @@
 Uso (en el portátil, con conexión):
     1. Descarga el CSV de SR Legacy (CC0):
        https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip
-    2. python -m nutriuax.importar_fdc RUTA/AL/zip
+    2. python -m nutricraft.importar_fdc RUTA/AL/zip
 Escribe data/composicion_fdc.csv (por 100 g) y data/revision_fdc.csv, que lista para cada
 alimento la descripción FDC elegida y si se emparejó por NDB o por búsqueda (→ revisar con dietista).
 """

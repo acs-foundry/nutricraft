@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from nutriuax import api, base_fdc
-from nutriuax.__main__ import main as cli
+from nutricraft import api, base_fdc
+from nutricraft.__main__ import main as cli
 
 RAIZ = Path(__file__).resolve().parents[1]
 MINI = RAIZ / "tests" / "fixtures" / "biblioteca_mini.json"

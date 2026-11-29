@@ -1,6 +1,6 @@
 """Sistema español de intercambios de alimentos (estándar dietético clínico tipo EasyDiet / SENC / SED).
 
-Convierte cualquier menú optimizado de NutriUAX en raciones de intercambio equivalentes por grupo
+Convierte cualquier menú optimizado de NutriCraft en raciones de intercambio equivalentes por grupo
 (Lácteos, Cereales/Legumbres/Tubérculos, Verduras, Frutas, Proteicos, Grasas y Azúcares/Opcionales)
 y genera una guía personalizada de equivalencias en gramos (1 intercambio = X g) para que el paciente
 pueda sustituir alimentos de forma flexible sin desajustar energía ni macronutrientes.

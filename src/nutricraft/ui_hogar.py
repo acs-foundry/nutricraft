@@ -16,6 +16,7 @@ import pandas as pd
 from . import composicion, dashboard, hogar as h, hogares, recetas as rc
 from .equivalencias import ALERGENOS_UE
 from .objetivos import NOMBRE_COMIDA, PERFILES
+from . import entorno
 
 EJEMPLO = pd.DataFrame([
     dict(id="persona1", nombre="", sexo="H", edad=40, peso=78.0, talla=178.0, actividad=1.55, perfil="mantenimiento",
@@ -26,7 +27,7 @@ EJEMPLO = pd.DataFrame([
 
 
 def ruta_recetas():
-    return os.environ.get("NUTRIUAX_RECETAS") or None
+    return entorno("RECETAS")
 
 
 def _lunes_siguiente(hoy: dt.date) -> dt.date:
@@ -158,5 +159,5 @@ def pagina(st) -> None:
         st.caption("Copia este texto y, en el dashboard Menú Familiar, pulsa «Importar del planificador» y pégalo. Se "
                    "escriben la comida y la cena de esos días; el desayuno y la merienda no se tocan.")
         st.code(envio, language="json")
-        st.download_button("Descargar (JSON)", envio, file_name="nutriuax_para_dashboard.json",
+        st.download_button("Descargar (JSON)", envio, file_name="nutricraft_para_dashboard.json",
                            mime="application/json", key="h_descarga")

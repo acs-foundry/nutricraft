@@ -13,7 +13,7 @@ import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
-from nutriuax import base_fdc as b  # noqa: E402
+from nutricraft import base_fdc as b  # noqa: E402
 
 
 def main() -> None:

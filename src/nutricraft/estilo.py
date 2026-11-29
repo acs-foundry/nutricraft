@@ -1,4 +1,4 @@
-"""Identidad visual abierta de NutriUAX (licencia MIT; sin recursos externos ni marcas propietarias).
+"""Identidad visual abierta de NutriCraft (licencia MIT; sin recursos externos ni marcas propietarias).
 
 Paleta clínica propia (verde salvia #0F6B5E y azul petróleo #164E63). Todos los textos interpolados
 en HTML se escapan con `html.escape` para evitar XSS.
@@ -9,9 +9,9 @@ import html
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parents[2] / "assets"
-LOGO = ASSETS / "nutriuax_logo.svg"
-MARCA = ASSETS / "nutriuax_icon.svg"
-FAVICON = ASSETS / "nutriuax_icon.svg"
+LOGO = ASSETS / "nutricraft_logo.svg"
+MARCA = ASSETS / "nutricraft_icon.svg"
+FAVICON = ASSETS / "nutricraft_icon.svg"
 
 PRIMARIO = "#0F6B5E"
 PRIMARIO_OSCURO = "#164E63"
@@ -77,7 +77,7 @@ html, body, [class*="css"] {{ font-family: "Inter", "Segoe UI", system-ui, -appl
 
 
 def aplicar(st) -> None:
-    """Aplica estilos y logotipo vectorial MIT de NutriUAX."""
+    """Aplica estilos y logotipo vectorial MIT de NutriCraft."""
     st.markdown(CSS, unsafe_allow_html=True)
     if LOGO.exists():
         st.logo(str(LOGO), size="large", icon_image=str(MARCA) if MARCA.exists() else None)
@@ -88,7 +88,7 @@ def cabecera(st, perfil: str, fuente: str) -> None:
     chip = ('<span class="nuax-chip">USDA FoodData Central</span>' if fuente == "fdc"
             else '<span class="nuax-chip aviso">Tabla semilla · AA estimados</span>')
     st.markdown(
-        f"""<div class="nuax-hero"><div><h1>NutriUAX <span>· nutrición clínica y control de BCAA</span></h1>
+        f"""<div class="nuax-hero"><div><h1>NutriCraft <span>· nutrición clínica y control de BCAA</span></h1>
         <p>Perfil: <b>{perfil_seguro}</b> · leucina, isoleucina y valina por kg de peso o de masa magra</p></div>
         <div>{chip}</div></div>""",
         unsafe_allow_html=True)
@@ -96,6 +96,6 @@ def cabecera(st, perfil: str, fuente: str) -> None:
 
 def pie(st) -> None:
     st.markdown(
-        """<div class="nuax-pie"><span>NutriUAX · Software abierto de nutrición clínica e investigación (MIT)</span>
+        """<div class="nuax-pie"><span>NutriCraft · Software abierto de nutrición clínica e investigación (MIT)</span>
         <span>Composición: USDA FoodData Central SR Legacy (CC0) · ejecución 100 % local</span></div>""",
         unsafe_allow_html=True)

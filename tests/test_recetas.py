@@ -5,8 +5,8 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from nutriuax import base_fdc, recetas as rc
-from nutriuax import composicion as c
+from nutricraft import base_fdc, recetas as rc
+from nutricraft import composicion as c
 
 MINI = Path(__file__).resolve().parent / "fixtures" / "biblioteca_mini.json"
 

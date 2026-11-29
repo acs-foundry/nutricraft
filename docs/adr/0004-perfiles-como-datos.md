@@ -1,6 +1,6 @@
 # 0004 · Perfiles dietéticos como datos (TOML con herencia y suelos de seguridad)
 
-- Fecha: 2026-10-30 · Estado: aceptada (SM, 30-10-2026)
+- Fecha: 2026-10-30 · Estado: aceptada (30-10-2026)
 - Contexto: los 5 perfiles clínicos (UAX mediterránea e hiperproteica, ERC-ND, ERC-HD, intervención BCAA) están
   escritos en `objetivos.py`. Para uso doméstico, consulta de dietista y nuevos estudios hacen falta más perfiles,
   editables sin tocar código, y unos límites de seguridad que no dependan de quien edite el perfil.

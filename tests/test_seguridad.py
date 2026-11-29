@@ -1,9 +1,9 @@
 """T21 · perfiles domésticos y suelos de seguridad (ADR-0004 §3-5). Personas SINTÉTICAS; valores a mano."""
 import pytest
 
-from nutriuax import objetivos as o
-from nutriuax.perfiles import PerfilInvalido, cargar_perfiles
-from nutriuax.seguridad import PerfilNoPermitido, objetivos_seguros
+from nutricraft import objetivos as o
+from nutricraft.perfiles import PerfilInvalido, cargar_perfiles
+from nutricraft.seguridad import PerfilNoPermitido, objetivos_seguros
 
 P = o.PERFILES
 HOMBRE40 = o.Persona("S1", "H", 40, 80.0, 180.0, 1.55)   # basal 1730; gasto total 2681,5

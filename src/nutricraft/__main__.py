@@ -1,4 +1,4 @@
-"""CLI entry point for `python -m nutriuax` (delegates to `nutriuax.cli:main`)."""
+"""CLI entry point for `python -m nutricraft` (delegates to `nutricraft.cli:main`)."""
 from __future__ import annotations
 
 import sys

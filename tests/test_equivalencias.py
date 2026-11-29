@@ -6,8 +6,8 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from nutriuax import base_fdc
-from nutriuax import equivalencias as eq
+from nutricraft import base_fdc
+from nutricraft import equivalencias as eq
 
 RAIZ = Path(__file__).resolve().parents[1]
 

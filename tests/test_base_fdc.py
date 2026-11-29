@@ -5,8 +5,8 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from nutriuax import base_fdc as b
-from nutriuax import composicion as c
+from nutricraft import base_fdc as b
+from nutricraft import composicion as c
 
 
 @pytest.fixture

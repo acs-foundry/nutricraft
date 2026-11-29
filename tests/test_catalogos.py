@@ -5,10 +5,10 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from nutriuax import base_fdc
-from nutriuax import composicion as c
-from nutriuax import generador as g
-from nutriuax import objetivos as o
+from nutricraft import base_fdc
+from nutricraft import composicion as c
+from nutricraft import generador as g
+from nutricraft import objetivos as o
 
 
 @pytest.fixture(scope="module")
@@ -79,8 +79,8 @@ def test_el_generador_resuelve_con_el_ampliado(ampliado):
 
 
 def test_mcp_y_cli_eligen_catalogo():
-    from nutriuax import commands
-    from nutriuax.sandbox import PathSandbox
+    from nutricraft import commands
+    from nutricraft.sandbox import PathSandbox
 
     sb = PathSandbox()
     r = commands.dispatch("diet.generate", {"catalogo": "ampliado", "dias": 1, "tiempo_max": 15}, sb)

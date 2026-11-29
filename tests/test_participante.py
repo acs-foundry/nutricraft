@@ -5,12 +5,12 @@ import math
 
 import pytest
 
-from nutriuax import commands
-from nutriuax import composicion as c
-from nutriuax import generador as g
-from nutriuax import objetivos as o
-from nutriuax import participante as pt
-from nutriuax.sandbox import PathSandbox
+from nutricraft import commands
+from nutricraft import composicion as c
+from nutricraft import generador as g
+from nutricraft import objetivos as o
+from nutricraft import participante as pt
+from nutricraft.sandbox import PathSandbox
 
 
 @pytest.fixture(scope="module")
@@ -45,7 +45,7 @@ def test_menu_en_peso_de_plato_y_medidas_caseras(doc, caso):
 
 def test_lista_de_la_compra_en_crudo_por_seccion(doc, caso):
     comp, _, menu = caso
-    from nutriuax import coccion
+    from nutricraft import coccion
     e = coccion.enriquecer_menu_coccion(menu.items, comp, erc_doble_coccion=True)
     crudo = e.groupby("nombre")["gramos_crudo"].sum()
     items = {i["nombre_menu"]: i for s in doc["compra"] for i in s["alimentos"]}
@@ -58,7 +58,7 @@ def test_lista_de_la_compra_en_crudo_por_seccion(doc, caso):
 
 def test_cambios_equivalentes_del_mismo_grupo(doc, caso):
     comp, _, _ = caso
-    from nutriuax import intercambios as ic
+    from nutricraft import intercambios as ic
     assert doc["cambios"]
     for cambio in doc["cambios"]:
         grupo = cambio["grupo"]
@@ -128,7 +128,7 @@ def test_cambios_renales_no_empeoran_sodio_potasio_fosforo(doc, caso):
 
 
 def test_pautas_llanas_para_todos_los_farmacos():
-    from nutriuax import farmacos
+    from nutricraft import farmacos
     assert set(pt.PAUTAS_LLANAS) == set(farmacos.VADEMECUM)
     for texto in pt.PAUTAS_LLANAS.values():
         assert not any(x in texto for x in ("KCl", "ERC", "mg/día", "g/kg", "INR", "≥"))

@@ -135,7 +135,7 @@ def generar_informe_markdown(
     lineas.extend([
         "",
         "---",
-        "*Generado localmente por NutriUAX (MIT). Herramienta de apoyo a la decisión dietética; validar clínicamente antes de prescribir.*",
+        "*Generado localmente por NutriCraft (MIT). Herramienta de apoyo a la decisión dietética; validar clínicamente antes de prescribir.*",
     ])
     return "\n".join(lineas) + "\n"
 
@@ -199,7 +199,7 @@ def generar_informe_html(
 
     return f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NutriUAX · Plan Nutricional {_esc(persona.codigo)}</title>
+<title>NutriCraft · Plan Nutricional {_esc(persona.codigo)}</title>
 <style>
   body {{ font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #1E293B; max-width: 1020px; margin: 24px auto; padding: 0 18px; line-height: 1.45; }}
   header {{ background: linear-gradient(120deg, #0F6B5E, #164E63); color: #fff; border-radius: 14px; padding: 20px 26px; margin-bottom: 20px; }}
@@ -219,7 +219,7 @@ def generar_informe_html(
   footer {{ margin-top: 30px; padding-top: 12px; border-top: 1px solid #E2E8F0; font-size: .8rem; color: #64748B; }}
 </style></head><body>
 <header>
-  <h1>NutriUAX · Plan Nutricional Clínico</h1>
+  <h1>NutriCraft · Plan Nutricional Clínico</h1>
   <p>Perfil: <b>{_esc(o.perfil.nombre)}</b> · Paciente: <b>{_esc(persona.codigo)}</b> · Fecha: {_esc(date.today().isoformat())}</p>
 </header>
 <div class="kpis">
@@ -236,7 +236,7 @@ def generar_informe_html(
 {meds_html}
 <h2>Menú Detallado (Crudo y Cocinado)</h2>
 {"".join(dias_html)}
-<footer>NutriUAX · Software abierto (MIT) · Composición: USDA FoodData Central SR Legacy (CC0). Herramienta de apoyo a la decisión dietética; validar clínicamente antes de prescribir.</footer>
+<footer>NutriCraft · Software abierto (MIT) · Composición: USDA FoodData Central SR Legacy (CC0). Herramienta de apoyo a la decisión dietética; validar clínicamente antes de prescribir.</footer>
 </body></html>"""
 
 

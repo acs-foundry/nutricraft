@@ -4,9 +4,9 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from nutriuax import composicion as c
-from nutriuax import generador as g
-from nutriuax import objetivos as o
+from nutricraft import composicion as c
+from nutricraft import generador as g
+from nutricraft import objetivos as o
 
 CAB = ("id,nombre,grupo,rol,origen,patron_aa,comidas,min_g,max_g,porcion_g,max_semana,etiquetas,ndb,"
        "busqueda_fdc,kcal,proteina,grasa,agsat,hc,fibra,sodio,potasio,fosforo,calcio\n")
@@ -137,7 +137,7 @@ def test_tabla_real_carga_y_es_coherente():
 
 def test_importar_fdc_zip_sintetico(tabla_sintetica):
     import zipfile
-    from nutriuax import importar_fdc
+    from nutricraft import importar_fdc
     zp = tabla_sintetica / "sr.zip"
     with zipfile.ZipFile(zp, "w") as z:
         z.writestr("FoodData/food.csv", 'fdc_id,description\n1,"Chicken, breast, roasted"\n2,"Rice, white, cooked"\n')

@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from nutriuax import base_fdc, recetas as rc
-from nutriuax.__main__ import main as cli
-from nutriuax.objetivos import PERFILES, Persona, gasto_total, tmb_mifflin
+from nutricraft import base_fdc, recetas as rc
+from nutricraft.__main__ import main as cli
+from nutricraft.objetivos import PERFILES, Persona, gasto_total, tmb_mifflin
 
 RAIZ = Path(__file__).resolve().parents[1]
 ENTRADA = RAIZ / "docs" / "ejemplos" / "entrada_hogar_sintetico.json"

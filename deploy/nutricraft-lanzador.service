@@ -1,0 +1,20 @@
+# Lanzador web local de NutriCraft: http://127.0.0.1:8771 (botones Arrancar / Parar / Abrir).
+# Ajusta %h/nutricraft a la ruta donde hayas clonado el repositorio.
+# Instalar (una vez):
+#   cp deploy/nutricraft-*.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now nutricraft-lanzador
+#   cp deploy/nutricraft.desktop ~/.local/share/applications/
+#   cp deploy/nutricraft.svg ~/.local/share/icons/hicolor/scalable/apps/
+[Unit]
+Description=NutriCraft - lanzador web local (127.0.0.1:8771)
+
+[Service]
+Type=simple
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=%h/nutricraft/src
+ExecStart=/usr/bin/python3 -m nutricraft.lanzador
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

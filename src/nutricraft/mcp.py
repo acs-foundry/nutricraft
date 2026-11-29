@@ -1,4 +1,4 @@
-"""Hardened JSON-RPC 2.0 STDIO MCP server for NutriUAX (Anything-Craft / `craft_box.py` compatible).
+"""Hardened JSON-RPC 2.0 STDIO MCP server for NutriCraft (Anything-Craft / `craft_box.py` compatible).
 
 Security properties:
 - Line-delimited JSON-RPC 2.0 over stdin/stdout with strict `MAX_MCP_LINE_BYTES = 8 MiB` cap
@@ -6,7 +6,7 @@ Security properties:
 - Strictly confines every filesystem read/write to `--automation-read-root` and
   `--automation-write-root` via `PathSandbox`.
 - Never writes logs or banners to stdout; diagnostics only go to stderr.
-- Exposes all 12 symmetrical NutriUAX commands (`nutriuax_<tool>` and dotted names supported).
+- Exposes all 12 symmetrical NutriCraft commands (`nutricraft_<tool>` and dotted names supported).
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ SUPPORTED_PROTOCOL_VERSIONS = ("2025-03-26", "2024-11-05")
 
 
 def _mcp_tool_name(cmd_id: str) -> str:
-    return "nutriuax_" + cmd_id.replace(".", "_")
+    return "nutricraft_" + cmd_id.replace(".", "_")
 
 
 def _cmd_id_from_tool(tool_name: str) -> str:
@@ -70,7 +70,7 @@ def handle_request(req: dict[str, Any], sandbox: PathSandbox) -> dict[str, Any] 
             "result": {
                 "protocolVersion": chosen,
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "nutriuax-mcp", "version": __version__},
+                "serverInfo": {"name": "nutricraft-mcp", "version": __version__},
             },
         }
 

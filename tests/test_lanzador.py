@@ -8,7 +8,7 @@ import urllib.request
 
 import pytest
 
-from nutriuax import lanzador
+from nutricraft import lanzador
 
 
 class ControlFalso:
@@ -77,7 +77,7 @@ def test_arrancar_y_parar(servidor):
     estado = json.loads(get(url + "/estado")[1])
     assert estado == {"activo": True, "modo": "hogar", "lista": True}
     html = get(url + "/")[1]
-    assert "En marcha" in html and "Abrir NutriUAX" in html and ">Parar</button>" in html
+    assert "En marcha" in html and "Abrir NutriCraft" in html and ">Parar</button>" in html
     assert post(url + "/parar", {"token": t})[0] == 303 and ctl.modo is None
 
 

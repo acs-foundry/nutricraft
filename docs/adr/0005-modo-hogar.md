@@ -1,6 +1,6 @@
 # 0005 · Modo hogar: platos compartidos, raciones por miembro, optimización en dos etapas
 
-- Fecha: 2026-10-30 · Estado: aceptada (SM, 30-10-2026)
+- Fecha: 2026-10-30 · Estado: aceptada (30-10-2026)
 - Contexto: un hogar de N miembros come el mismo plato principal pero cada uno necesita una cantidad distinta y
   algún complemento propio; hay alergias por miembro y no todos comen siempre en casa. Un único MILP con
   N miembros × 7 días × 4 comidas × 1.057 recetas × catálogo no cabe en 60 s.

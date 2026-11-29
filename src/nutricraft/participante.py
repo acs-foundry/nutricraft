@@ -47,7 +47,7 @@ CONSEJOS_RENALES = [
     "Cocina sin sal añadida y evita embutidos, conservas, quesos curados y platos preparados, que llevan mucha sal.",
     "Bebe la cantidad de líquido que te haya indicado tu equipo; puede ser distinta de la habitual.",
 ]
-AVISO = ("Este plan es orientativo y lo ha preparado tu equipo con la herramienta NutriUAX. No sustituye el consejo de "
+AVISO = ("Este plan es orientativo y lo ha preparado tu equipo con la herramienta NutriCraft. No sustituye el consejo de "
          "tu dietista, médico o enfermera: consulta con ellos cualquier cambio, sobre todo si tomas medicación o tienes "
          "una enfermedad.")
 # pautas por fármaco en lenguaje llano (la versión clínica está en farmacos.VADEMECUM)

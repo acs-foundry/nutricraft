@@ -12,10 +12,10 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from nutriuax import composicion as c
-from nutriuax import exportar
-from nutriuax import generador as g
-from nutriuax import objetivos as o
+from nutricraft import composicion as c
+from nutricraft import exportar
+from nutricraft import generador as g
+from nutricraft import objetivos as o
 
 DATA = Path(c.DATA_DIR)
 
@@ -25,7 +25,7 @@ def datos(tmp_path, monkeypatch) -> Path:
     """Copia mínima de data/ (catálogo + FDC) en una carpeta temporal y sin tablas de usuario."""
     for f in ("alimentos.csv", "composicion_fdc.csv"):
         shutil.copy(DATA / f, tmp_path / f)
-    monkeypatch.setenv("NUTRIUAX_TABLAS", str(tmp_path / "sin_tablas_usuario"))
+    monkeypatch.setenv("NUTRICRAFT_TABLAS", str(tmp_path / "sin_tablas_usuario"))
     return tmp_path
 
 
@@ -98,7 +98,7 @@ def test_tablas_de_usuario_fuera_del_repo(datos, tmp_path, monkeypatch):
     _capa(usuario, "bedca", [{"id": "leche_entera", "kcal": 65.0}])
     (usuario / "capas" / "bedca.csv").rename(usuario / "bedca.csv")
     (usuario / "fuentes.toml").write_text('[prioridad]\nmacros = ["bedca", "fdc", "semilla"]\n')
-    monkeypatch.setenv("NUTRIUAX_TABLAS", str(usuario))
+    monkeypatch.setenv("NUTRICRAFT_TABLAS", str(usuario))
     r = c.cargar(datos).tabla.loc["leche_entera"]
     assert (r["kcal"], r["fuente_kcal"]) == (65.0, "bedca")
 

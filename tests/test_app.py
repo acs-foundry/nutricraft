@@ -23,7 +23,7 @@ def test_app_genera_y_exporta():
 
 def test_app_anade_alimento_de_base_completa():
     st_testing = pytest.importorskip("streamlit.testing.v1")
-    from nutriuax import base_fdc
+    from nutricraft import base_fdc
     if base_fdc.cargar_completa() is None:
         pytest.skip("sin data/fdc_completa.csv.gz")
     at = st_testing.AppTest.from_file(APP, default_timeout=120)
@@ -41,7 +41,7 @@ def test_app_anade_alimento_de_base_completa():
 
 
 def test_excel_tiene_hojas():
-    from nutriuax import composicion as c, exportar, generador as g, objetivos as o
+    from nutricraft import composicion as c, exportar, generador as g, objetivos as o
     comp = c.cargar()
     p = o.Persona(kcal_manual=2000)
     obj = o.calcular_objetivos(p, o.PERFILES["uax_mediterranea"])
@@ -63,7 +63,7 @@ def _textos(at) -> str:
 
 def test_modo_estudio_lleva_marca_uax(monkeypatch):
     st_testing = pytest.importorskip("streamlit.testing.v1")
-    monkeypatch.setenv("NUTRIUAX_MODO", "estudio")
+    monkeypatch.setenv("NUTRICRAFT_MODO", "estudio")
     at = st_testing.AppTest.from_file(APP, default_timeout=120)
     at.run()
     assert not at.exception
@@ -72,9 +72,9 @@ def test_modo_estudio_lleva_marca_uax(monkeypatch):
 
 def test_modo_hogar_neutro_y_sin_textos_clinicos(monkeypatch, tmp_path):
     st_testing = pytest.importorskip("streamlit.testing.v1")
-    monkeypatch.setenv("NUTRIUAX_MODO", "hogar")
-    monkeypatch.setenv("NUTRIUAX_RECETAS", str(Path(__file__).resolve().parent / "fixtures" / "biblioteca_mini.json"))
-    monkeypatch.setenv("NUTRIUAX_HOGARES", str(tmp_path / "hogares"))
+    monkeypatch.setenv("NUTRICRAFT_MODO", "hogar")
+    monkeypatch.setenv("NUTRICRAFT_RECETAS", str(Path(__file__).resolve().parent / "fixtures" / "biblioteca_mini.json"))
+    monkeypatch.setenv("NUTRICRAFT_HOGARES", str(tmp_path / "hogares"))
     at = st_testing.AppTest.from_file(APP, default_timeout=120)
     at.run()
     assert not at.exception, at.exception
@@ -91,7 +91,7 @@ def test_modo_hogar_neutro_y_sin_textos_clinicos(monkeypatch, tmp_path):
 
 def test_modo_consulta_ofrece_todos_los_perfiles(monkeypatch):
     st_testing = pytest.importorskip("streamlit.testing.v1")
-    monkeypatch.setenv("NUTRIUAX_MODO", "consulta")
+    monkeypatch.setenv("NUTRICRAFT_MODO", "consulta")
     at = st_testing.AppTest.from_file(APP, default_timeout=120)
     at.run()
     assert not at.exception
@@ -102,12 +102,12 @@ def test_modo_consulta_ofrece_todos_los_perfiles(monkeypatch):
 
 def test_modo_hogar_carga_el_hogar_por_defecto(monkeypatch, tmp_path):
     st_testing = pytest.importorskip("streamlit.testing.v1")
-    from nutriuax import hogares
-    monkeypatch.setenv("NUTRIUAX_HOGARES", str(tmp_path / "hogares"))
+    from nutricraft import hogares
+    monkeypatch.setenv("NUTRICRAFT_HOGARES", str(tmp_path / "hogares"))
     hogares.guardar("Familia Sintética", pd.DataFrame([dict(id="sint1", nombre="", sexo="M", edad=33, peso=60.0,
                                                             talla=164.0, actividad=1.5, perfil="mantenimiento",
                                                             alergias="")]))
-    monkeypatch.setenv("NUTRIUAX_MODO", "hogar")
+    monkeypatch.setenv("NUTRICRAFT_MODO", "hogar")
     at = st_testing.AppTest.from_file(APP, default_timeout=120)
     at.run()
     assert not at.exception, at.exception

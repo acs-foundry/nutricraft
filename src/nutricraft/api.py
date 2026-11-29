@@ -2,7 +2,7 @@
 
 Entrada y salida siguen `schema/entrada_v1.json` y `schema/salida_v1.json` (versión «1»). Los datos de los
 miembros (edad, peso, talla) solo viven en memoria durante la llamada; la salida solo lleva seudónimos.
-La CLI (`python -m nutriuax menu …`) llama a esta misma función.
+La CLI (`python -m nutricraft menu …`) llama a esta misma función.
 """
 from __future__ import annotations
 

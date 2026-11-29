@@ -3,7 +3,7 @@
 Nivel 2 de la base: no la usa el generador (que trabaja con el catálogo curado de `alimentos.csv`),
 sino la edición manual y el calculador de encuestas. Se genera una vez desde el zip oficial:
 
-    python -m nutriuax.importar_fdc RUTA/AL/zip      # escribe también data/fdc_completa.csv.gz
+    python -m nutricraft.importar_fdc RUTA/AL/zip      # escribe también data/fdc_completa.csv.gz
 
 La búsqueda traduce las palabras españolas con `data/glosario_es_en.csv` (editable) y puntúa las
 descripciones inglesas de FDC; las palabras sin traducción se buscan tal cual (sirve buscar en inglés).
@@ -231,7 +231,7 @@ def fila_composicion(ndb: str, data_dir: Path | None = None, base: pd.DataFrame 
     """Fila lista para añadir a la tabla del motor (id `fdc_<ndb>`), con AA estimados por patrón si faltan."""
     df = base if base is not None else cargar_completa(data_dir)
     if df is None:
-        raise FileNotFoundError("Falta data/fdc_completa.csv.gz: ejecuta python -m nutriuax.importar_fdc ZIP")
+        raise FileNotFoundError("Falta data/fdc_completa.csv.gz: ejecuta python -m nutricraft.importar_fdc ZIP")
     r = df.loc[df["ndb"] == str(ndb).zfill(5)]
     if r.empty:
         raise KeyError(f"NDB {ndb} no está en la base FDC")

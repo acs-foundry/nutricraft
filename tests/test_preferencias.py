@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from nutriuax import base_fdc, composicion as c, hogar as h, recetas as rc
+from nutricraft import base_fdc, composicion as c, hogar as h, recetas as rc
 
 BASES = [("pechuga de pollo", "ave"), ("lomos de merluza", "pescado"), ("lentejas", "legumbre"),
          ("huevos", "huevo"), ("carne de ternera", "carne_roja"), ("garbanzos cocidos", "legumbre")]

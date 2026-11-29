@@ -1,4 +1,4 @@
-# SPEC · NutriUAX (v1.0)
+# SPEC · NutriCraft (v1.0)
 
 ## Problema
 Ningún software libre calcula aminoácidos ramificados (Leu/Ile/Val) y esenciales con base abierta exportable, ni genera dietas optimizadas por programación lineal con dosis objetivo de BCAA, control renal (ERC), sistema español de intercambios, interacciones fármaco-nutriente, encuestas dietéticas y automatización headless CLI/MCP.
@@ -15,4 +15,4 @@ Ningún software libre calcula aminoácidos ramificados (Leu/Ile/Val) y esencial
 5. **Clínica avanzada, intercambios y fármacos** (`intercambios.py`, `farmacos.py`, `clinica.py`):
    - Sistema español de intercambios (tipo EasyDiet), vademécum de 24 fármacos/clases (tipo DietoPro), antropometría + 5 ecuaciones TMB/EER, cribado MUST / MNA-SF, PRAL renal y calidad proteica WHO 2007 AAS + umbral anabólico de leucina por toma.
 6. **Ecosistema Anything-Craft y Dossiers** (`cli.py`, `commands.py`, `mcp.py`, `sandbox.py`, `office.py`):
-   - CLI `nutriuax-cli` (`doctor`, `commands`, `describe`, `run --cmd`, `mcp`, `menu`, `dieta`, `buscar`, `antropometria`, `intercambios`, `farmacos`, `encuesta`, `adherencia`, `exportar`), servidor MCP JSON-RPC 2.0 STDIO con aislamiento de rutas (`--automation-read-root` / `--automation-write-root`) y puente opcional a `wordcraft-cli` / `deckcraft-cli`.
+   - CLI `nutricraft-cli` (`doctor`, `commands`, `describe`, `run --cmd`, `mcp`, `menu`, `dieta`, `buscar`, `antropometria`, `intercambios`, `farmacos`, `encuesta`, `adherencia`, `exportar`), servidor MCP JSON-RPC 2.0 STDIO con aislamiento de rutas (`--automation-read-root` / `--automation-write-root`) y puente opcional a `wordcraft-cli` / `deckcraft-cli`.

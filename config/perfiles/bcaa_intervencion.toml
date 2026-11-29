@@ -4,7 +4,7 @@ descripcion = "Plantilla para un protocolo con aporte objetivo de Leu/Ile/Val po
 orden = 5
 ambito = "estudio"
 fuentes = [
-  "Rangos ilustrativos: fijar según el protocolo del estudio (pendiente de SM)",
+  "Rangos ilustrativos: fijar según el protocolo del estudio (pendiente del responsable del estudio)",
   "WHO/FAO/UNU (2007) TRS 935 (mínimos de aminoácidos indispensables)",
 ]
 proteina_gkg = [1.2, 1.6]

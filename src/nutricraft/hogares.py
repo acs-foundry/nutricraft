@@ -1,7 +1,7 @@
 """Hogares guardados en local (T31): p. ej. «Familia Ejemplo», para cargarlo por defecto en el modo Menú familiar.
 
 Edad, peso y talla son datos de salud: se guardan SOLO en este equipo, fuera del repo y de la sincronización, en
-`~/.config/nutriuax/hogares/<nombre>.json` (o en `$NUTRIUAX_HOGARES`), con permisos 0600. Nunca se suben a GitHub.
+`~/.config/nutricraft/hogares/<nombre>.json` (o en `$NUTRICRAFT_HOGARES`), con permisos 0600. Nunca se suben a GitHub.
 """
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import unicodedata
 from pathlib import Path
 
 import pandas as pd
+from . import entorno
 
 COLUMNAS = ["id", "nombre", "sexo", "edad", "peso", "talla", "actividad", "perfil", "alergias"]
 POR_DEFECTO = "_por_defecto.txt"
@@ -19,7 +20,12 @@ MAX_HOGAR_BYTES = 1 * 1024 * 1024  # 1 MiB
 
 
 def directorio() -> Path:
-    d = Path(os.environ.get("NUTRIUAX_HOGARES") or Path.home() / ".config" / "nutriuax" / "hogares")
+    propio = entorno("HOGARES")
+    if propio:
+        d = Path(propio)
+    else:  # v1.1: ~/.config/nutricraft; si solo existe la carpeta de la v1.0 (~/.config/nutriuax), se sigue usando
+        nueva, antigua = Path.home() / ".config" / "nutricraft" / "hogares", Path.home() / ".config" / "nutriuax" / "hogares"
+        d = antigua if (antigua.is_dir() and not nueva.exists()) else nueva
     d.mkdir(parents=True, exist_ok=True)
     try:
         d.chmod(0o700)

@@ -1,10 +1,10 @@
-"""Lanzador web local de NutriUAX (T30): http://127.0.0.1:8771 con botones para arrancar y parar la app.
+"""Lanzador web local de NutriCraft (T30): http://127.0.0.1:8771 con botones para arrancar y parar la app.
 
 Servicio ligero y siempre encendido (solo biblioteca estándar; no carga pandas ni el solver). La app Streamlit
-corre como servicio de usuario `nutriuax-app@<modo>` (estudio | consulta | hogar) y solo cuando se arranca desde
+corre como servicio de usuario `nutricraft-app@<modo>` (estudio | consulta | hogar) y solo cuando se arranca desde
 aquí; al estar lista, la página abre http://127.0.0.1:8501.
 
-    python -m nutriuax.lanzador            # o el servicio deploy/nutriuax-lanzador.service
+    python -m nutricraft.lanzador            # o el servicio deploy/nutricraft-lanzador.service
 """
 from __future__ import annotations
 
@@ -21,11 +21,11 @@ PUERTO = 8771
 PUERTO_APP = 8501
 MAX_POST_BYTES = 65536
 MODOS = {"estudio": "Estudio clínico", "consulta": "Consulta de dietista", "hogar": "Menú familiar (hogar)"}
-SERVICIO = "nutriuax-app@{modo}"
+SERVICIO = "nutricraft-app@{modo}"
 
 
 class ControlSystemd:
-    """Arranca y para `nutriuax-app@<modo>` con systemctl --user (un solo modo a la vez)."""
+    """Arranca y para `nutricraft-app@<modo>` con systemctl --user (un solo modo a la vez)."""
 
     def _systemctl(self, *args: str) -> subprocess.CompletedProcess:
         return subprocess.run(["systemctl", "--user", *args], check=False, capture_output=True, text=True, timeout=20)
@@ -63,11 +63,11 @@ def pagina(estado: dict, token: str, url_app: str) -> str:
                        for k, v in MODOS.items())
     if activo:
         estado_html = (f'<p class="ok">● En marcha · {html.escape(MODOS[modo])}</p>'
-                       f'<p><a class="boton" href="{url_segura}" target="_self">Abrir NutriUAX</a></p>')
+                       f'<p><a class="boton" href="{url_segura}" target="_self">Abrir NutriCraft</a></p>')
     else:
         estado_html = '<p class="off">○ Parado</p>'
     return f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>NutriUAX · lanzador</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>NutriCraft · lanzador</title>
 <style>
  body {{ font-family: system-ui, sans-serif; background: #F5FAF8; color: #1E293B; margin: 0; }}
  main {{ max-width: 520px; margin: 10vh auto; background: #fff; border: 1px solid #E2E8F0; border-radius: 16px;
@@ -80,7 +80,7 @@ def pagina(estado: dict, token: str, url_app: str) -> str:
  select {{ font-size: 1rem; padding: 8px; border-radius: 8px; border: 1px solid #E2E8F0; }}
  form {{ display: inline-block; margin: 6px 8px 6px 0; }} #espera {{ color: #5B6573; }}
 </style></head><body><main>
-<h1>NutriUAX</h1><p class="sub">Dietas y menús con control de Leu/Ile/Val · solo en este equipo</p>
+<h1>NutriCraft</h1><p class="sub">Dietas y menús con control de Leu/Ile/Val · solo en este equipo</p>
 {estado_html}
 <form method="post" action="/arrancar"><input type="hidden" name="token" value="{token_seguro}">
  <select name="modo" aria-label="Modo">{opciones}</select> <button type="submit">{"Reiniciar" if activo else "Arrancar"}</button></form>
@@ -94,7 +94,7 @@ def pagina(estado: dict, token: str, url_app: str) -> str:
      n++; e.textContent = "Arrancando… " + n + " s";
      try {{ const r = await fetch("/estado"); const j = await r.json();
            if (j.lista) {{ clearInterval(t); location.href = {url_js}; }} }} catch (_) {{}}
-     if (n > 90) {{ clearInterval(t); e.textContent = "No ha arrancado en 90 s: revisa «journalctl --user -u nutriuax-app@…»."; }}
+     if (n > 90) {{ clearInterval(t); e.textContent = "No ha arrancado en 90 s: revisa «journalctl --user -u nutricraft-app@…»."; }}
    }}, 1000);
  }}
 </script></main></body></html>"""
@@ -162,7 +162,7 @@ def crear_servidor(puerto: int = PUERTO, control=None, lista=app_lista, url_app:
 
 def main() -> int:
     srv = crear_servidor()
-    print(f"Lanzador de NutriUAX en http://127.0.0.1:{PUERTO}", flush=True)
+    print(f"Lanzador de NutriCraft en http://127.0.0.1:{PUERTO}", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

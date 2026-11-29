@@ -10,13 +10,13 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from nutriuax import cli, composicion, generador, lanzador, mcp, objetivos, office
-from nutriuax.sandbox import PathSandbox, SandboxError
+from nutricraft import cli, composicion, generador, lanzador, mcp, objetivos, office
+from nutricraft.sandbox import PathSandbox, SandboxError
 
 
 def test_cli_anything_craft_verbs(capsys):
     assert cli.main(["version"]) == 0
-    assert "nutriuax" in capsys.readouterr().out
+    assert "nutricraft" in capsys.readouterr().out
 
     assert cli.main(["doctor", "--json"]) == 0
     doc = json.loads(capsys.readouterr().out)
@@ -28,7 +28,7 @@ def test_cli_anything_craft_verbs(capsys):
 
     assert cli.main(["describe", "diet.generate", "--json"]) == 0
     desc = json.loads(capsys.readouterr().out)
-    assert desc["mcp_tool"] == "nutriuax_diet_generate"
+    assert desc["mcp_tool"] == "nutricraft_diet_generate"
 
     assert cli.main(["run", "--cmd", 'clinical.anthropometry={"sexo":"H","edad":35,"peso":78,"talla":178}']) == 0
     ant = json.loads(capsys.readouterr().out)
@@ -73,12 +73,12 @@ def test_mcp_stdio_lifecycle_tools_and_line_cap(tmp_path):
         {"jsonrpc": "2.0", "method": "notifications/initialized"},
         {"jsonrpc": "2.0", "id": 2, "method": "ping"},
         {"jsonrpc": "2.0", "id": 3, "method": "tools/list"},
-        {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "nutriuax_doctor", "arguments": {}}},
+        {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "nutricraft_doctor", "arguments": {}}},
         {
             "jsonrpc": "2.0",
             "id": 5,
             "method": "tools/call",
-            "params": {"name": "nutriuax_report_export", "arguments": {"output_dir": "/etc/forbidden_dir"}},
+            "params": {"name": "nutricraft_report_export", "arguments": {"output_dir": "/etc/forbidden_dir"}},
         },
     ]
     raw_in = "".join(json.dumps(r) + "\n" for r in requests).encode("utf-8")
@@ -86,7 +86,7 @@ def test_mcp_stdio_lifecycle_tools_and_line_cap(tmp_path):
     assert mcp.serve_stdio(sb, io.BytesIO(raw_in), out_buf) == 0
     lines = [json.loads(x) for x in out_buf.getvalue().decode("utf-8").splitlines() if x.strip()]
     assert len(lines) == 5  # notification produces no response
-    assert lines[0]["result"]["serverInfo"]["name"] == "nutriuax-mcp"
+    assert lines[0]["result"]["serverInfo"]["name"] == "nutricraft-mcp"
     assert len(lines[2]["result"]["tools"]) == 15  # T45 recipe.calculate, T46 participant.documents, T44 diet.reoptimize
     doc_payload = json.loads(lines[3]["result"]["content"][0]["text"])
     assert doc_payload["ok"] is True
