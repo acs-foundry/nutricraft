@@ -26,6 +26,7 @@ from . import (
     farmacos,
     generador,
     intercambios,
+    lotes,
     objetivos,
     office,
     participante,
@@ -415,6 +416,30 @@ def _cmd_survey_adherence(args: dict[str, Any], _sandbox: PathSandbox) -> dict[s
     return out
 
 
+def _cmd_survey_batch(args: dict[str, Any], sandbox: PathSandbox) -> dict[str, Any]:
+    in_raw = args.get("input_path")
+    if not in_raw:
+        raise ValueError("`input_path` es obligatorio.")
+    in_path = sandbox.check_read(in_raw)
+    out_csv = sandbox.check_write(args["output_csv"]) if args.get("output_csv") else None
+    man_json = sandbox.check_write(args["manifest_json"]) if args.get("manifest_json") else None
+    sheet: str | int = args.get("sheet", 0)
+    if isinstance(sheet, str) and sheet.isdigit():
+        sheet = int(sheet)
+    return lotes.procesar_lote_encuestas(
+        entrada=in_path,
+        tipo=str(args.get("tipo", "diary")),
+        salida_csv=out_csv,
+        manifiesto_json=man_json,
+        hoja=sheet,
+        columna_id=str(args.get("id_col", "unit_id")),
+        columna_visita=args.get("visit_col"),
+        peso_kg_defecto=float(args.get("peso_kg_defecto", 70.0)),
+        ventana=str(args.get("ventana", "1_ano")),
+        catalogo=_catalogo(args),
+    )
+
+
 def _cmd_report_export(args: dict[str, Any], sandbox: PathSandbox) -> dict[str, Any]:
     out_dir_raw = args.get("output_dir")
     if not out_dir_raw:
@@ -703,6 +728,53 @@ COMMANDS: dict[str, CommandSpec] = {
                 "additionalProperties": False,
             },
             handler=_cmd_survey_adherence,
+        ),
+        CommandSpec(
+            id="survey.batch",
+            summary=(
+                "Procesa por lotes un Excel (.xlsx) o CSV/TSV de N participantes (diary, ffq, medas14 o adherence), "
+                "preservando el unit_id de entrada y generando una tabla importable por `oa import` con SHA-256 de "
+                "entrada y salida."
+            ),
+            input_schema={
+                "type": "object",
+                "required": ["input_path", "tipo"],
+                "properties": {
+                    "input_path": {"type": "string", "description": "Ruta a CSV/TSV/XLSX dentro de --automation-read-root"},
+                    "tipo": {
+                        "type": "string",
+                        "enum": ["diary", "ffq", "medas14", "adherence"],
+                        "description": "Tipo de encuesta por lotes",
+                    },
+                    "output_csv": {
+                        "type": "string",
+                        "description": "Ruta CSV de salida importable por `oa import` (dentro de --automation-write-root)",
+                    },
+                    "manifest_json": {
+                        "type": "string",
+                        "description": "Ruta JSON opcional para guardar metadatos y SHA-256 (dentro de --automation-write-root)",
+                    },
+                    "sheet": {
+                        "type": ["string", "integer"],
+                        "default": 0,
+                        "description": "Nombre o índice de hoja (solo para Excel)",
+                    },
+                    "id_col": {
+                        "type": "string",
+                        "default": "unit_id",
+                        "description": "Nombre de la columna de identificador (nunca se inventan IDs)",
+                    },
+                    "visit_col": {
+                        "type": "string",
+                        "description": "Columna opcional de visita/tiempo (por defecto autodetecta visit/visita/timepoint)",
+                    },
+                    "peso_kg_defecto": {"type": "number", "minimum": 10, "maximum": 300, "default": 70.0},
+                    "ventana": {"type": "string", "enum": ["1_ano", "8_semanas"], "default": "1_ano"},
+                    "catalogo": {"type": "string", "enum": composicion.catalogos(), "default": "base"},
+                },
+                "additionalProperties": False,
+            },
+            handler=_cmd_survey_batch,
         ),
         CommandSpec(
             id="report.export",

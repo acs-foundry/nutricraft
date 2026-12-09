@@ -146,6 +146,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_enc.add_argument("--peso", type=float, default=70.0)
     p_enc.add_argument("--ventana", choices=("1_ano", "8_semanas"), default="1_ano")
 
+    p_lote = sub.add_parser(
+        "lote",
+        help="Procesa por lotes un Excel/CSV de N participantes (diary/ffq/medas14/adherence) en formato oa import",
+    )
+    p_lote.add_argument("--tipo", choices=("diary", "diario", "ffq", "medas14", "adherence", "adherencia"), required=True)
+    p_lote.add_argument("--entrada", type=Path, required=True, help="Fichero .xlsx, .csv o .tsv con columna unit_id")
+    p_lote.add_argument("--salida", type=Path, help="CSV de salida importable por `oa import`")
+    p_lote.add_argument("--manifiesto", type=Path, help="JSON de manifiesto con SHA-256 de entrada y salida")
+    p_lote.add_argument("--hoja", default="0", help="Nombre o índice de hoja Excel (defecto 0)")
+    p_lote.add_argument("--columna-id", default="unit_id", help="Columna del identificador (defecto unit_id)")
+    p_lote.add_argument("--columna-visita", default=None, help="Columna opcional de visita/tiempo")
+    p_lote.add_argument("--peso", type=float, default=70.0, help="Peso por defecto (kg) si no hay columna peso_kg")
+    p_lote.add_argument("--ventana", choices=("1_ano", "8_semanas"), default="1_ano")
+    p_lote.add_argument("--catalogo", default="base", help="base (v1.0) o ampliado")
+    _add_sandbox_args(p_lote)
+
     p_reo = sub.add_parser("reoptimizar", help="Fija, quita o cambia alimentos de un menú y reoptimiza el resto (T44)")
     p_reo.add_argument("--entrada", type=Path, required=True,
                        help="JSON con perfil, datos de la persona, menu_items y cambios (como diet.reoptimize)")
@@ -382,6 +398,36 @@ def main(argv: list[str] | None = None) -> int:
                 resps = datos if isinstance(datos, list) else datos.get("respuestas", [])
                 res = dispatch("survey.ffq", {"respuestas": resps, "peso_kg": a.peso, "ventana": a.ventana}, sb_local)
             _emit(res, True)
+            return 0
+
+        if a.orden == "lote":
+            from .lotes import normalizar_tipo
+
+            in_res = a.entrada.resolve()
+            read_roots = a.read_roots or [str(in_res.parent)]
+            write_roots = list(a.write_roots)
+            if not write_roots:
+                if a.salida:
+                    write_roots.append(str(a.salida.resolve().parent))
+                if a.manifiesto:
+                    write_roots.append(str(a.manifiesto.resolve().parent))
+            sb_lote = PathSandbox.from_args(read_roots=read_roots, write_roots=write_roots)
+            payload: dict[str, object] = {
+                "input_path": str(in_res),
+                "tipo": normalizar_tipo(a.tipo),
+                "sheet": int(a.hoja) if str(a.hoja).isdigit() else str(a.hoja),
+                "id_col": a.columna_id,
+                "peso_kg_defecto": a.peso,
+                "ventana": a.ventana,
+                "catalogo": a.catalogo,
+            }
+            if a.salida:
+                payload["output_csv"] = str(a.salida.resolve())
+            if a.manifiesto:
+                payload["manifest_json"] = str(a.manifiesto.resolve())
+            if a.columna_visita:
+                payload["visit_col"] = a.columna_visita
+            _emit(dispatch("survey.batch", payload, sb_lote), True)
             return 0
 
         if a.orden == "adherencia":

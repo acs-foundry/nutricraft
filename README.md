@@ -92,7 +92,7 @@ nutricraft --modo hogar
 ### 2. Anything-Craft CLI (`nutricraft-cli`)
 
 ```bash
-# Inspect all 15 symmetrical CLI/MCP commands
+# Inspect all 16 symmetrical CLI/MCP commands
 nutricraft-cli commands
 nutricraft-cli describe diet.generate
 
@@ -117,6 +117,9 @@ nutricraft-cli receta calcular my_recipes.json --estricto
 
 # Household JSON v1 menu (uses built-in 33 MIT recipes by default; add --recetas data/recetas_ampliadas.json for 109)
 nutricraft-cli menu --entrada docs/ejemplos/entrada_hogar_sintetico.json --salida menu.json
+
+# Batch dietary surveys (N participants in XLSX/CSV/TSV -> oa import CSV + SHA-256 manifest)
+nutricraft-cli lote --tipo diary --entrada diario_3d.xlsx --salida dieta_oa.csv --manifiesto dieta_oa.json
 ```
 
 ### 3. Hardened MCP Server (STDIO JSON-RPC 2.0)
@@ -129,7 +132,7 @@ nutricraft-cli mcp \
   --automation-write-root /path/to/output
 ```
 
-Exposes 15 sandboxed MCP tools: `nutricraft_doctor`, `nutricraft_recipe_calculate`, `nutricraft_participant_documents`, `nutricraft_diet_reoptimize`, `nutricraft_profiles_list`, `nutricraft_foods_search`, `nutricraft_clinical_anthropometry`, `nutricraft_diet_generate`, `nutricraft_household_generate`, `nutricraft_exchanges_guide`, `nutricraft_drugs_check`, `nutricraft_survey_diary`, `nutricraft_survey_ffq`, `nutricraft_survey_adherence`, and `nutricraft_report_export`.
+Exposes 16 sandboxed MCP tools: `nutricraft_doctor`, `nutricraft_recipe_calculate`, `nutricraft_participant_documents`, `nutricraft_diet_reoptimize`, `nutricraft_profiles_list`, `nutricraft_foods_search`, `nutricraft_clinical_anthropometry`, `nutricraft_diet_generate`, `nutricraft_household_generate`, `nutricraft_exchanges_guide`, `nutricraft_drugs_check`, `nutricraft_survey_diary`, `nutricraft_survey_ffq`, `nutricraft_survey_adherence`, `nutricraft_survey_batch`, and `nutricraft_report_export`.
 
 ---
 

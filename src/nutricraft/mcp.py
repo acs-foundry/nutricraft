@@ -6,7 +6,7 @@ Security properties:
 - Strictly confines every filesystem read/write to `--automation-read-root` and
   `--automation-write-root` via `PathSandbox`.
 - Never writes logs or banners to stdout; diagnostics only go to stderr.
-- Exposes all 12 symmetrical NutriCraft commands (`nutricraft_<tool>` and dotted names supported).
+- Exposes all 16 symmetrical NutriCraft commands (`nutricraft_<tool>` and dotted names supported).
 """
 from __future__ import annotations
 
