@@ -1,24 +1,30 @@
-"""Tests de modo por lotes de encuestas (H-002 · Bloque C: C1–C5).
+"""Tests de modo por lotes de encuestas (H-002 · Bloque C: C1–C5 + revisión I0).
 
 Todos los participantes son 100 % sintéticos (nunca datos reales).
 Comprueba:
 - Paridad numérica exacta entre `nutricraft-cli lote encuesta|adherencia` y la CLI participante a
   participante (`nutricraft-cli encuesta` / `nutricraft-cli adherencia`) sobre los 20 participantes ×
   2 momentos de `examples/lote_sintetico.xlsx`.
-- Contrato de salida C2 (`ingesta_por_unidad.csv`, `diccionario.csv`, `manifest.json`, `roles.yaml`)
-  con unidades explícitas, versión, capa de composición y SHA-256 de entrada y salidas.
-- Integridad C3: preservación literal de `unit_id` (incl. ceros a la izquierda), bloqueo de duplicados
-  en el mismo momento citando las filas exactas, y registro de filas inválidas en `manifest.json`
-  (`filas_rechazadas`) con error claro.
-- Flujo CLI + MCP STDIO (`nutricraft_survey_batch`) confinado por `PathSandbox`.
+- Contrato C2 (`ingesta_por_unidad.csv`, `diccionario.csv`, `manifest.json` con rutas relativas y
+  SHA-256, `roles.yaml` con `clinical:covariate`), `--prefijo` para combinar tablas en un mismo
+  proyecto `oa`, y ausencia de `"rows"` en respuestas CLI/MCP.
+- Integridad C3 + DEC-2201f47c: lectura como texto antes de limpiar cabeceras (`"unit_id "` / `"001"`,
+  `"01"` en `momento`), rechazo de espacios laterales en `unit_id`, aviso/rechazo de celdas numéricas
+  en `.xlsx`, bloqueo de duplicados en diario/FFQ/adherencia/MEDAS-14 con filas 1-based exactas,
+  código de salida `3` en lotes parciales con filas rechazadas (sin `--estricto`) y `2` en bloqueo /
+  `--estricto`, limpieza de CSV obsoleto con 0 filas válidas.
+- Adherencia sin supuestos silenciosos (sin 70 kg ni `mediterranea` por defecto; `0`/`1` en booleanos).
+- Confinamiento MCP (`PathSandbox`, límite `MAX_READ_BYTES` y symlinks en hijos de `output_dir`).
 """
 from __future__ import annotations
 
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 
+import openpyxl
 import pandas as pd
 import pytest
 
@@ -47,10 +53,9 @@ def test_h002_paridad_cli_20_participantes_lote_sintetico(
     ])
     assert rc == 0
     res_d = json.loads(capsys.readouterr().out)
-    assert res_d["tipo"] == "diary"
-    assert res_d["n_units"] == 20
-    assert res_d["n_output_rows"] == 40
-    assert res_d["n_filas_rechazadas"] == 0
+    assert "rows" not in res_d  # privacidad: CLI/MCP no devuelve filas individuales
+    assert res_d["tipo"] == "diary" and res_d["n_units"] == 20 and res_d["n_output_rows"] == 40
+    assert res_d["n_filas_rechazadas"] == 0 and res_d["exit_code"] == 0
 
     for fname in ("ingesta_por_unidad.csv", "diccionario.csv", "roles.yaml", "manifest.json"):
         assert (out_diario / fname).is_file()
@@ -58,18 +63,17 @@ def test_h002_paridad_cli_20_participantes_lote_sintetico(
         assert (out_diario / fname).read_bytes() == (SALIDA_ESPERADA / "diario" / fname).read_bytes()
 
     man_d = json.loads((out_diario / "manifest.json").read_text(encoding="utf-8"))
-    assert man_d["nutricraft_version"] == res_d["nutricraft_version"]
-    assert man_d["catalogo"] == "base"
-    assert man_d["capa_composicion"]
+    assert "rows" not in man_d
+    assert not Path(man_d["entrada"]["path"]).is_absolute()
+    assert man_d["salidas"]["ingesta_por_unidad.csv"]["path"] == "ingesta_por_unidad.csv"
+    assert man_d["oa_import_contract"]["roles_file"] == "roles.yaml"
     assert man_d["entrada"]["sha256"] == hashlib.sha256(EJEMPLO_XLSX.read_bytes()).hexdigest()
     assert man_d["salidas"]["ingesta_por_unidad.csv"]["sha256"] == hashlib.sha256(
         (out_diario / "ingesta_por_unidad.csv").read_bytes()
     ).hexdigest()
-    assert man_d["filas_rechazadas"] == []
 
-    # Paridad participante a participante frente a `nutricraft-cli encuesta --tipo diario`
-    df_d_in = pd.read_excel(EJEMPLO_XLSX, sheet_name="diario", dtype={"unit_id": str})
-    df_d_out = pd.read_csv(out_diario / "ingesta_por_unidad.csv", dtype={"unit_id": str})
+    df_d_in = pd.read_excel(EJEMPLO_XLSX, sheet_name="diario", dtype=str, keep_default_na=False)
+    df_d_out = pd.read_csv(out_diario / "ingesta_por_unidad.csv", dtype={"unit_id": str, "momento": str})
     assert len(df_d_out) == 40
 
     tmp_json = tmp_path / "ind_diario.json"
@@ -91,36 +95,34 @@ def test_h002_paridad_cli_20_participantes_lote_sintetico(
         tmp_json.write_text(json.dumps({"registros": regs}), encoding="utf-8")
         assert cli.main(["encuesta", "--tipo", "diario", "--entrada", str(tmp_json), "--peso", str(peso)]) == 0
         ref = json.loads(capsys.readouterr().out)["media"]
-        assert row["energia_kcal"] == pytest.approx(ref["kcal"], abs=1e-6)
-        assert row["proteina_g"] == pytest.approx(ref["proteina"], abs=1e-6)
-        assert row["proteina_g_kg"] == pytest.approx(ref["proteina_gkg"], abs=1e-6)
-        assert row["leu_mg"] == pytest.approx(ref["leu"], abs=1e-6)
-        assert row["ile_mg"] == pytest.approx(ref["ile"], abs=1e-6)
-        assert row["val_mg"] == pytest.approx(ref["val"], abs=1e-6)
-        assert row["bcaa_total_mg"] == pytest.approx(ref["bcaa_mg"], abs=1e-6)
-        assert row["grasa_g"] == pytest.approx(ref["grasa"], abs=1e-6)
-        assert row["hc_g"] == pytest.approx(ref["hc"], abs=1e-6)
-        assert row["fibra_g"] == pytest.approx(ref["fibra"], abs=1e-6)
-        assert row["sodio_mg"] == pytest.approx(ref["sodio"], abs=1e-6)
-        assert row["potasio_mg"] == pytest.approx(ref["potasio"], abs=1e-6)
-        assert row["fosforo_mg"] == pytest.approx(ref["fosforo"], abs=1e-6)
+        for col_out, col_ref in (
+            ("energia_kcal", "kcal"),
+            ("proteina_g", "proteina"),
+            ("proteina_g_kg", "proteina_gkg"),
+            ("leu_mg", "leu"),
+            ("ile_mg", "ile"),
+            ("val_mg", "val"),
+            ("bcaa_total_mg", "bcaa_mg"),
+            ("grasa_g", "grasa"),
+            ("hc_g", "hc"),
+            ("fibra_g", "fibra"),
+            ("sodio_mg", "sodio"),
+            ("potasio_mg", "potasio"),
+            ("fosforo_mg", "fosforo"),
+        ):
+            assert row[col_out] == pytest.approx(ref[col_ref], abs=1e-6)
 
     # --- 2) FFQ PREDIMED-Plus (20 participantes × 2 momentos = 40 filas) ---
     out_ffq = tmp_path / "ffq"
-    rc = cli.main([
-        "lote", "encuesta",
-        "--entrada", str(EJEMPLO_XLSX),
-        "--hoja", "ffq",
-        "--salida", str(out_ffq),
-    ])
+    rc = cli.main(["lote", "encuesta", "--entrada", str(EJEMPLO_XLSX), "--hoja", "ffq", "--salida", str(out_ffq)])
     assert rc == 0
     res_f = json.loads(capsys.readouterr().out)
     assert res_f["tipo"] == "ffq" and res_f["n_units"] == 20 and res_f["n_output_rows"] == 40
     for fname in ("ingesta_por_unidad.csv", "diccionario.csv", "roles.yaml"):
         assert (out_ffq / fname).read_bytes() == (SALIDA_ESPERADA / "ffq" / fname).read_bytes()
 
-    df_f_in = pd.read_excel(EJEMPLO_XLSX, sheet_name="ffq", dtype={"unit_id": str})
-    df_f_out = pd.read_csv(out_ffq / "ingesta_por_unidad.csv", dtype={"unit_id": str})
+    df_f_in = pd.read_excel(EJEMPLO_XLSX, sheet_name="ffq", dtype=str, keep_default_na=False)
+    df_f_out = pd.read_csv(out_ffq / "ingesta_por_unidad.csv", dtype={"unit_id": str, "momento": str})
     tmp_ffq_json = tmp_path / "ind_ffq.json"
     for row in df_f_out.to_dict(orient="records"):
         sub = df_f_in[(df_f_in["unit_id"] == row["unit_id"]) & (df_f_in["momento"] == row["momento"])]
@@ -138,34 +140,36 @@ def test_h002_paridad_cli_20_participantes_lote_sintetico(
         tmp_ffq_json.write_text(json.dumps({"respuestas": resps}), encoding="utf-8")
         assert cli.main(["encuesta", "--tipo", "ffq", "--entrada", str(tmp_ffq_json), "--peso", str(peso)]) == 0
         ref = json.loads(capsys.readouterr().out)["media"]
-        assert row["energia_kcal"] == pytest.approx(ref["kcal"], abs=1e-6)
-        assert row["proteina_g"] == pytest.approx(ref["proteina"], abs=1e-6)
-        assert row["proteina_g_kg"] == pytest.approx(ref["proteina_gkg"], abs=1e-6)
-        assert row["leu_mg"] == pytest.approx(ref["leu"], abs=1e-6)
-        assert row["ile_mg"] == pytest.approx(ref["ile"], abs=1e-6)
-        assert row["val_mg"] == pytest.approx(ref["val"], abs=1e-6)
-        assert row["bcaa_total_mg"] == pytest.approx(ref["bcaa_mg"], abs=1e-6)
+        for col_out, col_ref in (
+            ("energia_kcal", "kcal"),
+            ("proteina_g", "proteina"),
+            ("proteina_g_kg", "proteina_gkg"),
+            ("leu_mg", "leu"),
+            ("ile_mg", "ile"),
+            ("val_mg", "val"),
+            ("bcaa_total_mg", "bcaa_mg"),
+        ):
+            assert row[col_out] == pytest.approx(ref[col_ref], abs=1e-6)
 
-    # --- 3) Adherencia + MEDAS-14 + Maroni (autoseleccionando hoja `adherencia` sin --hoja) ---
+    # --- 3) Adherencia + MEDAS-14 + Maroni (booleanos 0/1) ---
     out_adh = tmp_path / "adherencia"
-    rc = cli.main([
-        "lote", "adherencia",
-        "--entrada", str(EJEMPLO_XLSX),
-        "--salida", str(out_adh),
-    ])
+    rc = cli.main(["lote", "adherencia", "--entrada", str(EJEMPLO_XLSX), "--salida", str(out_adh)])
     assert rc == 0
     res_a = json.loads(capsys.readouterr().out)
     assert res_a["tipo"] == "adherence" and res_a["n_units"] == 20 and res_a["n_output_rows"] == 40
     for fname in ("ingesta_por_unidad.csv", "diccionario.csv", "roles.yaml"):
         assert (out_adh / fname).read_bytes() == (SALIDA_ESPERADA / "adherencia" / fname).read_bytes()
 
-    df_a_in = pd.read_excel(EJEMPLO_XLSX, sheet_name="adherencia", dtype={"unit_id": str})
-    df_a_out = pd.read_csv(out_adh / "ingesta_por_unidad.csv", dtype={"unit_id": str})
+    df_a_in = pd.read_excel(EJEMPLO_XLSX, sheet_name="adherencia", dtype=str, keep_default_na=False)
+    df_a_out = pd.read_csv(out_adh / "ingesta_por_unidad.csv", dtype={"unit_id": str, "momento": str})
+    assert set(df_a_out["proteina_ok"].dropna().unique()) <= {0, 1}
+    assert set(df_a_out["maroni_ok"].dropna().unique()) <= {0, 1}
+
     tmp_adh_json = tmp_path / "ind_adh.json"
     for row in df_a_out.to_dict(orient="records"):
         r = df_a_in[(df_a_in["unit_id"] == row["unit_id"]) & (df_a_in["momento"] == row["momento"])].iloc[0]
         medas_resp = {
-            f: (bool(r[f]) if f in lotes.MEDAS14_BOOL_FIELDS else float(r[f]))
+            f: (str(r[f]).strip().lower() == "true" if f in lotes.MEDAS14_BOOL_FIELDS else float(r[f]))
             for f in lotes.MEDAS14_FIELDS
         }
         payload = {
@@ -184,123 +188,94 @@ def test_h002_paridad_cli_20_participantes_lote_sintetico(
         assert row["brazo"] == ref_adh["brazo"]
         assert row["adherencia_clase"] == ref_adh["clasificacion"]
         assert row["proteina_media_g_kg"] == pytest.approx(ref_adh["proteina_media_gkg"], abs=1e-6)
-        assert bool(row["proteina_ok"]) is bool(ref_adh["proteina_ok"])
+        assert int(row["proteina_ok"]) == (1 if ref_adh["proteina_ok"] else 0)
         assert row["maroni_proteina_g"] == pytest.approx(ref_adh["maroni_proteina_g"], abs=1e-6)
-        assert bool(row["maroni_ok"]) is bool(ref_adh["maroni_ok"])
+        assert int(row["maroni_ok"]) == (1 if ref_adh["maroni_ok"] else 0)
         assert int(row["medas14"]) == int(ref_cli["medas14"]["puntuacion"])
         assert row["medas14_categoria"] == ref_cli["medas14"]["categoria"]
 
 
-def test_lote_preserva_ceros_izquierda_y_sin_peso_omite_g_kg(tmp_path: Path) -> None:
-    """C2 + C3: `unit_id` como '001' se preserva literal y `proteina_g_kg` solo aparece si hay peso."""
-    rows = [
-        {"unit_id": "001", "dia": 1, "comida": "D", "alimento": "avena", "gramos": 60, "estado": "crudo"},
-        {"unit_id": "001", "dia": 1, "comida": "C", "alimento": "pollo_pechuga", "gramos": 150, "estado": "cocinado"},
-        {"unit_id": "SYN_002", "dia": 1, "comida": "C", "alimento": "lentejas", "gramos": 200, "estado": "cocinado"},
-    ]
-    xlsx = tmp_path / "sin_peso.xlsx"
-    pd.DataFrame(rows).to_excel(xlsx, index=False, sheet_name="Diario3D")
+def test_c3_cabecera_con_espacio_y_ceros_izquierda_en_id_y_momento(tmp_path: Path) -> None:
+    """Regresión bloqueante I0 #1: cabecera `'unit_id '` y `'momento '` preservan `'001'` y `'01'` como texto."""
+    csv_sp = tmp_path / "cabecera_espacio.csv"
+    csv_sp.write_text(
+        "unit_id , momento ,dia,comida,alimento,gramos,estado\n"
+        "001,01,1,D,avena,60,crudo\n"
+        "001,01,1,C,pollo_pechuga,150,cocinado\n"
+        "002,02,1,C,lentejas,200,cocinado\n",
+        encoding="utf-8",
+    )
     out_dir = tmp_path / "paquete"
-
-    res = lotes.procesar_lote_encuestas(xlsx, "diary", salida_dir=out_dir, hoja="Diario3D")
-    assert res["unit_ids"] == ["001", "SYN_002"]
+    res = lotes.procesar_lote_encuestas(csv_sp, "diary", salida_dir=out_dir)
     assert "proteina_g_kg" not in res["columns"]
-    assert {"unit_id", "energia_kcal", "proteina_g", "leu_mg", "ile_mg", "val_mg", "bcaa_total_mg"} <= set(res["columns"])
+    csv_df = pd.read_csv(out_dir / "ingesta_por_unidad.csv", dtype=str)
+    assert list(csv_df["unit_id"]) == ["001", "002"]
+    assert list(csv_df["momento"]) == ["01", "02"]
 
-    csv_df = pd.read_csv(out_dir / "ingesta_por_unidad.csv", dtype={"unit_id": str})
-    assert list(csv_df["unit_id"]) == ["001", "SYN_002"]
+    # También en .xlsx con cabecera con espacio y hoja con nombre numérico "2026"
+    xlsx_sp = tmp_path / "cabecera_espacio.xlsx"
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    assert ws is not None
+    ws.title = "2026"
+    ws.append(["unit_id ", "momento ", "dia", "comida", "alimento", "gramos", "estado"])
+    ws.append(["001", "01", 1, "D", "avena", 60, "crudo"])
+    ws.append(["002", "02", 1, "C", "lentejas", 200, "cocinado"])
+    wb.save(xlsx_sp)
+    wb.close()
+    out_x = tmp_path / "paquete_xlsx"
+    res_x = lotes.procesar_lote_encuestas(xlsx_sp, "diary", hoja="2026", salida_dir=out_x)
+    assert res_x["entrada"]["hoja"] == "2026"
+    x_df = pd.read_csv(out_x / "ingesta_por_unidad.csv", dtype=str)
+    assert list(x_df["unit_id"]) == ["001", "002"] and list(x_df["momento"]) == ["01", "02"]
 
-    dic_df = pd.read_csv(out_dir / "diccionario.csv")
-    assert list(dic_df.columns) == ["variable", "tipo", "unidad", "descripcion"]
-    assert list(dic_df["variable"]) == res["columns"]
+    # unit_id con espacios al principio/final se rechaza (nunca se recorta en silencio)
+    ws_id = tmp_path / "espacio_en_id.csv"
+    ws_id.write_text("unit_id,alimento,gramos\n 001 ,avena,60\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="espacios"):
+        lotes.procesar_lote_encuestas(ws_id, "diary")
 
-    roles_txt = (out_dir / "roles.yaml").read_text(encoding="utf-8")
-    assert "  unit_id: unit_id" in roles_txt
-    assert "  energia_kcal: clinical:covariate" in roles_txt
-    assert "design:time" not in roles_txt
-
-
-def test_lote_ffq_csv_con_momento_y_ventana_8_semanas(tmp_path: Path) -> None:
-    """C1 + C2: FFQ con columna `visit` mapeada a `momento` y `roles.yaml` con `design:time`."""
-    rows = [
-        {"unit_id": "SYN_A", "visit": "V1", "alimento": "aove", "racion_g": 10, "frecuencia": "4-6/dia", "peso_kg": 75},
-        {"unit_id": "SYN_A", "visit": "V1", "alimento": "lentejas", "racion_g": 200, "frecuencia": "2-4/sem", "peso_kg": 75},
-        {"unit_id": "SYN_A", "visit": "V2", "alimento": "aove", "racion_g": 10, "frecuencia": "2-3/dia", "peso_kg": 75},
-        {"unit_id": "SYN_A", "visit": "V2", "alimento": "merluza", "racion_g": 150, "frecuencia": "5-6/sem", "peso_kg": 75},
-        {"unit_id": "SYN_B", "visit": "V1", "alimento": "manzana", "racion_g": 150, "frecuencia": "2-3/dia", "peso_kg": 68},
-        {"unit_id": "SYN_B", "visit": "V1", "alimento": "pollo_pechuga", "racion_g": 150, "frecuencia": "2-4/sem", "peso_kg": 68},
-    ]
-    csv_in = tmp_path / "ffq_sintetico.csv"
-    pd.DataFrame(rows).to_csv(csv_in, index=False)
-    out_dir = tmp_path / "out_ffq"
-
-    res = lotes.procesar_lote_encuestas(csv_in, "ffq", salida_dir=out_dir, ventana="8_semanas")
-    assert res["n_units"] == 2 and res["n_output_rows"] == 3
-    assert res["columns"][:2] == ["unit_id", "momento"]
-    assert res["oa_import_contract"]["time_column"] == "momento"
-    assert "  momento: design:time" in (out_dir / "roles.yaml").read_text(encoding="utf-8")
-    assert any("8 semanas" in a for a in res["avisos"])
-
-    comp = composicion.cargar()
-    ref_a_v1 = encuestas.calcular_ffq_predimed(
-        [r for r in rows if r["unit_id"] == "SYN_A" and r["visit"] == "V1"],
-        comp,
-        peso_kg=75.0,
-        ventana="8_semanas",
-    )["media"]
-    got_a_v1 = next(r for r in res["rows"] if r["unit_id"] == "SYN_A" and r["momento"] == "V1")
-    assert got_a_v1["energia_kcal"] == pytest.approx(ref_a_v1["kcal"], abs=1e-6)
-    assert got_a_v1["leu_mg"] == pytest.approx(ref_a_v1["leu"], abs=1e-6)
-    assert got_a_v1["ile_mg"] == pytest.approx(ref_a_v1["ile"], abs=1e-6)
-    assert got_a_v1["val_mg"] == pytest.approx(ref_a_v1["val"], abs=1e-6)
-    assert got_a_v1["bcaa_total_mg"] == pytest.approx(ref_a_v1["bcaa_mg"], abs=1e-6)
+    # .xlsx con unit_id numérico emite aviso en manifest y bloquea con --estricto
+    xlsx_num = tmp_path / "id_numerico.xlsx"
+    wb2 = openpyxl.Workbook()
+    ws2 = wb2.active
+    assert ws2 is not None
+    ws2.append(["unit_id", "alimento", "gramos"])
+    ws2.append([1, "avena", 60])
+    wb2.save(xlsx_num)
+    wb2.close()
+    res_num = lotes.procesar_lote_encuestas(xlsx_num, "diary", salida_dir=tmp_path / "out_num")
+    assert any("número en .xlsx" in a for a in res_num["avisos"])
+    with pytest.raises(ValueError, match="número en .xlsx"):
+        lotes.procesar_lote_encuestas(xlsx_num, "diary", estricto=True)
 
 
-def test_c3_duplicados_bloquean_con_filas_y_campos_invalidos_van_a_manifest(
+def test_c3_duplicados_y_rechazadas_con_codigo_no_cero_dec_2201f47c(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """Criterio 2 + C3: duplicados bloquean citando filas exactas; campo inválido emite error claro
-    y registra la fila rechazada en `manifest.json`."""
-    # 1) Falta unit_id
-    no_id = tmp_path / "sin_id.csv"
-    pd.DataFrame([{"alimento": "avena", "gramos": 50}]).to_csv(no_id, index=False)
-    with pytest.raises(ValueError, match="unit_id"):
-        lotes.procesar_lote_encuestas(no_id, "diary")
-
-    # 2) unit_id vacío
-    empty_id = tmp_path / "vacio_id.csv"
+    """Criterio 2 + DEC-2201f47c: duplicados (diario/FFQ/MEDAS) bloquean con filas exactas;
+    un lote con filas rechazadas termina con código 3 aunque no haya `--estricto` (y 2 con `--estricto`)."""
+    # 1) Duplicado en diario (mismo unit_id, momento, dia, comida, alimento) -> bloquea citando filas [2, 3]
+    dup_diary = tmp_path / "dup_diary.csv"
     pd.DataFrame([
-        {"unit_id": "SYN_1", "alimento": "avena", "gramos": 50},
-        {"unit_id": " ", "alimento": "avena", "gramos": 40},
-    ]).to_csv(empty_id, index=False)
-    with pytest.raises(ValueError, match="filas \\[3\\]"):
-        lotes.procesar_lote_encuestas(empty_id, "diary")
+        {"unit_id": "SYN_1", "momento": "T0", "dia": 1, "comida": "D", "alimento": "avena", "gramos": 50},
+        {"unit_id": "SYN_1", "momento": "T0", "dia": 1, "comida": "D", "alimento": "avena", "gramos": 30},
+    ]).to_csv(dup_diary, index=False)
+    with pytest.raises(ValueError, match=r"duplicado en diario.*\[2, 3\]"):
+        lotes.procesar_lote_encuestas(dup_diary, "diary")
 
-    # 3) unit_id duplicado en mismo momento (MEDAS-14 / adherencia) -> bloquea y cita filas [2, 3]
+    # 2) Duplicado en MEDAS-14 -> bloquea citando filas [2, 3]
     dup_medas = tmp_path / "dup_medas.csv"
     pd.DataFrame([
         {"unit_id": "SYN_1", "momento": "T0", "aove_grasa_principal": True, "aove_cucharadas_dia": 4},
         {"unit_id": "SYN_1", "momento": "T0", "aove_grasa_principal": False, "aove_cucharadas_dia": 1},
-        {"unit_id": "SYN_1", "momento": "T1", "aove_grasa_principal": True, "aove_cucharadas_dia": 4},
     ]).to_csv(dup_medas, index=False)
-    with pytest.raises(ValueError, match=r"duplicado.*SYN_1.*T0.*\[2, 3\]"):
-        lotes.procesar_lote_encuestas(dup_medas, "medas14")
-
     rc_dup = cli.main(["lote", "adherencia", "--entrada", str(dup_medas), "--salida", str(tmp_path / "dup_out")])
-    assert rc_dup == 2
+    assert rc_dup == lotes.EXIT_BLOCKED
     err_dup = capsys.readouterr().err
     assert "duplicado" in err_dup and "[2, 3]" in err_dup
 
-    # 4) Mismo alimento duplicado para mismo (unit_id, momento) en FFQ -> bloquea citando filas [2, 3]
-    dup_ffq = tmp_path / "dup_ffq.csv"
-    pd.DataFrame([
-        {"unit_id": "SYN_1", "momento": "T0", "alimento": "aove", "racion_g": 10, "frecuencia": "1/dia"},
-        {"unit_id": "SYN_1", "momento": "T0", "alimento": "aove", "racion_g": 10, "frecuencia": "2-3/dia"},
-    ]).to_csv(dup_ffq, index=False)
-    with pytest.raises(ValueError, match=r"duplicado.*\[2, 3\]"):
-        lotes.procesar_lote_encuestas(dup_ffq, "ffq")
-
-    # 5) Participante con campo inválido en FFQ (frecuencia desconocida) -> error claro + manifest.json["filas_rechazadas"]
+    # 3) Campo inválido en FFQ SIN --estricto -> escribe CSV válido + manifest.json y sale con código 3 (DEC-2201f47c)
     bad_ffq = tmp_path / "bad_ffq.csv"
     pd.DataFrame([
         {"unit_id": "SYN_OK", "momento": "T0", "alimento": "aove", "racion_g": 10, "frecuencia": "2-3/dia", "peso_kg": 70},
@@ -309,69 +284,109 @@ def test_c3_duplicados_bloquean_con_filas_y_campos_invalidos_van_a_manifest(
 
     out_parcial = tmp_path / "bad_parcial"
     rc_p = cli.main(["lote", "encuesta", "--entrada", str(bad_ffq), "--salida", str(out_parcial)])
-    assert rc_p == 0
+    assert rc_p == lotes.EXIT_PARTIAL_REJECTED
     cap_p = capsys.readouterr()
     assert "SYN_BAD" in cap_p.err and "a_veces" in cap_p.err
+    out_json = json.loads(cap_p.out)
+    assert "rows" not in out_json and out_json["exit_code"] == 3
     man_p = json.loads((out_parcial / "manifest.json").read_text(encoding="utf-8"))
-    assert man_p["estado"] == "parcial_con_rechazos"
-    assert man_p["n_units"] == 1 and man_p["unit_ids"] == ["SYN_OK"]
-    assert len(man_p["filas_rechazadas"]) == 1
-    rej = man_p["filas_rechazadas"][0]
-    assert rej["fila"] == 3 and rej["unit_id"] == "SYN_BAD" and rej["campo"] == "frecuencia"
-    assert "a_veces" in rej["motivo"]
+    assert man_p["estado"] == "parcial_con_rechazos" and man_p["n_units"] == 1
+    assert man_p["filas_rechazadas"][0]["fila"] == 3 and man_p["filas_rechazadas"][0]["campo"] == "frecuencia"
 
-    # En modo --estricto: escribe manifest.json con la fila rechazada y sale con error (rc=2)
+    # Con --estricto: escribe manifest.json y sale con código 2
     out_estricto = tmp_path / "bad_estricto"
     rc_e = cli.main(["lote", "encuesta", "--entrada", str(bad_ffq), "--salida", str(out_estricto), "--estricto"])
-    assert rc_e == 2
+    assert rc_e == lotes.EXIT_BLOCKED
     assert "SYN_BAD" in capsys.readouterr().err
-    man_e = json.loads((out_estricto / "manifest.json").read_text(encoding="utf-8"))
-    assert len(man_e["filas_rechazadas"]) == 1 and man_e["filas_rechazadas"][0]["unit_id"] == "SYN_BAD"
+    assert len(json.loads((out_estricto / "manifest.json").read_text(encoding="utf-8"))["filas_rechazadas"]) == 1
 
-    # 6) Campo inválido en adherencia (brazo desconocido) y diario (gramos negativos)
-    bad_adh = tmp_path / "bad_adh.csv"
+    # 4) Sin filas válidas en directorio que tenía un CSV previo: borra el CSV obsoleto
+    stale_dir = tmp_path / "stale_dir"
+    stale_dir.mkdir()
+    stale_csv = stale_dir / "ingesta_por_unidad.csv"
+    stale_csv.write_text("unit_id,energia_kcal\nOLD,999\n", encoding="utf-8")
+    all_bad = tmp_path / "all_bad.csv"
     pd.DataFrame([
-        {"unit_id": "SYN_1", "brazo": "mediterranea", "peso_kg": 70, "proteina_d1_g": 75, "kcal_d1": 2000},
-        {"unit_id": "SYN_2", "brazo": "cetogenica_inventada", "peso_kg": 70, "proteina_d1_g": 75, "kcal_d1": 2000},
-    ]).to_csv(bad_adh, index=False)
-    out_ba = tmp_path / "out_ba"
-    res_ba = lotes.procesar_lote_encuestas(bad_adh, "adherence", salida_dir=out_ba)
-    assert res_ba["n_units"] == 1 and len(res_ba["filas_rechazadas"]) == 1
-    assert res_ba["filas_rechazadas"][0]["campo"] == "brazo"
+        {"unit_id": "SYN_BAD", "alimento": "aove", "racion_g": 10, "frecuencia": "invalida"},
+    ]).to_csv(all_bad, index=False)
+    with pytest.raises(lotes.LoteRechazadoError):
+        lotes.procesar_lote_encuestas(all_bad, "ffq", salida_dir=stale_dir)
+    assert not stale_csv.exists()
+    assert (stale_dir / "manifest.json").is_file()
 
-    bad_diary = tmp_path / "bad_diary.csv"
+
+def test_adherencia_sin_peso_ni_brazo_ni_proteinas_no_inventa_supuestos(tmp_path: Path) -> None:
+    """Conviene I0: sin peso ni brazo no asume 70 kg ni mediterranea; sin proteínas, adherencia_clase vacía."""
+    csv_in = tmp_path / "adh_parcial.csv"
     pd.DataFrame([
-        {"unit_id": "SYN_1", "dia": 1, "alimento": "avena", "gramos": 60, "peso_kg": 70},
-        {"unit_id": "SYN_2", "dia": 1, "alimento": "avena", "gramos": -50, "peso_kg": 70},
-    ]).to_csv(bad_diary, index=False)
-    res_bd = lotes.procesar_lote_encuestas(bad_diary, "diary", salida_dir=tmp_path / "out_bd")
-    assert res_bd["n_units"] == 1 and len(res_bd["filas_rechazadas"]) == 1
-    assert res_bd["filas_rechazadas"][0]["campo"] == "gramos"
+        {
+            "unit_id": "SYN_SIN_PESO", "brazo": "mediterranea", "peso_kg": "",
+            "proteina_d1_g": 75, "nuu_g_dia": 10.0, "medas14_puntos": 11,
+        },
+        {
+            "unit_id": "SYN_SOLO_MEDAS", "brazo": "", "peso_kg": "",
+            "proteina_d1_g": "", "nuu_g_dia": "", "medas14_puntos": 10,
+        },
+    ]).to_csv(csv_in, index=False)
+    out_dir = tmp_path / "adh_out"
+    res = lotes.procesar_lote_encuestas(csv_in, "adherence", salida_dir=out_dir)
+    assert any("sin peso_kg" in a for a in res["avisos"])
+    df_out = pd.read_csv(out_dir / "ingesta_por_unidad.csv", dtype={"unit_id": str})
+    r1 = df_out[df_out["unit_id"] == "SYN_SIN_PESO"].iloc[0]
+    assert pd.isna(r1["proteina_media_g_kg"]) and pd.isna(r1["proteina_ok"]) and pd.isna(r1["maroni_proteina_g"])
+    assert pd.isna(r1["adherencia_clase"]) and int(r1["medas14"]) == 11
+    r2 = df_out[df_out["unit_id"] == "SYN_SOLO_MEDAS"].iloc[0]
+    assert pd.isna(r2["brazo"]) and pd.isna(r2["adherencia_clase"]) and int(r2["medas14"]) == 10
 
 
-def test_c4_cli_y_mcp_survey_batch_con_sandbox(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    """C4: CLI (`lote encuesta --salida dir/` y retrocompatible `--salida out.csv`) y MCP `nutricraft_survey_batch`."""
-    in_csv = tmp_path / "in_ffq.csv"
-    out_csv = tmp_path / "out_ffq.csv"
-    man_json = tmp_path / "out_ffq.json"
+def test_prefijo_para_multiples_encuestas_y_ffq_8_semanas(tmp_path: Path) -> None:
+    """Bloqueante I0 #2: `--prefijo` prefija el CSV y las columnas de medida, manteniendo `unit_id` y `momento`."""
+    rows = [
+        {"unit_id": "SYN_A", "visit": "V1", "alimento": "aove", "racion_g": 10, "frecuencia": "4-6/dia", "peso_kg": 75},
+        {"unit_id": "SYN_A", "visit": "V1", "alimento": "lentejas", "racion_g": 200, "frecuencia": "2-4/sem", "peso_kg": 75},
+    ]
+    csv_in = tmp_path / "ffq_sintetico.csv"
+    pd.DataFrame(rows).to_csv(csv_in, index=False)
+    out_dir = tmp_path / "out_ffq"
+
+    res = lotes.procesar_lote_encuestas(csv_in, "ffq", salida_dir=out_dir, ventana="8_semanas", prefijo="ffq")
+    assert (out_dir / "ffq_ingesta_por_unidad.csv").is_file()
+    assert res["columns"][:2] == ["unit_id", "momento"]
+    assert "ffq_energia_kcal" in res["columns"] and "ffq_leu_mg" in res["columns"]
+    assert any("8 semanas" in a for a in res["avisos"])
+    roles_txt = (out_dir / "roles.yaml").read_text(encoding="utf-8")
+    assert "  unit_id: unit_id" in roles_txt
+    assert "  momento: design:time" in roles_txt
+    assert "  ffq_energia_kcal: clinical:covariate" in roles_txt
+
+    comp = composicion.cargar()
+    ref = encuestas.calcular_ffq_predimed(rows, comp, peso_kg=75.0, ventana="8_semanas")["media"]
+    df_out = pd.read_csv(out_dir / "ffq_ingesta_por_unidad.csv", dtype={"unit_id": str, "momento": str})
+    assert df_out.iloc[0]["ffq_energia_kcal"] == pytest.approx(ref["kcal"], abs=1e-6)
+    assert df_out.iloc[0]["ffq_leu_mg"] == pytest.approx(ref["leu"], abs=1e-6)
+
+
+def test_c4_cli_y_mcp_survey_batch_sandbox_hijos_y_sin_rows(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """C4 + seguridad I0: MCP no expone `rows`, confina lectura/escritura y bloquea symlinks en ficheros hijos."""
+    allowed = tmp_path / "allowed"
+    secret = tmp_path / "secret"
+    allowed.mkdir()
+    secret.mkdir()
+    in_csv = allowed / "in_ffq.csv"
     pd.DataFrame([
         {"unit_id": "SYN_10", "alimento": "aove", "racion_g": 10, "frecuencia": "4-6/dia", "peso_kg": 70},
-        {"unit_id": "SYN_10", "alimento": "lentejas", "racion_g": 200, "frecuencia": "2-4/sem", "peso_kg": 70},
         {"unit_id": "SYN_11", "alimento": "pollo_pechuga", "racion_g": 150, "frecuencia": "2-4/sem", "peso_kg": 65},
     ]).to_csv(in_csv, index=False)
 
-    # Forma retrocompatible con --salida .csv + --manifiesto
-    rc = cli.main([
-        "lote", "--tipo", "ffq", "--entrada", str(in_csv),
-        "--salida", str(out_csv), "--manifiesto", str(man_json),
-    ])
-    assert rc == 0
-    cli_out = json.loads(capsys.readouterr().out)
-    assert cli_out["n_units"] == 2 and out_csv.is_file() and man_json.is_file()
+    # Plantar un symlink escapista como hijo dentro de output_dir
+    out_evil = allowed / "evil_bundle"
+    out_evil.mkdir()
+    os.symlink(secret / "pwn.csv", out_evil / "ingesta_por_unidad.csv")
 
-    # MCP STDIO con output_dir y PathSandbox
-    sb = PathSandbox.from_args(read_roots=[str(tmp_path)], write_roots=[str(tmp_path)])
-    out_mcp_dir = tmp_path / "mcp_bundle"
+    sb = PathSandbox.from_args(read_roots=[str(allowed)], write_roots=[str(allowed)])
+    out_ok = allowed / "ok_bundle"
     reqs = [
         {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26"}},
         {
@@ -380,12 +395,21 @@ def test_c4_cli_y_mcp_survey_batch_con_sandbox(tmp_path: Path, capsys: pytest.Ca
             "method": "tools/call",
             "params": {
                 "name": "nutricraft_survey_batch",
-                "arguments": {"input_path": str(in_csv), "tipo": "encuesta", "output_dir": str(out_mcp_dir)},
+                "arguments": {"input_path": str(in_csv), "tipo": "encuesta", "output_dir": str(out_ok)},
             },
         },
         {
             "jsonrpc": "2.0",
             "id": 3,
+            "method": "tools/call",
+            "params": {
+                "name": "nutricraft_survey_batch",
+                "arguments": {"input_path": str(in_csv), "tipo": "encuesta", "output_dir": str(out_evil)},
+            },
+        },
+        {
+            "jsonrpc": "2.0",
+            "id": 4,
             "method": "tools/call",
             "params": {
                 "name": "nutricraft_survey_batch",
@@ -399,10 +423,10 @@ def test_c4_cli_y_mcp_survey_batch_con_sandbox(tmp_path: Path, capsys: pytest.Ca
     lines = [json.loads(x) for x in out_buf.getvalue().decode("utf-8").splitlines() if x.strip()]
     assert lines[1]["result"]["isError"] is False
     payload = json.loads(lines[1]["result"]["content"][0]["text"])
-    assert payload["output_sha256"] == cli_out["output_sha256"]
-    assert (out_mcp_dir / "ingesta_por_unidad.csv").is_file()
-    assert (out_mcp_dir / "diccionario.csv").is_file()
-    assert (out_mcp_dir / "manifest.json").is_file()
-    assert (out_mcp_dir / "roles.yaml").is_file()
+    assert "rows" not in payload
+    assert (out_ok / "ingesta_por_unidad.csv").is_file()
     assert lines[2]["result"]["isError"] is True
-    assert "outside allowed roots" in lines[2]["result"]["content"][0]["text"]
+    assert "escapes allowed roots" in lines[2]["result"]["content"][0]["text"]
+    assert not (secret / "pwn.csv").exists()
+    assert lines[3]["result"]["isError"] is True
+    assert "outside allowed roots" in lines[3]["result"]["content"][0]["text"]

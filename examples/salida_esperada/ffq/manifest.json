@@ -2,7 +2,9 @@
   "schema": "nutricraft.survey_batch.v1",
   "nutricraft_version": "1.1.0",
   "tipo": "ffq",
+  "prefijo": null,
   "estado": "ok",
+  "exit_code": 0,
   "catalogo": "base",
   "capa_composicion": "fdc",
   "citas_composicion": {
@@ -16,12 +18,13 @@
     "id_column": "unit_id",
     "id_role": "unit_id",
     "time_column": "momento",
-    "roles_file": "examples/salida_esperada/ffq/roles.yaml"
+    "roles_file": "roles.yaml",
+    "csv_file": "ingesta_por_unidad.csv"
   },
   "entrada": {
     "file": "lote_sintetico.xlsx",
-    "path": "examples/lote_sintetico.xlsx",
-    "sha256": "4b5446937dd0c3c105dba4e471eb2523ce07fe1561e30deb983867ab530f86af",
+    "path": "../../lote_sintetico.xlsx",
+    "sha256": "546c4d0810494ce518aaed67ec8ceed418b94c11ec6ca96b04480e677d12eb6d",
     "hoja": "ffq",
     "columna_id": "unit_id",
     "columna_momento": "momento",
@@ -30,46 +33,24 @@
   "salidas": {
     "ingesta_por_unidad.csv": {
       "file": "ingesta_por_unidad.csv",
-      "path": "examples/salida_esperada/ffq/ingesta_por_unidad.csv",
+      "path": "ingesta_por_unidad.csv",
       "sha256": "558f22aef0d35522bbfea3d6007189dec3551ed522fd7eb751ef3033bf77b54c"
     },
     "diccionario.csv": {
       "file": "diccionario.csv",
-      "path": "examples/salida_esperada/ffq/diccionario.csv",
+      "path": "diccionario.csv",
       "sha256": "bff1399353f894717fe0763c11105537305f06b153c60ea142c330b17edac314"
     },
     "roles.yaml": {
       "file": "roles.yaml",
-      "path": "examples/salida_esperada/ffq/roles.yaml",
-      "sha256": "b259851d086bde47cbaadf6b97bedb2c0f883881d91b9103d110f423ca3632dc"
+      "path": "roles.yaml",
+      "sha256": "01466ba4d777d81e26ef40e6896d1ffcdb204437eebd74a8dece81583e365b9d"
     }
   },
   "n_input_rows": 480,
   "n_units": 20,
   "n_output_rows": 40,
   "n_filas_rechazadas": 0,
-  "unit_ids": [
-    "syn-U001",
-    "syn-U002",
-    "syn-U003",
-    "syn-U004",
-    "syn-U005",
-    "syn-U006",
-    "syn-U007",
-    "syn-U008",
-    "syn-U009",
-    "syn-U010",
-    "syn-U011",
-    "syn-U012",
-    "syn-U013",
-    "syn-U014",
-    "syn-U015",
-    "syn-U016",
-    "syn-U017",
-    "syn-U018",
-    "syn-U019",
-    "syn-U020"
-  ],
   "columns": [
     "unit_id",
     "momento",
@@ -116,15 +97,10 @@
     "potasio_mg": "mg/dia",
     "fosforo_mg": "mg/dia"
   },
-  "input_path": "examples/lote_sintetico.xlsx",
-  "input_sha256": "4b5446937dd0c3c105dba4e471eb2523ce07fe1561e30deb983867ab530f86af",
-  "output_dir": "examples/salida_esperada/ffq",
-  "output_path": "examples/salida_esperada/ffq/ingesta_por_unidad.csv",
+  "input_sha256": "546c4d0810494ce518aaed67ec8ceed418b94c11ec6ca96b04480e677d12eb6d",
   "output_sha256": "558f22aef0d35522bbfea3d6007189dec3551ed522fd7eb751ef3033bf77b54c",
-  "diccionario_path": "examples/salida_esperada/ffq/diccionario.csv",
   "diccionario_sha256": "bff1399353f894717fe0763c11105537305f06b153c60ea142c330b17edac314",
-  "roles_path": "examples/salida_esperada/ffq/roles.yaml",
-  "roles_sha256": "b259851d086bde47cbaadf6b97bedb2c0f883881d91b9103d110f423ca3632dc",
+  "roles_sha256": "01466ba4d777d81e26ef40e6896d1ffcdb204437eebd74a8dece81583e365b9d",
   "filas_rechazadas": [],
   "errores": [],
   "avisos": []

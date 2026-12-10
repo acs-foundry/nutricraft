@@ -4,8 +4,8 @@ momento,string,momento,Visita o momento temporal del estudio
 brazo,category,categoria,Brazo de intervencion dietetica asignado
 adherencia_clase,category,categoria,"Clasificacion combinada de adherencia (adherente, parcial, no_adherente)"
 proteina_media_g_kg,numeric,g/kg/dia,Proteina media diaria del registro por kg de peso corporal
-proteina_ok,boolean,booleano,Cumple criterio de dias minimos en rango proteico objetivo
+proteina_ok,binary,0/1,"Cumple criterio de dias minimos en rango proteico objetivo (1=si, 0=no)"
 maroni_proteina_g,numeric,g/dia,Ingesta proteica estimada por formula de Maroni desde NUU 24 h
-maroni_ok,boolean,booleano,Coherencia entre proteina estimada por Maroni y registro dietetico
+maroni_ok,binary,0/1,"Coherencia entre proteina estimada por Maroni y registro dietetico (1=si, 0=no)"
 medas14,integer,puntos (0-14),Puntuacion MEDAS-14 de adherencia a dieta mediterranea (0-14)
 medas14_categoria,category,categoria,"Categoria MEDAS-14 (adherente >=9, parcial 7-8, no_adherente <7)"

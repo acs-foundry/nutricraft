@@ -10,13 +10,56 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import datetime as dt
+import io
 import os
 import random
+import zipfile
 from pathlib import Path
 
+import openpyxl
 import pandas as pd
 
 from nutricraft import lotes
+
+_FIXED_DT = dt.datetime(2026, 12, 10, 0, 0, 0)
+_FIXED_ZIP_TIME = (2026, 12, 10, 0, 0, 0)
+
+
+def _write_deterministic_xlsx(xlsx_path: Path, sheets: list[tuple[str, pd.DataFrame]]) -> None:
+    buf = io.BytesIO()
+    with pd.ExcelWriter(buf, engine="openpyxl") as xw:
+        for name, df in sheets:
+            df.to_excel(xw, index=False, sheet_name=name)
+    buf.seek(0)
+    wb = openpyxl.load_workbook(buf)
+    wb.properties.creator = "NutriCraft"
+    wb.properties.lastModifiedBy = "NutriCraft"
+    wb.properties.created = _FIXED_DT
+    wb.properties.modified = _FIXED_DT
+    wb_buf = io.BytesIO()
+    wb.save(wb_buf)
+    wb.close()
+    wb_buf.seek(0)
+    out_buf = io.BytesIO()
+    with zipfile.ZipFile(wb_buf, "r") as zin, zipfile.ZipFile(out_buf, "w", compression=zipfile.ZIP_DEFLATED) as zout:
+        for info in sorted(zin.infolist(), key=lambda item: item.filename):
+            data = zin.read(info.filename)
+            if info.filename == "docProps/core.xml":
+                data = (
+                    b'<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
+                    b'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" '
+                    b'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+                    b'<dc:creator>NutriCraft</dc:creator>'
+                    b'<dcterms:created xsi:type="dcterms:W3CDTF">2026-12-10T00:00:00Z</dcterms:created>'
+                    b'<dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-10T00:00:00Z</dcterms:modified>'
+                    b'<cp:lastModifiedBy>NutriCraft</cp:lastModifiedBy></cp:coreProperties>'
+                )
+            new_info = zipfile.ZipInfo(filename=info.filename, date_time=_FIXED_ZIP_TIME)
+            new_info.compress_type = zipfile.ZIP_DEFLATED
+            new_info.external_attr = 0o644 << 16
+            zout.writestr(new_info, data)
+    xlsx_path.write_bytes(out_buf.getvalue())
 
 
 def _build_synthetic_sheets() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
@@ -177,10 +220,7 @@ def generar_ejemplos(base_dir: Path) -> None:
     xlsx_path = ex_dir / "lote_sintetico.xlsx"
 
     df_diary, df_ffq, df_adh = _build_synthetic_sheets()
-    with pd.ExcelWriter(xlsx_path, engine="openpyxl") as xw:
-        df_diary.to_excel(xw, index=False, sheet_name="diario")
-        df_ffq.to_excel(xw, index=False, sheet_name="ffq")
-        df_adh.to_excel(xw, index=False, sheet_name="adherencia")
+    _write_deterministic_xlsx(xlsx_path, [("diario", df_diary), ("ffq", df_ffq), ("adherencia", df_adh)])
 
     os.chdir(base_dir)
     try:

@@ -1,4 +1,4 @@
-# Roles para `oa import <proyecto> ingesta_por_unidad.csv --capa <capa> --formato mixed --roles roles.yaml`
+# Roles para `oa import <proyecto> ingesta_por_unidad.csv --capa clinica --formato mixed --roles roles.yaml`
 columns:
   unit_id: unit_id
   momento: design:time

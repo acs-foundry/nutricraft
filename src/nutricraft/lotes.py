@@ -5,19 +5,20 @@ Reutiliza directamente las funciones clínicas validadas de `encuestas.py` (`cal
 Excel (`.xlsx`) o CSV/TSV de múltiples participantes y momentos, generando un paquete reproducible
 importable por `oa import --formato mixed --roles roles.yaml`:
 
-- `ingesta_por_unidad.csv` (con `unit_id`, `momento` opcional y columnas con unidades explícitas)
+- `[<prefijo>_]ingesta_por_unidad.csv` (`unit_id`, `momento` opcional y columnas con unidades explícitas)
 - `diccionario.csv` (`variable,tipo,unidad,descripcion`)
 - `manifest.json` (versión de NutriCraft, catálogo y capa de composición, SHA-256 de entrada y salidas,
-  `filas_rechazadas` con motivo)
-- `roles.yaml` (listo para `oa import ... --roles roles.yaml`)
+  rutas relativas al manifiesto y `filas_rechazadas` con motivo)
+- `roles.yaml` (`unit_id: unit_id`, `momento: design:time`, resto `clinical:covariate`)
 
-Reglas de integridad (H-002 C2–C3):
-- Nunca inventa ni transforma `unit_id`: exige la columna, preserva la cadena literal (p. ej. `"001"`).
-- Un `unit_id` repetido en el mismo `momento` (en tablas por participante, o mismo alimento repetido
-  dentro del mismo `unit_id` + `momento` en FFQ) bloquea el lote indicando las filas exactas.
-- Un participante con un campo inválido (gramos/ración negativos o no numéricos, frecuencia FFQ no
-  reconocida, peso fuera de rango, brazo desconocido, MEDAS-14 inválido) se rechaza con motivo claro
-  y queda registrado en `manifest.json` (`filas_rechazadas`).
+Reglas de integridad (H-002 C2–C3 y DEC-2201f47c):
+- Toda columna se lee como texto (`dtype=str`, `keep_default_na=False`) antes de limpiar cabeceras,
+  preservando ceros a la izquierda en `unit_id` (p. ej. `"001"`) y `momento` (p. ej. `"01"`).
+- Nunca inventa ni recorta `unit_id`: rechaza columna ausente, valores vacíos o con espacios laterales.
+- Duplicados en mismo `(unit_id, momento)` (o mismo `(unit_id, momento, dia, comida, alimento)` en diario
+  y `(unit_id, momento, alimento)` en FFQ) bloquean el lote citando las filas exactas (1-based).
+- Un participante con un campo inválido se registra en `manifest.json["filas_rechazadas"]` con motivo
+  claro y el lote termina con código de salida distinto de 0 (`3` parcial, `2` bloqueo / `--estricto`).
 """
 from __future__ import annotations
 
@@ -26,14 +27,21 @@ import hashlib
 import io
 import json
 import math
+import os
+import re
 from pathlib import Path
 from typing import Any
 
+import openpyxl
 import pandas as pd
 
 from . import __version__, composicion, encuestas
 
 SCHEMA_VERSION = "nutricraft.survey_batch.v1"
+EXIT_OK = 0
+EXIT_BLOCKED = 2
+EXIT_PARTIAL_REJECTED = 3
+_PREFIX_RE = re.compile(r"^[a-z][a-z0-9_]{0,23}$")
 
 TIPOS_ALIAS: dict[str, str] = {
     "auto": "auto",
@@ -78,9 +86,9 @@ COLUMN_META: dict[str, tuple[str, str, str]] = {
     "brazo": ("category", "categoria", "Brazo de intervencion dietetica asignado"),
     "adherencia_clase": ("category", "categoria", "Clasificacion combinada de adherencia (adherente, parcial, no_adherente)"),
     "proteina_media_g_kg": ("numeric", "g/kg/dia", "Proteina media diaria del registro por kg de peso corporal"),
-    "proteina_ok": ("boolean", "booleano", "Cumple criterio de dias minimos en rango proteico objetivo"),
+    "proteina_ok": ("binary", "0/1", "Cumple criterio de dias minimos en rango proteico objetivo (1=si, 0=no)"),
     "maroni_proteina_g": ("numeric", "g/dia", "Ingesta proteica estimada por formula de Maroni desde NUU 24 h"),
-    "maroni_ok": ("boolean", "booleano", "Coherencia entre proteina estimada por Maroni y registro dietetico"),
+    "maroni_ok": ("binary", "0/1", "Coherencia entre proteina estimada por Maroni y registro dietetico (1=si, 0=no)"),
     "medas14": ("integer", "puntos (0-14)", "Puntuacion MEDAS-14 de adherencia a dieta mediterranea (0-14)"),
     "medas14_categoria": ("category", "categoria", "Categoria MEDAS-14 (adherente >=9, parcial 7-8, no_adherente <7)"),
 }
@@ -106,11 +114,12 @@ MEDAS14_FIELDS: tuple[str, ...] = (
 MEDAS14_BOOL_FIELDS = {"aove_grasa_principal", "prefiere_ave_sobre_roja"}
 _BOOL_TRUE = {"1", "1.0", "true", "t", "si", "sí", "s", "yes", "y", "verdadero"}
 _BOOL_FALSE = {"0", "0.0", "false", "f", "no", "n", "falso"}
+_MISSING_TOKENS = {"", "na", "n/a", "nan", "none", "null"}
 _FFQ_FREQ_MAP = {k.strip().lower(): k for k in encuestas.FRECUENCIAS_FFQ}
 
 
 class LoteRechazadoError(ValueError):
-    """Error cuando el lote contiene filas rechazadas en modo estricto o sin filas válidas."""
+    """Error cuando el lote queda bloqueado por filas rechazadas (--estricto o sin filas válidas)."""
 
     def __init__(
         self,
@@ -136,19 +145,10 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def _col_alias(df: pd.DataFrame, *cands: str) -> str | None:
-    lower_map = {c.lower(): c for c in df.columns}
-    for cand in cands:
-        if cand.lower() in lower_map:
-            return lower_map[cand.lower()]
-    return None
-
-
-def _portable_path(path: Path) -> str:
-    try:
-        return path.resolve().relative_to(Path.cwd().resolve()).as_posix()
-    except ValueError:
-        return str(path)
+def _rel_path(target: Path, base_dir: Path | None) -> str:
+    if base_dir is not None:
+        return Path(os.path.relpath(target.resolve(), base_dir.resolve())).as_posix()
+    return target.name
 
 
 def _format_rechazo(r: dict[str, Any]) -> str:
@@ -157,63 +157,82 @@ def _format_rechazo(r: dict[str, Any]) -> str:
     return f"Fila {r['fila']} (unit_id={r['unit_id']}{mom_txt}, campo={r['campo']}): {r['motivo']}"
 
 
+def _col_alias(df: pd.DataFrame, *cands: str) -> str | None:
+    lower_map = {c.lower(): c for c in df.columns}
+    for cand in cands:
+        if cand.lower() in lower_map:
+            return lower_map[cand.lower()]
+    return None
+
+
+def normalizar_prefijo(prefijo: str | None) -> str:
+    if not prefijo:
+        return ""
+    clean = str(prefijo).strip().lower().rstrip("_")
+    if not clean:
+        return ""
+    if not _PREFIX_RE.fullmatch(clean):
+        raise ValueError(
+            f"Prefijo inválido «{prefijo}»: usa 1–24 caracteres [a-z0-9_] empezando por letra."
+        )
+    return clean
+
+
 def normalizar_tipo(tipo: str, df: pd.DataFrame | None = None) -> str:
     key = str(tipo or "auto").strip().lower()
     if key not in TIPOS_ALIAS:
         valid = ", ".join(sorted({"auto", "encuesta", "diary", "ffq", "medas14", "adherence"}))
         raise ValueError(f"Tipo de encuesta por lotes no admitido «{tipo}» (usa: {valid}).")
     norm = TIPOS_ALIAS[key]
-    if norm in ("auto", "encuesta", "adherencia_auto"):
-        if df is None:
-            return norm
-        is_ffq = bool(_col_alias(df, "frecuencia", "frequency") and _col_alias(df, "racion_g", "portion_g", "serving_g"))
-        is_diary = bool(_col_alias(df, "alimento", "food", "id") and _col_alias(df, "gramos", "grams", "amount_g"))
-        has_prot_d = any(c.lower().startswith("proteina_d") for c in df.columns)
-        is_adh = bool(
-            _col_alias(df, "brazo", "arm", "nuu_g_dia", "nuu_g_d", "uun_g_d", "proteinas_diarias_g", "daily_protein_g")
-            or has_prot_d
-        )
-        is_medas = any(f in df.columns for f in MEDAS14_FIELDS)
-        if norm == "encuesta":
-            if is_ffq:
-                return "ffq"
-            if is_diary:
-                return "diary"
-            raise ValueError(
-                "No se puede autodetectar el tipo de encuesta: proporciona columnas de diario "
-                "(«alimento», «gramos») o de FFQ («alimento», «racion_g», «frecuencia»), o indica --tipo."
-            )
-        if norm == "adherencia_auto":
-            if is_adh:
-                return "adherence"
-            if is_medas:
-                return "medas14"
-            raise ValueError(
-                "No se puede autodetectar adherencia/MEDAS-14: proporciona columnas de adherencia "
-                "(«brazo», «proteina_d*», «nuu_g_dia») o los ítems MEDAS-14."
-            )
+    if norm not in ("auto", "encuesta", "adherencia_auto") or df is None:
+        return norm
+    is_ffq = bool(_col_alias(df, "frecuencia", "frequency") and _col_alias(df, "racion_g", "portion_g", "serving_g"))
+    is_diary = bool(_col_alias(df, "alimento", "food") and _col_alias(df, "gramos", "grams", "amount_g"))
+    has_prot_d = any(c.lower().startswith("proteina_d") for c in df.columns)
+    is_adh = bool(
+        _col_alias(df, "brazo", "arm", "nuu_g_dia", "nuu_g_d", "uun_g_d", "proteinas_diarias_g", "daily_protein_g")
+        or has_prot_d
+    )
+    is_medas = any(f in df.columns for f in MEDAS14_FIELDS)
+    if norm == "encuesta":
         if is_ffq:
             return "ffq"
         if is_diary:
             return "diary"
+        raise ValueError(
+            "No se puede autodetectar el tipo de encuesta: proporciona columnas de diario "
+            "(«alimento», «gramos») o de FFQ («alimento», «racion_g», «frecuencia»), o indica --tipo."
+        )
+    if norm == "adherencia_auto":
         if is_adh:
             return "adherence"
         if is_medas:
             return "medas14"
         raise ValueError(
-            "No se puede autodetectar el tipo de tabla: indica --tipo {diary|ffq|medas14|adherence}."
+            "No se puede autodetectar adherencia/MEDAS-14: proporciona columnas de adherencia "
+            "(«brazo», «proteina_d*», «nuu_g_dia») o los ítems MEDAS-14."
         )
-    return norm
+    for ok, kind in ((is_ffq, "ffq"), (is_diary, "diary"), (is_adh, "adherence"), (is_medas, "medas14")):
+        if ok:
+            return kind
+    raise ValueError("No se puede autodetectar el tipo de tabla: indica --tipo {diary|ffq|medas14|adherence}.")
 
 
-def _resolver_hoja_excel(entrada: Path, hoja: str | int | None, tipo_hint: str) -> str | int:
+def _resolver_hoja_excel(sheet_names: list[str], hoja: str | int | None, tipo_hint: str) -> str:
+    if not sheet_names:
+        raise ValueError("El libro Excel no contiene ninguna hoja.")
     if hoja is not None:
-        return hoja
-    with pd.ExcelFile(entrada) as xf:
-        names = [str(s) for s in xf.sheet_names]
-    if len(names) <= 1:
-        return 0
-    lower_map = {n.strip().lower(): n for n in names}
+        s_hoja = str(hoja)
+        if s_hoja in sheet_names:
+            return s_hoja
+        if isinstance(hoja, int) or s_hoja.isdigit():
+            idx = int(hoja)
+            if 0 <= idx < len(sheet_names):
+                return sheet_names[idx]
+        raise ValueError(f"La hoja Excel «{hoja}» no existe (disponibles: {', '.join(sheet_names)}).")
+    if len(sheet_names) == 1:
+        return sheet_names[0]
+    lower_map = {n.strip().lower(): n for n in sheet_names}
     prefs: tuple[str, ...] = ()
     if tipo_hint in ("adherencia_auto", "adherence", "adherencia"):
         prefs = ("adherencia", "adherence", "medas14", "medas")
@@ -226,54 +245,118 @@ def _resolver_hoja_excel(entrada: Path, hoja: str | int | None, tipo_hint: str) 
     for pref in prefs:
         if pref in lower_map:
             return lower_map[pref]
-    return 0
+    return sheet_names[0]
+
+
+def _cell_to_text(val: Any) -> str:
+    if val is None:
+        return ""
+    if isinstance(val, bool):
+        return "True" if val else "False"
+    if isinstance(val, float) and val.is_integer():
+        return str(int(val))
+    return str(val)
+
+
+def _leer_xlsx_como_texto(
+    entrada: Path, hoja: str | int | None, tipo_hint: str
+) -> tuple[pd.DataFrame, list[int], str, dict[str, list[int]]]:
+    """Lee una hoja `.xlsx` con openpyxl conservando texto exacto, filas reales 1-based y celdas numéricas."""
+    wb = openpyxl.load_workbook(entrada, read_only=True, data_only=True)
+    try:
+        sheet_name = _resolver_hoja_excel(list(wb.sheetnames), hoja, tipo_hint)
+        ws = wb[sheet_name]
+        rows_iter = ws.iter_rows(values_only=False)
+        header_cells = next(rows_iter, None)
+        if header_cells is None:
+            return pd.DataFrame(), [], sheet_name, {}
+        headers = [_cell_to_text(c.value).strip() for c in header_cells]
+        while headers and not headers[-1]:
+            headers.pop()
+        n_cols = len(headers)
+        data_rows: list[list[str]] = []
+        row_nums: list[int] = []
+        numeric_cells: dict[str, list[int]] = {}
+        for r_idx, row_cells in enumerate(rows_iter, start=2):
+            vals = [_cell_to_text(row_cells[i].value) if i < len(row_cells) else "" for i in range(n_cols)]
+            if not any(v.strip() for v in vals):
+                continue
+            data_rows.append(vals)
+            row_nums.append(r_idx)
+            for i in range(min(n_cols, len(row_cells))):
+                cell = row_cells[i]
+                if cell.data_type == "n" and cell.value is not None and not isinstance(cell.value, bool):
+                    numeric_cells.setdefault(headers[i], []).append(r_idx)
+    finally:
+        wb.close()
+    df = pd.DataFrame(data_rows, columns=headers, dtype=str)
+    return df, row_nums, sheet_name, numeric_cells
 
 
 def _leer_tabla_lote(
     entrada: Path,
     hoja: str | int | None = None,
-    columna_id: str = "unit_id",
     tipo_hint: str = "auto",
-) -> tuple[pd.DataFrame, str | int | None]:
+) -> tuple[pd.DataFrame, list[int], str | None, dict[str, list[int]]]:
     if not entrada.is_file():
         raise FileNotFoundError(f"No existe el fichero de entrada: {entrada}")
     ext = entrada.suffix.lower()
-    hoja_resuelta: str | int | None = None
-    if ext in (".xlsx", ".xls"):
-        hoja_resuelta = _resolver_hoja_excel(entrada, hoja, tipo_hint)
-        df = pd.read_excel(entrada, sheet_name=hoja_resuelta, dtype={columna_id: str})
-    elif ext == ".tsv":
-        df = pd.read_csv(entrada, sep="\t", dtype={columna_id: str})
+    if ext == ".xlsx":
+        return _leer_xlsx_como_texto(entrada, hoja, tipo_hint)
+    if ext == ".xls":
+        raise ValueError("El formato legado .xls no está soportado; guarda el fichero como .xlsx, .csv o .tsv.")
+    if ext == ".tsv":
+        df = pd.read_csv(entrada, sep="\t", dtype=str, keep_default_na=False)
     elif ext in (".csv", ".txt"):
-        df = pd.read_csv(entrada, sep=None, engine="python", dtype={columna_id: str})
+        df = pd.read_csv(entrada, sep=None, engine="python", dtype=str, keep_default_na=False)
     else:
         raise ValueError(f"Formato no admitido «{ext}»: usa .xlsx, .csv o .tsv.")
     df.columns = [str(c).strip() for c in df.columns]
-    # Guardamos el número de fila real del fichero original (1-based, fila 1 = cabecera -> datos desde fila 2).
     df = df.reset_index(drop=True)
-    return df, hoja_resuelta
+    # Filas 1-based sobre el texto tabular (cabecera = fila 1, datos desde fila 2).
+    row_nums = [i + 2 for i in range(len(df))]
+    return df, row_nums, None, {}
 
 
 def _extraer_ids_y_momentos(
     df: pd.DataFrame,
+    row_nums: list[int],
+    numeric_cells: dict[str, list[int]],
+    *,
     columna_id: str = "unit_id",
     columna_momento: str | None = None,
-) -> tuple[pd.Series, pd.Series | None, str | None]:
+    estricto: bool = False,
+) -> tuple[pd.Series, pd.Series | None, str | None, list[str]]:
     if columna_id not in df.columns:
         raise ValueError(
             f"Falta la columna de identificador «{columna_id}» en la entrada "
             "(NutriCraft nunca inventa identificadores)."
         )
-    raw = df[columna_id]
-    nulos = raw.isna()
-    limpios = raw.fillna("").astype(str).str.strip()
-    vacios = nulos | (limpios == "") | (limpios.str.lower() == "nan")
-    if vacios.any():
-        filas = [int(i) + 2 for i in df.index[vacios][:10]]
+    raw_ids = df[columna_id].astype(str)
+    avisos: list[str] = []
+
+    vacios = [row_nums[i] for i, v in enumerate(raw_ids) if v.strip() == "" or v.strip().lower() in _MISSING_TOKENS]
+    if vacios:
         raise ValueError(
-            f"Valores vacíos o nulos en «{columna_id}» (filas {filas}): "
+            f"Valores vacíos o nulos en «{columna_id}» (filas {vacios[:10]}): "
             "todos los registros deben traer su unit_id."
         )
+    con_espacios = [row_nums[i] for i, v in enumerate(raw_ids) if v != v.strip()]
+    if con_espacios:
+        raise ValueError(
+            f"Valores en «{columna_id}» con espacios al inicio o final (filas {con_espacios[:10]}): "
+            "NutriCraft no recorta ni transforma identificadores; corrige el fichero de entrada."
+        )
+
+    num_id_rows = numeric_cells.get(columna_id) or []
+    if num_id_rows:
+        msg = (
+            f"Columna «{columna_id}» almacenada como número en .xlsx (filas {num_id_rows[:10]}): "
+            "Excel puede haber perdido ceros a la izquierda; formatea la columna como texto."
+        )
+        if estricto:
+            raise ValueError(msg)
+        avisos.append(msg)
 
     m_col = columna_momento
     if m_col is None:
@@ -286,13 +369,24 @@ def _extraer_ids_y_momentos(
         raise ValueError(f"La columna de momento/visita «{m_col}» no existe en la entrada.")
 
     if m_col:
-        m_ser = df[m_col].fillna("").astype(str).str.strip()
-        vac_m = df[m_col].isna() | (m_ser == "") | (m_ser.str.lower() == "nan")
-        if vac_m.any():
-            filas = [int(i) + 2 for i in df.index[vac_m][:10]]
-            raise ValueError(f"Valores vacíos en la columna de momento «{m_col}» (filas {filas}).")
-        return limpios, m_ser, m_col
-    return limpios, None, None
+        raw_m = df[m_col].astype(str)
+        vac_m = [row_nums[i] for i, v in enumerate(raw_m) if v.strip() == "" or v.strip().lower() in _MISSING_TOKENS]
+        if vac_m:
+            raise ValueError(f"Valores vacíos en la columna de momento «{m_col}» (filas {vac_m[:10]}).")
+        esp_m = [row_nums[i] for i, v in enumerate(raw_m) if v != v.strip()]
+        if esp_m:
+            raise ValueError(f"Valores en «{m_col}» con espacios al inicio o final (filas {esp_m[:10]}).")
+        num_m_rows = numeric_cells.get(m_col) or []
+        if num_m_rows:
+            msg_m = (
+                f"Columna «{m_col}» almacenada como número en .xlsx (filas {num_m_rows[:10]}): "
+                "formatea la columna como texto si contiene ceros a la izquierda."
+            )
+            if estricto:
+                raise ValueError(msg_m)
+            avisos.append(msg_m)
+        return raw_ids, raw_m, m_col, avisos
+    return raw_ids, None, None, avisos
 
 
 def _is_missing(val: Any) -> bool:
@@ -300,12 +394,12 @@ def _is_missing(val: Any) -> bool:
         return True
     if isinstance(val, float) and math.isnan(val):
         return True
+    if isinstance(val, str):
+        return val.strip().lower() in _MISSING_TOKENS
     try:
-        if pd.isna(val):
-            return True
+        return bool(pd.isna(val))
     except (TypeError, ValueError):
-        pass
-    return isinstance(val, str) and not val.strip()
+        return False
 
 
 def _parse_bool_strict(val: Any, campo: str) -> bool:
@@ -313,10 +407,6 @@ def _parse_bool_strict(val: Any, campo: str) -> bool:
         return val
     if _is_missing(val):
         raise ValueError(f"campo booleano «{campo}» vacío")
-    if isinstance(val, (int, float)) and not isinstance(val, bool):
-        if float(val) in (0.0, 1.0):
-            return float(val) == 1.0
-        raise ValueError(f"valor booleano inválido en «{campo}»: {val!r} (esperado 0/1 o sí/no)")
     txt = str(val).strip().lower()
     if txt in _BOOL_TRUE:
         return True
@@ -401,20 +491,74 @@ def _parse_float_list_strict(
     return out
 
 
-def _check_unique_unit_momento(uids: pd.Series, momentos: pd.Series | None) -> None:
-    """Bloquea si hay un `unit_id` duplicado en el mismo `momento`, citando las filas exactas."""
-    buckets: dict[tuple[str, str], list[int]] = {}
-    for idx in range(len(uids)):
-        uid = str(uids.iloc[idx])
-        mom = str(momentos.iloc[idx]) if momentos is not None else ""
-        buckets.setdefault((uid, mom), []).append(idx + 2)
+def _rechazo(
+    fila: int, uid: str, momento: str | None, campo: str, valor: Any, motivo: str
+) -> dict[str, Any]:
+    entry: dict[str, Any] = {
+        "fila": int(fila),
+        "unit_id": uid,
+        "campo": campo,
+        "valor": None if _is_missing(valor) else str(valor),
+        "motivo": motivo,
+    }
+    if momento is not None:
+        entry["momento"] = momento
+    return entry
+
+
+def _check_duplicates(
+    keys: list[tuple[str, ...]],
+    row_nums: list[int],
+    label: str,
+    fmt_key: Any,
+) -> None:
+    buckets: dict[tuple[str, ...], list[int]] = {}
+    for k, fnum in zip(keys, row_nums, strict=True):
+        buckets.setdefault(k, []).append(fnum)
     dups = [(k, filas) for k, filas in buckets.items() if len(filas) > 1]
     if dups:
-        detalle = "; ".join(
-            f"{uid}{f' (momento={mom})' if mom else ''} en filas {filas}"
-            for (uid, mom), filas in sorted(dups)[:10]
-        )
-        raise ValueError(f"unit_id duplicado en el mismo momento: {detalle}.")
+        detalle = "; ".join(f"{fmt_key(k)} en filas {filas}" for k, filas in sorted(dups)[:10])
+        raise ValueError(f"{label}: {detalle}.")
+
+
+def _extract_group_scalar(
+    sub: pd.DataFrame,
+    col: str | None,
+    uid: str,
+    mom_opt: str | None,
+    *,
+    min_val: float,
+    max_val: float,
+) -> tuple[float | None, dict[str, Any] | None]:
+    if not col:
+        return None, None
+    resolved: float | None = None
+    for _, r in sub.iterrows():
+        if not _is_missing(r[col]):
+            try:
+                val = _parse_float_strict(r[col], col, min_val=min_val, max_val=max_val)
+            except ValueError as exc:
+                return None, _rechazo(int(r["_fila"]), uid, mom_opt, col, r[col], str(exc))
+            if resolved is None:
+                resolved = val
+    return resolved, None
+
+
+def _parse_medas_row(
+    r: pd.Series, present: list[str], fila_n: int, uid: str, mom_opt: str | None
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    resp: dict[str, Any] = {}
+    for f in present:
+        try:
+            if f in MEDAS14_BOOL_FIELDS:
+                resp[f] = _parse_bool_strict(r[f], f)
+            else:
+                v = _parse_float_strict(r[f], f, allow_none=True, min_val=0.0, max_val=200.0)
+                if v is not None:
+                    resp[f] = v
+        except ValueError as exc:
+            return None, _rechazo(fila_n, uid, mom_opt, f, r[f], str(exc))
+    return resp, None
 
 
 def _fila_nutrientes_oa(
@@ -435,7 +579,6 @@ def _fila_nutrientes_oa(
         row["dias_n"] = int(media.get("dias", 0))
     else:
         row["items_activos_n"] = int(res.get("items_activos", 0))
-
     row["energia_kcal"] = round(float(media.get("kcal", 0.0)), 2)
     row["proteina_g"] = round(float(media.get("proteina", 0.0)), 2)
     if con_peso_col:
@@ -462,34 +605,15 @@ def _fila_nutrientes_oa(
     return row
 
 
-def _rechazo(
-    fila: int,
-    uid: str,
-    momento: str | None,
-    campo: str,
-    valor: Any,
-    motivo: str,
-) -> dict[str, Any]:
-    entry: dict[str, Any] = {
-        "fila": int(fila),
-        "unit_id": uid,
-        "campo": campo,
-        "valor": None if _is_missing(valor) else str(valor),
-        "motivo": motivo,
-    }
-    if momento is not None:
-        entry["momento"] = momento
-    return entry
-
-
 def _procesar_diary(
     df: pd.DataFrame,
+    row_nums: list[int],
     uids: pd.Series,
     momentos: pd.Series | None,
     comp: composicion.Composicion,
     peso_kg_defecto: float | None,
 ) -> tuple[list[dict[str, Any]], list[str], list[dict[str, Any]]]:
-    c_al = _col_alias(df, "alimento", "food", "id")
+    c_al = _col_alias(df, "alimento", "food")
     c_g = _col_alias(df, "gramos", "grams", "amount_g")
     if not c_al or not c_g:
         raise ValueError("El registro diario por lotes requiere columnas «alimento» y «gramos».")
@@ -501,12 +625,27 @@ def _procesar_diary(
     c_peso = _col_alias(df, "peso_kg", "weight_kg", "peso")
     c_lbm = _col_alias(df, "masa_magra_kg", "lbm_kg")
 
+    # Bloquea duplicados exactos (unit_id, momento, dia, comida, alimento) citando filas 1-based
+    dup_keys: list[tuple[str, ...]] = []
+    for idx in range(len(df)):
+        uid = str(uids.iloc[idx])
+        mom = str(momentos.iloc[idx]) if momentos is not None else ""
+        dia_k = "1" if not c_dia or _is_missing(df[c_dia].iloc[idx]) else str(df[c_dia].iloc[idx]).strip()
+        com_k = "C" if not c_com or _is_missing(df[c_com].iloc[idx]) else str(df[c_com].iloc[idx]).strip()
+        al_k = "" if _is_missing(df[c_al].iloc[idx]) else str(df[c_al].iloc[idx]).strip()
+        dup_keys.append((uid, mom, dia_k, com_k, al_k))
+    _check_duplicates(
+        dup_keys,
+        row_nums,
+        "registro duplicado en diario (mismo unit_id, momento, día, comida y alimento)",
+        lambda k: f"{k[0]}{f' (momento={k[1]})' if k[1] else ''} día={k[2]} comida={k[3]} «{k[4]}»",
+    )
+
     work = df.copy()
-    work["_fila"] = [i + 2 for i in range(len(df))]
+    work["_fila"] = row_nums
     work["_uid"] = uids
     work["_mom"] = momentos if momentos is not None else ""
     keys = sorted(set(zip(work["_uid"], work["_mom"], strict=True)))
-
     con_peso_global = (c_peso is not None) or (peso_kg_defecto is not None)
     rows_out: list[dict[str, Any]] = []
     avisos: list[str] = []
@@ -515,54 +654,27 @@ def _procesar_diary(
     for uid, mom in keys:
         sub = work[(work["_uid"] == uid) & (work["_mom"] == mom)]
         mom_opt = mom if momentos is not None else None
-        first_fila = int(sub["_fila"].iloc[0])
-
-        # Validar peso y masa magra del participante
-        peso_resuelto: float | None = None
-        bad_row: dict[str, Any] | None = None
-        if c_peso:
-            for _, r in sub.iterrows():
-                if not _is_missing(r[c_peso]):
-                    try:
-                        p_val = _parse_float_strict(r[c_peso], c_peso, min_val=10.0, max_val=300.0)
-                    except ValueError as exc:
-                        bad_row = _rechazo(int(r["_fila"]), uid, mom_opt, c_peso, r[c_peso], str(exc))
-                        break
-                    if peso_resuelto is None:
-                        peso_resuelto = p_val
-        if bad_row is not None:
-            rechazadas.append(bad_row)
+        peso_res, bad = _extract_group_scalar(sub, c_peso, uid, mom_opt, min_val=10.0, max_val=300.0)
+        if bad is not None:
+            rechazadas.append(bad)
             continue
-
-        peso = peso_resuelto if peso_resuelto is not None else (float(peso_kg_defecto) if peso_kg_defecto is not None else 70.0)
-
-        lbm: float | None = None
-        if c_lbm:
-            for _, r in sub.iterrows():
-                if not _is_missing(r[c_lbm]):
-                    try:
-                        l_val = _parse_float_strict(r[c_lbm], c_lbm, min_val=10.0, max_val=200.0)
-                    except ValueError as exc:
-                        bad_row = _rechazo(int(r["_fila"]), uid, mom_opt, c_lbm, r[c_lbm], str(exc))
-                        break
-                    if lbm is None:
-                        lbm = l_val
-        if bad_row is not None:
-            rechazadas.append(bad_row)
+        lbm, bad = _extract_group_scalar(sub, c_lbm, uid, mom_opt, min_val=10.0, max_val=200.0)
+        if bad is not None:
+            rechazadas.append(bad)
             continue
+        peso = peso_res if peso_res is not None else (float(peso_kg_defecto) if peso_kg_defecto is not None else 70.0)
 
         registros: list[dict[str, Any]] = []
         for _, r in sub.iterrows():
             fila_n = int(r["_fila"])
             if _is_missing(r[c_al]):
-                bad_row = _rechazo(fila_n, uid, mom_opt, c_al, r[c_al], f"campo obligatorio «{c_al}» vacío")
+                bad = _rechazo(fila_n, uid, mom_opt, c_al, r[c_al], f"campo obligatorio «{c_al}» vacío")
                 break
-            al_txt = str(r[c_al]).strip()
             try:
                 g_val = _parse_float_strict(r[c_g], c_g, min_val=0.0001, max_val=10000.0)
                 assert g_val is not None
             except ValueError as exc:
-                bad_row = _rechazo(fila_n, uid, mom_opt, c_g, r[c_g], str(exc))
+                bad = _rechazo(fila_n, uid, mom_opt, c_g, r[c_g], str(exc))
                 break
             dia_val = 1
             if c_dia and not _is_missing(r[c_dia]):
@@ -571,34 +683,30 @@ def _procesar_diary(
                     assert d_parsed is not None
                     dia_val = d_parsed
                 except ValueError as exc:
-                    bad_row = _rechazo(fila_n, uid, mom_opt, c_dia, r[c_dia], str(exc))
+                    bad = _rechazo(fila_n, uid, mom_opt, c_dia, r[c_dia], str(exc))
                     break
             registros.append(
                 {
                     "participante": uid,
                     "dia": dia_val,
                     "comida": str(r[c_com]).strip() if c_com and not _is_missing(r[c_com]) else "C",
-                    "alimento": al_txt,
+                    "alimento": str(r[c_al]).strip(),
                     "gramos": g_val,
                     "unidad": str(r[c_uni]).strip() if c_uni and not _is_missing(r[c_uni]) else "g",
                     "estado": str(r[c_est]).strip() if c_est and not _is_missing(r[c_est]) else "crudo",
                     "tecnica": str(r[c_tec]).strip() if c_tec and not _is_missing(r[c_tec]) else "",
                 }
             )
-        if bad_row is not None:
-            rechazadas.append(bad_row)
+        if bad is not None:
+            rechazadas.append(bad)
             continue
-        if not registros:
-            rechazadas.append(_rechazo(first_fila, uid, mom_opt, c_al, None, "sin registros válidos de alimentos"))
-            continue
-
         res = encuestas.calcular_registro_diario(registros, comp, peso_kg=peso, masa_magra_kg=lbm)
         for av in res.get("avisos") or []:
             avisos.append(f"[{uid}{f'/{mom}' if mom else ''}] {av}")
         if not res.get("media"):
             rechazadas.append(
                 _rechazo(
-                    first_fila,
+                    int(sub["_fila"].iloc[0]),
                     uid,
                     mom_opt,
                     c_al,
@@ -607,17 +715,16 @@ def _procesar_diary(
                 )
             )
             continue
-        con_peso_fila = (peso_resuelto is not None) or (peso_kg_defecto is not None)
+        con_peso_fila = (peso_res is not None) or (peso_kg_defecto is not None)
         rows_out.append(
-            _fila_nutrientes_oa(
-                uid, mom_opt, "diary", res, con_peso_col=con_peso_global, con_peso_fila=con_peso_fila
-            )
+            _fila_nutrientes_oa(uid, mom_opt, "diary", res, con_peso_col=con_peso_global, con_peso_fila=con_peso_fila)
         )
     return rows_out, avisos, rechazadas
 
 
 def _procesar_ffq(
     df: pd.DataFrame,
+    row_nums: list[int],
     uids: pd.Series,
     momentos: pd.Series | None,
     comp: composicion.Composicion,
@@ -632,28 +739,26 @@ def _procesar_ffq(
     c_est = _col_alias(df, "estado", "state")
     c_peso = _col_alias(df, "peso_kg", "weight_kg", "peso")
 
-    # Comprobar alimento duplicado dentro del mismo (unit_id, momento) en FFQ
-    item_buckets: dict[tuple[str, str, str], list[int]] = {}
-    for idx in range(len(df)):
-        uid = str(uids.iloc[idx])
-        mom = str(momentos.iloc[idx]) if momentos is not None else ""
-        al_raw = "" if _is_missing(df[c_al].iloc[idx]) else str(df[c_al].iloc[idx]).strip()
-        if al_raw:
-            item_buckets.setdefault((uid, mom, al_raw), []).append(idx + 2)
-    dup_items = [(k, filas) for k, filas in item_buckets.items() if len(filas) > 1]
-    if dup_items:
-        detalle = "; ".join(
-            f"{uid}{f' (momento={mom})' if mom else ''} ítem «{al}» en filas {filas}"
-            for (uid, mom, al), filas in sorted(dup_items)[:10]
+    ffq_keys = [
+        (
+            str(uids.iloc[i]),
+            str(momentos.iloc[i]) if momentos is not None else "",
+            "" if _is_missing(df[c_al].iloc[i]) else str(df[c_al].iloc[i]).strip(),
         )
-        raise ValueError(f"unit_id duplicado en el mismo momento en FFQ: {detalle}.")
+        for i in range(len(df))
+    ]
+    _check_duplicates(
+        ffq_keys,
+        row_nums,
+        "unit_id duplicado en el mismo momento en FFQ",
+        lambda k: f"{k[0]}{f' (momento={k[1]})' if k[1] else ''} ítem «{k[2]}»",
+    )
 
     work = df.copy()
-    work["_fila"] = [i + 2 for i in range(len(df))]
+    work["_fila"] = row_nums
     work["_uid"] = uids
     work["_mom"] = momentos if momentos is not None else ""
     keys = sorted(set(zip(work["_uid"], work["_mom"], strict=True)))
-
     con_peso_global = (c_peso is not None) or (peso_kg_defecto is not None)
     rows_out: list[dict[str, Any]] = []
     avisos: list[str] = []
@@ -662,66 +767,46 @@ def _procesar_ffq(
     for uid, mom in keys:
         sub = work[(work["_uid"] == uid) & (work["_mom"] == mom)]
         mom_opt = mom if momentos is not None else None
-        bad_row: dict[str, Any] | None = None
-
-        peso_resuelto: float | None = None
-        if c_peso:
-            for _, r in sub.iterrows():
-                if not _is_missing(r[c_peso]):
-                    try:
-                        p_val = _parse_float_strict(r[c_peso], c_peso, min_val=10.0, max_val=300.0)
-                    except ValueError as exc:
-                        bad_row = _rechazo(int(r["_fila"]), uid, mom_opt, c_peso, r[c_peso], str(exc))
-                        break
-                    if peso_resuelto is None:
-                        peso_resuelto = p_val
-        if bad_row is not None:
-            rechazadas.append(bad_row)
+        peso_res, bad = _extract_group_scalar(sub, c_peso, uid, mom_opt, min_val=10.0, max_val=300.0)
+        if bad is not None:
+            rechazadas.append(bad)
             continue
-
-        peso = peso_resuelto if peso_resuelto is not None else (float(peso_kg_defecto) if peso_kg_defecto is not None else 70.0)
+        peso = peso_res if peso_res is not None else (float(peso_kg_defecto) if peso_kg_defecto is not None else 70.0)
 
         respuestas: list[dict[str, Any]] = []
         for _, r in sub.iterrows():
             fila_n = int(r["_fila"])
             if _is_missing(r[c_al]):
-                bad_row = _rechazo(fila_n, uid, mom_opt, c_al, r[c_al], f"campo obligatorio «{c_al}» vacío")
+                bad = _rechazo(fila_n, uid, mom_opt, c_al, r[c_al], f"campo obligatorio «{c_al}» vacío")
                 break
-            al_txt = str(r[c_al]).strip()
             try:
                 rac_val = _parse_float_strict(r[c_rac], c_rac, min_val=0.0001, max_val=5000.0)
                 assert rac_val is not None
             except ValueError as exc:
-                bad_row = _rechazo(fila_n, uid, mom_opt, c_rac, r[c_rac], str(exc))
+                bad = _rechazo(fila_n, uid, mom_opt, c_rac, r[c_rac], str(exc))
                 break
             if _is_missing(r[c_freq]):
-                bad_row = _rechazo(fila_n, uid, mom_opt, c_freq, r[c_freq], f"campo obligatorio «{c_freq}» vacío")
+                bad = _rechazo(fila_n, uid, mom_opt, c_freq, r[c_freq], f"campo obligatorio «{c_freq}» vacío")
                 break
             freq_raw = str(r[c_freq]).strip().lower()
             if freq_raw not in _FFQ_FREQ_MAP:
                 valid_f = ", ".join(encuestas.FRECUENCIAS_FFQ.keys())
-                bad_row = _rechazo(
-                    fila_n,
-                    uid,
-                    mom_opt,
-                    c_freq,
-                    r[c_freq],
-                    f"frecuencia FFQ desconocida «{r[c_freq]}» (válidas: {valid_f})",
+                bad = _rechazo(
+                    fila_n, uid, mom_opt, c_freq, r[c_freq], f"frecuencia FFQ desconocida «{r[c_freq]}» (válidas: {valid_f})"
                 )
                 break
             respuestas.append(
                 {
                     "participante": uid,
-                    "alimento": al_txt,
+                    "alimento": str(r[c_al]).strip(),
                     "racion_g": rac_val,
                     "frecuencia": _FFQ_FREQ_MAP[freq_raw],
                     "estado": str(r[c_est]).strip() if c_est and not _is_missing(r[c_est]) else "crudo",
                 }
             )
-        if bad_row is not None:
-            rechazadas.append(bad_row)
+        if bad is not None:
+            rechazadas.append(bad)
             continue
-
         res = encuestas.calcular_ffq_predimed(respuestas, comp, peso_kg=peso, ventana=ventana)
         for av in res.get("avisos") or []:
             avisos.append(f"[{uid}{f'/{mom}' if mom else ''}] {av}")
@@ -737,29 +822,30 @@ def _procesar_ffq(
                 )
             )
             continue
-        con_peso_fila = (peso_resuelto is not None) or (peso_kg_defecto is not None)
+        con_peso_fila = (peso_res is not None) or (peso_kg_defecto is not None)
         rows_out.append(
-            _fila_nutrientes_oa(
-                uid, mom_opt, "ffq", res, con_peso_col=con_peso_global, con_peso_fila=con_peso_fila
-            )
+            _fila_nutrientes_oa(uid, mom_opt, "ffq", res, con_peso_col=con_peso_global, con_peso_fila=con_peso_fila)
         )
     return rows_out, avisos, rechazadas
 
 
 def _procesar_medas14(
-    df: pd.DataFrame,
-    uids: pd.Series,
-    momentos: pd.Series | None,
+    df: pd.DataFrame, row_nums: list[int], uids: pd.Series, momentos: pd.Series | None
 ) -> tuple[list[dict[str, Any]], list[str], list[dict[str, Any]]]:
-    _check_unique_unit_momento(uids, momentos)
+    um_keys = [(str(uids.iloc[i]), str(momentos.iloc[i]) if momentos is not None else "") for i in range(len(df))]
+    _check_duplicates(
+        um_keys,
+        row_nums,
+        "unit_id duplicado en el mismo momento",
+        lambda k: f"{k[0]}{f' (momento={k[1]})' if k[1] else ''}",
+    )
     present = [f for f in MEDAS14_FIELDS if f in df.columns]
     if not present:
         raise ValueError(
-            "La tabla MEDAS-14 no contiene ninguna de las 14 columnas esperadas "
-            f"(p. ej. {MEDAS14_FIELDS[0]}, {MEDAS14_FIELDS[1]}…)."
+            f"La tabla MEDAS-14 no contiene ninguna de las 14 columnas esperadas (p. ej. {MEDAS14_FIELDS[0]}…)."
         )
     work = df.copy()
-    work["_fila"] = [i + 2 for i in range(len(df))]
+    work["_fila"] = row_nums
     work["_uid"] = uids
     work["_mom"] = momentos if momentos is not None else ""
     work = work.sort_values(by=["_uid", "_mom"], kind="mergesort")
@@ -770,26 +856,13 @@ def _procesar_medas14(
     missing = [f for f in MEDAS14_FIELDS if f not in df.columns]
     if missing:
         avisos.append(f"Columnas MEDAS-14 ausentes (se aplican valores por defecto): {', '.join(missing)}")
-
     for _, r in work.iterrows():
         uid = str(r["_uid"])
         mom_opt = str(r["_mom"]) if momentos is not None else None
-        fila_n = int(r["_fila"])
-        resp: dict[str, Any] = {}
-        bad_row: dict[str, Any] | None = None
-        for f in present:
-            try:
-                if f in MEDAS14_BOOL_FIELDS:
-                    resp[f] = _parse_bool_strict(r[f], f)
-                else:
-                    v = _parse_float_strict(r[f], f, allow_none=True, min_val=0.0, max_val=200.0)
-                    if v is not None:
-                        resp[f] = v
-            except ValueError as exc:
-                bad_row = _rechazo(fila_n, uid, mom_opt, f, r[f], str(exc))
-                break
-        if bad_row is not None:
-            rechazadas.append(bad_row)
+        resp, bad = _parse_medas_row(r, present, int(r["_fila"]), uid, mom_opt)
+        if bad is not None or resp is None:
+            if bad is not None:
+                rechazadas.append(bad)
             continue
         med = encuestas.calcular_medas14(resp)
         rec: dict[str, Any] = {"unit_id": uid}
@@ -801,13 +874,26 @@ def _procesar_medas14(
     return rows_out, avisos, rechazadas
 
 
+def _bool_to_bin(val: bool | None) -> int | None:
+    if val is None:
+        return None
+    return 1 if bool(val) else 0
+
+
 def _procesar_adherence(
     df: pd.DataFrame,
+    row_nums: list[int],
     uids: pd.Series,
     momentos: pd.Series | None,
     peso_kg_defecto: float | None,
 ) -> tuple[list[dict[str, Any]], list[str], list[dict[str, Any]]]:
-    _check_unique_unit_momento(uids, momentos)
+    um_keys = [(str(uids.iloc[i]), str(momentos.iloc[i]) if momentos is not None else "") for i in range(len(df))]
+    _check_duplicates(
+        um_keys,
+        row_nums,
+        "unit_id duplicado en el mismo momento",
+        lambda k: f"{k[0]}{f' (momento={k[1]})' if k[1] else ''}",
+    )
     cfg_adh = encuestas.cargar_config_adherencia()
     valid_brazos = set((cfg_adh.get("proteina") or {}).get("objetivo_gkg", {}).keys())
 
@@ -820,7 +906,7 @@ def _procesar_adherence(
     medas_present = [f for f in MEDAS14_FIELDS if f in df.columns]
 
     work = df.copy()
-    work["_fila"] = [i + 2 for i in range(len(df))]
+    work["_fila"] = row_nums
     work["_uid"] = uids
     work["_mom"] = momentos if momentos is not None else ""
     work = work.sort_values(by=["_uid", "_mom"], kind="mergesort")
@@ -833,8 +919,8 @@ def _procesar_adherence(
         uid = str(r["_uid"])
         mom = str(r["_mom"])
         mom_opt = mom if momentos is not None else None
+        tag = f"[{uid}{f'/{mom}' if mom else ''}]"
         fila_n = int(r["_fila"])
-        bad_row: dict[str, Any] | None = None
 
         try:
             peso_parsed = (
@@ -845,17 +931,19 @@ def _procesar_adherence(
         except ValueError as exc:
             rechazadas.append(_rechazo(fila_n, uid, mom_opt, c_peso or "peso_kg", r[c_peso], str(exc)))
             continue
-        peso = peso_parsed if peso_parsed is not None else float(peso_kg_defecto or 70.0)
+        peso = peso_parsed if peso_parsed is not None else peso_kg_defecto
 
-        brazo = str(r[c_brazo]).strip().lower() if c_brazo and not _is_missing(r[c_brazo]) else "mediterranea"
-        if valid_brazos and brazo not in valid_brazos:
+        brazo: str | None = (
+            str(r[c_brazo]).strip().lower() if c_brazo and not _is_missing(r[c_brazo]) else None
+        )
+        if brazo is not None and valid_brazos and brazo not in valid_brazos:
             rechazadas.append(
                 _rechazo(
                     fila_n,
                     uid,
                     mom_opt,
                     c_brazo or "brazo",
-                    r[c_brazo] if c_brazo else brazo,
+                    r[c_brazo],
                     f"brazo desconocido «{brazo}» (válidos: {', '.join(sorted(valid_brazos))})",
                 )
             )
@@ -874,24 +962,13 @@ def _procesar_adherence(
         med_pts: int | None = None
         med_cat: str | None = None
         if medas_present:
-            resp: dict[str, Any] = {}
-            for f in medas_present:
-                try:
-                    if f in MEDAS14_BOOL_FIELDS:
-                        resp[f] = _parse_bool_strict(r[f], f)
-                    else:
-                        v = _parse_float_strict(r[f], f, allow_none=True, min_val=0.0, max_val=200.0)
-                        if v is not None:
-                            resp[f] = v
-                except ValueError as exc:
-                    bad_row = _rechazo(fila_n, uid, mom_opt, f, r[f], str(exc))
-                    break
-            if bad_row is not None:
-                rechazadas.append(bad_row)
+            resp, bad = _parse_medas_row(r, medas_present, fila_n, uid, mom_opt)
+            if bad is not None or resp is None:
+                if bad is not None:
+                    rechazadas.append(bad)
                 continue
             med = encuestas.calcular_medas14(resp)
-            med_pts = int(med.puntuacion)
-            med_cat = med.categoria
+            med_pts, med_cat = int(med.puntuacion), med.categoria
         elif c_med_pts and not _is_missing(r[c_med_pts]):
             try:
                 med_pts = _parse_int_strict(r[c_med_pts], c_med_pts, min_val=0, max_val=14)
@@ -901,20 +978,16 @@ def _procesar_adherence(
 
         try:
             prots = _parse_float_list_strict(r, df, c_prot_list, "proteina_d", c_prot_list or "proteina_d")
-        except ValueError as exc:
-            rechazadas.append(_rechazo(fila_n, uid, mom_opt, c_prot_list or "proteina_d", None, str(exc)))
-            continue
-        try:
             kcals = _parse_float_list_strict(r, df, c_kcal_list, "kcal_d", c_kcal_list or "kcal_d")
         except ValueError as exc:
-            rechazadas.append(_rechazo(fila_n, uid, mom_opt, c_kcal_list or "kcal_d", None, str(exc)))
+            rechazadas.append(_rechazo(fila_n, uid, mom_opt, "proteina_d/kcal_d", None, str(exc)))
             continue
 
         rec: dict[str, Any] = {"unit_id": uid}
         if mom_opt is not None:
             rec["momento"] = mom_opt
 
-        if prots:
+        if prots and peso is not None and brazo is not None:
             adh = encuestas.evaluar_adherencia(
                 participante=uid,
                 brazo=brazo,
@@ -929,34 +1002,37 @@ def _procesar_adherence(
                     "brazo": adh.brazo,
                     "adherencia_clase": adh.clasificacion,
                     "proteina_media_g_kg": adh.proteina_media_gkg,
-                    "proteina_ok": adh.proteina_ok,
+                    "proteina_ok": _bool_to_bin(adh.proteina_ok),
                     "maroni_proteina_g": adh.maroni_proteina_g,
-                    "maroni_ok": adh.maroni_ok,
+                    "maroni_ok": _bool_to_bin(adh.maroni_ok),
                     "medas14": adh.medas14,
                     "medas14_categoria": med_cat or adh.medas14_estado,
                 }
             )
             for nota in adh.notas:
-                avisos.append(f"[{uid}{f'/{mom}' if mom else ''}] {nota}")
+                avisos.append(f"{tag} {nota}")
         else:
-            maroni = encuestas.proteina_maroni(nuu, peso) if nuu is not None else None
-            if med_pts is None and maroni is None:
+            if prots and peso is None:
+                avisos.append(f"{tag} sin peso_kg: se omiten proteina_media_g_kg, proteina_ok y Maroni.")
+            if prots and brazo is None:
+                avisos.append(f"{tag} sin brazo asignado: se omite clasificación de adherencia proteica.")
+            if nuu is not None and peso is None:
+                avisos.append(f"{tag} sin peso_kg: no se puede calcular proteína de Maroni.")
+            prot_mean_gkg = round((sum(prots) / len(prots)) / peso, 2) if (prots and peso is not None) else None
+            maroni = encuestas.proteina_maroni(nuu, peso) if (nuu is not None and peso is not None) else None
+            if med_pts is None and maroni is None and prot_mean_gkg is None:
                 rechazadas.append(
                     _rechazo(
-                        fila_n,
-                        uid,
-                        mom_opt,
-                        "adherencia",
-                        None,
-                        f"participante «{uid}» sin proteínas diarias, NUU ni ítems MEDAS-14",
+                        fila_n, uid, mom_opt, "adherencia", None,
+                        f"participante «{uid}» sin datos evaluables (faltan proteínas+peso, NUU+peso o MEDAS-14)",
                     )
                 )
                 continue
             rec.update(
                 {
                     "brazo": brazo,
-                    "adherencia_clase": med_cat,
-                    "proteina_media_g_kg": None,
+                    "adherencia_clase": None,
+                    "proteina_media_g_kg": prot_mean_gkg,
                     "proteina_ok": None,
                     "maroni_proteina_g": maroni,
                     "maroni_ok": None,
@@ -968,19 +1044,39 @@ def _procesar_adherence(
     return rows_out, avisos, rechazadas
 
 
-def _generar_diccionario_csv(cols: list[str]) -> bytes:
+def _apply_column_prefix(rows: list[dict[str, Any]], prefijo: str) -> tuple[list[dict[str, Any]], dict[str, str]]:
+    """Prefija las columnas de medida (nunca `unit_id` ni `momento`) para combinar varias encuestas en `oa`."""
+    if not prefijo:
+        return rows, {}
+    renames: dict[str, str] = {}
+    out: list[dict[str, Any]] = []
+    for r in rows:
+        nr: dict[str, Any] = {}
+        for k, v in r.items():
+            if k in ("unit_id", "momento"):
+                nr[k] = v
+            else:
+                nk = f"{prefijo}_{k}"
+                renames[nk] = k
+                nr[nk] = v
+        out.append(nr)
+    return out, renames
+
+
+def _generar_diccionario_csv(cols: list[str], orig_by_col: dict[str, str]) -> bytes:
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator="\n")
     writer.writerow(["variable", "tipo", "unidad", "descripcion"])
     for c in cols:
-        tipo, unidad, desc = COLUMN_META.get(c, ("string", "", f"Variable {c}"))
+        base_c = orig_by_col.get(c, c)
+        tipo, unidad, desc = COLUMN_META.get(base_c, ("string", "", f"Variable {c}"))
         writer.writerow([c, tipo, unidad, desc])
     return buf.getvalue().encode("utf-8")
 
 
-def _generar_roles_yaml(cols: list[str]) -> bytes:
+def _generar_roles_yaml(cols: list[str], csv_name: str) -> bytes:
     lines = [
-        "# Roles para `oa import <proyecto> ingesta_por_unidad.csv --capa <capa> --formato mixed --roles roles.yaml`",
+        f"# Roles para `oa import <proyecto> {csv_name} --capa clinica --formato mixed --roles roles.yaml`",
         "columns:",
     ]
     for c in cols:
@@ -992,6 +1088,68 @@ def _generar_roles_yaml(cols: list[str]) -> bytes:
             role = "clinical:covariate"
         lines.append(f"  {c}: {role}")
     return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def _write_bundle(
+    *,
+    salida_dir: Path | None,
+    salida_csv: Path | None,
+    manifiesto_json: Path | None,
+    csv_name: str,
+    rows_out: list[dict[str, Any]],
+    csv_bytes: bytes,
+    output_sha: str,
+    dict_bytes: bytes,
+    dict_sha: str,
+    roles_bytes: bytes,
+    roles_sha: str,
+) -> tuple[Path | None, Path | None, Path | None, Path | None, dict[str, dict[str, str]]]:
+    out_csv_path: Path | None = None
+    dict_path: Path | None = None
+    roles_path: Path | None = None
+    man_path: Path | None = Path(manifiesto_json) if manifiesto_json is not None else None
+
+    if salida_dir is not None:
+        out_root = Path(salida_dir)
+        out_root.mkdir(parents=True, exist_ok=True)
+        out_csv_path = out_root / csv_name
+        dict_path = out_root / "diccionario.csv"
+        roles_path = out_root / "roles.yaml"
+        if man_path is None:
+            man_path = out_root / "manifest.json"
+    elif salida_csv is not None:
+        out_csv_path = Path(salida_csv)
+        out_csv_path.parent.mkdir(parents=True, exist_ok=True)
+
+    rel_base = man_path.parent if man_path is not None else (out_csv_path.parent if out_csv_path else None)
+    salidas_meta: dict[str, dict[str, str]] = {}
+
+    if out_csv_path is not None:
+        if rows_out:
+            out_csv_path.write_bytes(csv_bytes)
+            salidas_meta[out_csv_path.name] = {
+                "file": out_csv_path.name,
+                "path": _rel_path(out_csv_path, rel_base),
+                "sha256": output_sha,
+            }
+        else:
+            # Evita dejar un CSV antiguo de una ejecución previa junto a un manifiesto sin filas válidas
+            out_csv_path.unlink(missing_ok=True)
+    if dict_path is not None:
+        dict_path.write_bytes(dict_bytes)
+        salidas_meta["diccionario.csv"] = {
+            "file": dict_path.name,
+            "path": _rel_path(dict_path, rel_base),
+            "sha256": dict_sha,
+        }
+    if roles_path is not None:
+        roles_path.write_bytes(roles_bytes)
+        salidas_meta["roles.yaml"] = {
+            "file": roles_path.name,
+            "path": _rel_path(roles_path, rel_base),
+            "sha256": roles_sha,
+        }
+    return out_csv_path, dict_path, roles_path, man_path, salidas_meta
 
 
 def procesar_lote_encuestas(
@@ -1008,99 +1166,79 @@ def procesar_lote_encuestas(
     peso_kg_defecto: float | None = None,
     ventana: str = "1_ano",
     catalogo: str = "base",
+    prefijo: str | None = None,
     estricto: bool = False,
+    incluir_filas: bool = False,
 ) -> dict[str, Any]:
-    """Procesa un Excel/CSV de N participantes y emite tabla por `unit_id`, diccionario, roles y manifiesto SHA-256."""
+    """Procesa un Excel/CSV de N participantes y emite paquete reproducible para `oa import`."""
     in_path = Path(entrada)
     input_sha = sha256_file(in_path)
+    pref_clean = normalizar_prefijo(prefijo)
     tipo_hint = normalizar_tipo(tipo, df=None)
-    df_in, hoja_resuelta = _leer_tabla_lote(in_path, hoja=hoja, columna_id=columna_id, tipo_hint=tipo_hint)
+    df_in, row_nums, hoja_resuelta, numeric_cells = _leer_tabla_lote(in_path, hoja=hoja, tipo_hint=tipo_hint)
     if df_in.empty:
         raise ValueError("La tabla de entrada está vacía.")
 
     tipo_norm = normalizar_tipo(tipo_hint, df=df_in)
     col_mom_req = columna_momento if columna_momento is not None else columna_visita
-    uids, momentos, mom_col_name = _extraer_ids_y_momentos(
-        df_in, columna_id=columna_id, columna_momento=col_mom_req
+    uids, momentos, mom_col_name, id_avisos = _extraer_ids_y_momentos(
+        df_in, row_nums, numeric_cells, columna_id=columna_id, columna_momento=col_mom_req, estricto=estricto
     )
     comp = composicion.cargar(catalogo=catalogo) if tipo_norm in ("diary", "ffq") else None
 
     if tipo_norm == "diary":
         assert comp is not None
-        rows_out, avisos, rechazadas = _procesar_diary(df_in, uids, momentos, comp, peso_kg_defecto)
+        rows_raw, avisos, rechazadas = _procesar_diary(df_in, row_nums, uids, momentos, comp, peso_kg_defecto)
     elif tipo_norm == "ffq":
         assert comp is not None
-        rows_out, avisos, rechazadas = _procesar_ffq(df_in, uids, momentos, comp, peso_kg_defecto, ventana)
+        rows_raw, avisos, rechazadas = _procesar_ffq(df_in, row_nums, uids, momentos, comp, peso_kg_defecto, ventana)
     elif tipo_norm == "medas14":
-        rows_out, avisos, rechazadas = _procesar_medas14(df_in, uids, momentos)
+        rows_raw, avisos, rechazadas = _procesar_medas14(df_in, row_nums, uids, momentos)
     else:
-        rows_out, avisos, rechazadas = _procesar_adherence(df_in, uids, momentos, peso_kg_defecto)
+        rows_raw, avisos, rechazadas = _procesar_adherence(df_in, row_nums, uids, momentos, peso_kg_defecto)
 
+    avisos = id_avisos + avisos
+    rows_out, orig_by_col = _apply_column_prefix(rows_raw, pref_clean)
     errores = [_format_rechazo(r) for r in rechazadas]
 
     out_df = pd.DataFrame(rows_out)
     cols = list(out_df.columns) if not out_df.empty else (["unit_id", "momento"] if momentos is not None else ["unit_id"])
+    csv_name = f"{pref_clean}_ingesta_por_unidad.csv" if pref_clean else "ingesta_por_unidad.csv"
     buf = io.StringIO()
     out_df.to_csv(buf, index=False, lineterminator="\n")
     csv_bytes = buf.getvalue().encode("utf-8")
     output_sha = sha256_bytes(csv_bytes)
-    dict_bytes = _generar_diccionario_csv(cols)
+    dict_bytes = _generar_diccionario_csv(cols, orig_by_col)
     dict_sha = sha256_bytes(dict_bytes)
-    roles_bytes = _generar_roles_yaml(cols)
+    roles_bytes = _generar_roles_yaml(cols, csv_name)
     roles_sha = sha256_bytes(roles_bytes)
 
-    salidas_meta: dict[str, dict[str, str]] = {}
-    out_csv_path: Path | None = None
-    dict_path: Path | None = None
-    roles_path: Path | None = None
-    man_path: Path | None = Path(manifiesto_json) if manifiesto_json is not None else None
+    out_csv_path, dict_path, roles_path, man_path, salidas_meta = _write_bundle(
+        salida_dir=salida_dir,
+        salida_csv=salida_csv,
+        manifiesto_json=manifiesto_json,
+        csv_name=csv_name,
+        rows_out=rows_out,
+        csv_bytes=csv_bytes,
+        output_sha=output_sha,
+        dict_bytes=dict_bytes,
+        dict_sha=dict_sha,
+        roles_bytes=roles_bytes,
+        roles_sha=roles_sha,
+    )
 
-    if salida_dir is not None:
-        out_root = Path(salida_dir)
-        out_root.mkdir(parents=True, exist_ok=True)
-        out_csv_path = out_root / "ingesta_por_unidad.csv"
-        dict_path = out_root / "diccionario.csv"
-        roles_path = out_root / "roles.yaml"
-        if man_path is None:
-            man_path = out_root / "manifest.json"
-    elif salida_csv is not None:
-        out_csv_path = Path(salida_csv)
-        out_csv_path.parent.mkdir(parents=True, exist_ok=True)
+    rel_base = man_path.parent if man_path is not None else (out_csv_path.parent if out_csv_path else None)
+    units = {c: UNITS_BY_COLUMN.get(orig_by_col.get(c, c), "") for c in cols}
+    exit_code = EXIT_OK if not rechazadas else (EXIT_BLOCKED if (estricto or not rows_out) else EXIT_PARTIAL_REJECTED)
+    estado = "ok" if not rechazadas else ("sin_filas_validas" if not rows_out else "parcial_con_rechazos")
 
-    if out_csv_path is not None and len(rows_out) > 0:
-        out_csv_path.write_bytes(csv_bytes)
-        salidas_meta["ingesta_por_unidad.csv"] = {
-            "file": out_csv_path.name,
-            "path": _portable_path(out_csv_path),
-            "sha256": output_sha,
-        }
-    if dict_path is not None:
-        dict_path.write_bytes(dict_bytes)
-        salidas_meta["diccionario.csv"] = {
-            "file": dict_path.name,
-            "path": _portable_path(dict_path),
-            "sha256": dict_sha,
-        }
-    if roles_path is not None:
-        roles_path.write_bytes(roles_bytes)
-        salidas_meta["roles.yaml"] = {
-            "file": roles_path.name,
-            "path": _portable_path(roles_path),
-            "sha256": roles_sha,
-        }
-
-    units = {c: UNITS_BY_COLUMN.get(c, "") for c in cols}
-    in_disp = _portable_path(in_path)
-    out_dir_disp = _portable_path(Path(salida_dir)) if salida_dir is not None else None
-    out_csv_disp = _portable_path(out_csv_path) if out_csv_path is not None and len(rows_out) > 0 else None
-    dict_disp = _portable_path(dict_path) if dict_path is not None else None
-    roles_disp = _portable_path(roles_path) if roles_path is not None else None
-
-    result: dict[str, Any] = {
+    manifest_doc: dict[str, Any] = {
         "schema": SCHEMA_VERSION,
         "nutricraft_version": __version__,
         "tipo": tipo_norm,
-        "estado": "ok" if not rechazadas else ("sin_filas_validas" if not rows_out else "parcial_con_rechazos"),
+        "prefijo": pref_clean or None,
+        "estado": estado,
+        "exit_code": exit_code,
         "catalogo": catalogo if comp is not None else None,
         "capa_composicion": comp.fuente if comp is not None else None,
         "citas_composicion": dict(comp.citas) if comp is not None else {},
@@ -1110,11 +1248,12 @@ def procesar_lote_encuestas(
             "id_column": "unit_id",
             "id_role": "unit_id",
             "time_column": "momento" if momentos is not None else None,
-            "roles_file": roles_disp,
+            "roles_file": _rel_path(roles_path, rel_base) if roles_path is not None else None,
+            "csv_file": csv_name,
         },
         "entrada": {
             "file": in_path.name,
-            "path": in_disp,
+            "path": _rel_path(in_path, rel_base),
             "sha256": input_sha,
             "hoja": hoja_resuelta,
             "columna_id": columna_id,
@@ -1126,31 +1265,37 @@ def procesar_lote_encuestas(
         "n_units": int(out_df["unit_id"].nunique()) if not out_df.empty else 0,
         "n_output_rows": len(out_df),
         "n_filas_rechazadas": len(rechazadas),
-        "unit_ids": sorted(out_df["unit_id"].unique().tolist()) if not out_df.empty else [],
         "columns": cols,
         "units": units,
-        "input_path": in_disp,
         "input_sha256": input_sha,
-        "output_dir": out_dir_disp,
-        "output_path": out_csv_disp,
-        "output_sha256": output_sha if len(rows_out) > 0 else None,
-        "diccionario_path": dict_disp,
+        "output_sha256": output_sha if rows_out else None,
         "diccionario_sha256": dict_sha if dict_path is not None else None,
-        "roles_path": roles_disp,
         "roles_sha256": roles_sha if roles_path is not None else None,
         "filas_rechazadas": rechazadas,
         "errores": errores,
         "avisos": avisos,
-        "rows": rows_out,
     }
 
+    man_sha: str | None = None
     if man_path is not None:
         man_path.parent.mkdir(parents=True, exist_ok=True)
-        man_doc = {k: v for k, v in result.items() if k != "rows"}
-        man_bytes = (json.dumps(man_doc, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        man_bytes = (json.dumps(manifest_doc, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
         man_path.write_bytes(man_bytes)
-        result["manifest_path"] = _portable_path(man_path)
-        result["manifest_sha256"] = sha256_bytes(man_bytes)
+        man_sha = sha256_bytes(man_bytes)
+
+    # La respuesta devuelta a CLI/MCP nunca incluye `rows` ni valores individuales de pacientes
+    result: dict[str, Any] = {
+        **manifest_doc,
+        "input_path": str(in_path),
+        "output_dir": str(salida_dir) if salida_dir is not None else None,
+        "output_path": str(out_csv_path) if (out_csv_path is not None and rows_out) else None,
+        "diccionario_path": str(dict_path) if dict_path is not None else None,
+        "roles_path": str(roles_path) if roles_path is not None else None,
+        "manifest_path": str(man_path) if man_path is not None else None,
+        "manifest_sha256": man_sha,
+    }
+    if incluir_filas:
+        result["rows"] = rows_out
 
     if rechazadas and (estricto or not rows_out):
         raise LoteRechazadoError(
@@ -1158,5 +1303,4 @@ def procesar_lote_encuestas(
             filas_rechazadas=rechazadas,
             manifest_path=result.get("manifest_path"),
         )
-
     return result

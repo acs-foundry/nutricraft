@@ -173,11 +173,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_lote.add_argument("--hoja", default=None, help="Nombre o índice de hoja Excel (por defecto autoselecciona o usa 0)")
     p_lote.add_argument("--columna-id", default="unit_id", help="Columna del identificador (defecto unit_id)")
     p_lote.add_argument("--columna-momento", default=None, help="Columna opcional de momento/visita")
-    p_lote.add_argument("--columna-visita", default=None, help="Alias retrocompatible de --columna-momento")
+    p_lote.add_argument("--columna-visita", default=None, help="Alias de --columna-momento")
     p_lote.add_argument("--peso", type=float, default=None, help="Peso por defecto (kg) si no hay columna peso_kg")
     p_lote.add_argument("--ventana", choices=("1_ano", "8_semanas"), default="1_ano")
     p_lote.add_argument("--catalogo", default="base", help="base (v1.0) o ampliado")
-    p_lote.add_argument("--estricto", action="store_true", help="Devuelve código de error 2 si alguna fila es rechazada")
+    p_lote.add_argument(
+        "--prefijo",
+        default=None,
+        help="Prefijo opcional para el CSV y columnas de medida (p. ej. diario, ffq, adherencia) al importar varias encuestas en un mismo proyecto oa",
+    )
+    p_lote.add_argument("--estricto", action="store_true", help="Devuelve código de error 2 si alguna fila es rechazada o hay IDs numéricos en .xlsx")
     _add_sandbox_args(p_lote)
 
     p_reo = sub.add_parser("reoptimizar", help="Fija, quita o cambia alimentos de un menú y reoptimiza el resto (T44)")
@@ -449,9 +454,11 @@ def main(argv: list[str] | None = None) -> int:
                 "estricto": bool(a.estricto),
             }
             if a.hoja is not None:
-                payload["sheet"] = int(a.hoja) if str(a.hoja).isdigit() else str(a.hoja)
+                payload["sheet"] = str(a.hoja)
             if a.peso is not None:
                 payload["peso_kg_defecto"] = a.peso
+            if a.prefijo:
+                payload["prefijo"] = a.prefijo
             if a.salida:
                 if out_is_csv:
                     payload["output_csv"] = str(a.salida.resolve())
@@ -470,7 +477,7 @@ def main(argv: list[str] | None = None) -> int:
                     file=sys.stderr,
                 )
             _emit(res, True)
-            return 0
+            return int(res.get("exit_code", 0))
 
         if a.orden == "adherencia":
             datos = json.loads(a.entrada.read_text(encoding="utf-8"))

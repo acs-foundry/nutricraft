@@ -31,7 +31,7 @@ from . import (
     participante,
     recetas,
 )
-from .sandbox import PathSandbox
+from .sandbox import MAX_READ_BYTES, PathSandbox, SandboxError
 
 
 @dataclass(frozen=True)
@@ -420,12 +420,23 @@ def _cmd_survey_batch(args: dict[str, Any], sandbox: PathSandbox) -> dict[str, A
     if not in_raw:
         raise ValueError("`input_path` es obligatorio.")
     in_path = sandbox.check_read(in_raw)
+    if not in_path.is_file():
+        raise FileNotFoundError(f"No existe el fichero de entrada: {in_path}")
+    in_size = in_path.stat().st_size
+    if in_size > MAX_READ_BYTES:
+        raise SandboxError(f"El fichero excede el límite de lectura ({in_size} > {MAX_READ_BYTES} bytes): {in_path}")
+
+    pref = lotes.normalizar_prefijo(args.get("prefijo"))
+    csv_name = f"{pref}_ingesta_por_unidad.csv" if pref else "ingesta_por_unidad.csv"
     out_dir = sandbox.check_write(args["output_dir"]) if args.get("output_dir") else None
     out_csv = sandbox.check_write(args["output_csv"]) if args.get("output_csv") else None
     man_json = sandbox.check_write(args["manifest_json"]) if args.get("manifest_json") else None
+    if out_dir is not None:
+        # Comprueba cada fichero hijo en sandbox para bloquear escapes mediante symlinks preexistentes
+        for child in (csv_name, "diccionario.csv", "roles.yaml", "manifest.json"):
+            sandbox.check_write(out_dir / child)
+
     sheet: str | int | None = args.get("sheet", None)
-    if isinstance(sheet, str) and sheet.isdigit():
-        sheet = int(sheet)
     peso_def = float(args["peso_kg_defecto"]) if args.get("peso_kg_defecto") is not None else None
     return lotes.procesar_lote_encuestas(
         entrada=in_path,
@@ -440,7 +451,9 @@ def _cmd_survey_batch(args: dict[str, Any], sandbox: PathSandbox) -> dict[str, A
         peso_kg_defecto=peso_def,
         ventana=str(args.get("ventana", "1_ano")),
         catalogo=_catalogo(args),
+        prefijo=pref or None,
         estricto=bool(args.get("estricto", False)),
+        incluir_filas=False,
     )
 
 
@@ -783,10 +796,14 @@ COMMANDS: dict[str, CommandSpec] = {
                     "peso_kg_defecto": {"type": "number", "minimum": 10, "maximum": 300},
                     "ventana": {"type": "string", "enum": ["1_ano", "8_semanas"], "default": "1_ano"},
                     "catalogo": {"type": "string", "enum": composicion.catalogos(), "default": "base"},
+                    "prefijo": {
+                        "type": "string",
+                        "description": "Prefijo opcional de fichero y columnas de medida (p. ej. diario, ffq, adherencia) para importar varias encuestas en el mismo proyecto oa",
+                    },
                     "estricto": {
                         "type": "boolean",
                         "default": False,
-                        "description": "Si es true, devuelve error si hay cualquier fila rechazada (tras escribir manifest.json)",
+                        "description": "Si es true, bloquea con error ante cualquier fila rechazada o unit_id numérico en .xlsx",
                     },
                 },
                 "additionalProperties": False,
