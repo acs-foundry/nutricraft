@@ -2,6 +2,8 @@
 *.sav
 *.xlsx
 *.xls
+# Excepción explícita H-002 (C5): ejemplo 100 % sintético inventado
+!examples/lote_sintetico.xlsx
 participantes/
 datos_privados/
 # Descarga de FDC (grande; se regenera)
