@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import json
 import platform
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
@@ -421,22 +420,27 @@ def _cmd_survey_batch(args: dict[str, Any], sandbox: PathSandbox) -> dict[str, A
     if not in_raw:
         raise ValueError("`input_path` es obligatorio.")
     in_path = sandbox.check_read(in_raw)
+    out_dir = sandbox.check_write(args["output_dir"]) if args.get("output_dir") else None
     out_csv = sandbox.check_write(args["output_csv"]) if args.get("output_csv") else None
     man_json = sandbox.check_write(args["manifest_json"]) if args.get("manifest_json") else None
-    sheet: str | int = args.get("sheet", 0)
+    sheet: str | int | None = args.get("sheet", None)
     if isinstance(sheet, str) and sheet.isdigit():
         sheet = int(sheet)
+    peso_def = float(args["peso_kg_defecto"]) if args.get("peso_kg_defecto") is not None else None
     return lotes.procesar_lote_encuestas(
         entrada=in_path,
-        tipo=str(args.get("tipo", "diary")),
+        tipo=str(args.get("tipo", "auto")),
+        salida_dir=out_dir,
         salida_csv=out_csv,
         manifiesto_json=man_json,
         hoja=sheet,
         columna_id=str(args.get("id_col", "unit_id")),
+        columna_momento=args.get("momento_col"),
         columna_visita=args.get("visit_col"),
-        peso_kg_defecto=float(args.get("peso_kg_defecto", 70.0)),
+        peso_kg_defecto=peso_def,
         ventana=str(args.get("ventana", "1_ano")),
         catalogo=_catalogo(args),
+        estricto=bool(args.get("estricto", False)),
     )
 
 
@@ -732,45 +736,58 @@ COMMANDS: dict[str, CommandSpec] = {
         CommandSpec(
             id="survey.batch",
             summary=(
-                "Procesa por lotes un Excel (.xlsx) o CSV/TSV de N participantes (diary, ffq, medas14 o adherence), "
-                "preservando el unit_id de entrada y generando una tabla importable por `oa import` con SHA-256 de "
-                "entrada y salida."
+                "Procesa por lotes un Excel (.xlsx) o CSV/TSV de N participantes (encuesta diario/FFQ o "
+                "adherencia/MEDAS-14), preservando el unit_id literal y emitiendo ingesta_por_unidad.csv, "
+                "diccionario.csv, manifest.json (SHA-256 y filas rechazadas) y roles.yaml para `oa import`."
             ),
             input_schema={
                 "type": "object",
-                "required": ["input_path", "tipo"],
+                "required": ["input_path"],
                 "properties": {
                     "input_path": {"type": "string", "description": "Ruta a CSV/TSV/XLSX dentro de --automation-read-root"},
                     "tipo": {
                         "type": "string",
-                        "enum": ["diary", "ffq", "medas14", "adherence"],
-                        "description": "Tipo de encuesta por lotes",
+                        "enum": ["auto", "encuesta", "adherencia_auto", "diary", "ffq", "medas14", "adherence"],
+                        "default": "auto",
+                        "description": "Tipo de encuesta por lotes (o auto/encuesta/adherencia_auto)",
+                    },
+                    "output_dir": {
+                        "type": "string",
+                        "description": "Directorio de salida (emite ingesta_por_unidad.csv, diccionario.csv, manifest.json y roles.yaml)",
                     },
                     "output_csv": {
                         "type": "string",
-                        "description": "Ruta CSV de salida importable por `oa import` (dentro de --automation-write-root)",
+                        "description": "Ruta CSV alternativa si solo se requiere el fichero tabular (dentro de --automation-write-root)",
                     },
                     "manifest_json": {
                         "type": "string",
-                        "description": "Ruta JSON opcional para guardar metadatos y SHA-256 (dentro de --automation-write-root)",
+                        "description": "Ruta JSON opcional para el manifiesto SHA-256 (por defecto manifest.json en output_dir)",
                     },
                     "sheet": {
                         "type": ["string", "integer"],
-                        "default": 0,
-                        "description": "Nombre o índice de hoja (solo para Excel)",
+                        "description": "Nombre o índice de hoja (solo para Excel; si se omite, autoselecciona o usa la 0)",
                     },
                     "id_col": {
                         "type": "string",
                         "default": "unit_id",
                         "description": "Nombre de la columna de identificador (nunca se inventan IDs)",
                     },
+                    "momento_col": {
+                        "type": "string",
+                        "description": "Columna opcional de momento/visita (por defecto autodetecta momento/visit/visita/timepoint)",
+                    },
                     "visit_col": {
                         "type": "string",
-                        "description": "Columna opcional de visita/tiempo (por defecto autodetecta visit/visita/timepoint)",
+                        "description": "Alias retrocompatible de momento_col",
                     },
-                    "peso_kg_defecto": {"type": "number", "minimum": 10, "maximum": 300, "default": 70.0},
+                    "peso_kg_defecto": {"type": "number", "minimum": 10, "maximum": 300},
                     "ventana": {"type": "string", "enum": ["1_ano", "8_semanas"], "default": "1_ano"},
                     "catalogo": {"type": "string", "enum": composicion.catalogos(), "default": "base"},
+                    "estricto": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": "Si es true, devuelve error si hay cualquier fila rechazada (tras escribir manifest.json)",
+                    },
                 },
                 "additionalProperties": False,
             },

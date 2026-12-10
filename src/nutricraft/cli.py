@@ -148,18 +148,36 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_lote = sub.add_parser(
         "lote",
-        help="Procesa por lotes un Excel/CSV de N participantes (diary/ffq/medas14/adherence) en formato oa import",
+        help="Procesa por lotes un Excel/CSV de N participantes (`lote encuesta|adherencia --entrada f --salida dir/`)",
     )
-    p_lote.add_argument("--tipo", choices=("diary", "diario", "ffq", "medas14", "adherence", "adherencia"), required=True)
+    p_lote.add_argument(
+        "modo",
+        nargs="?",
+        choices=("encuesta", "adherencia"),
+        default=None,
+        help="Submodo del lote: encuesta (diario/FFQ) o adherencia (MEDAS-14/Maroni/adherencia)",
+    )
+    p_lote.add_argument(
+        "--tipo",
+        choices=("auto", "encuesta", "diary", "diario", "ffq", "medas14", "adherence", "adherencia"),
+        default=None,
+        help="Tipo explícito (opcional si se usa `lote encuesta` o `lote adherencia`)",
+    )
     p_lote.add_argument("--entrada", type=Path, required=True, help="Fichero .xlsx, .csv o .tsv con columna unit_id")
-    p_lote.add_argument("--salida", type=Path, help="CSV de salida importable por `oa import`")
-    p_lote.add_argument("--manifiesto", type=Path, help="JSON de manifiesto con SHA-256 de entrada y salida")
-    p_lote.add_argument("--hoja", default="0", help="Nombre o índice de hoja Excel (defecto 0)")
+    p_lote.add_argument(
+        "--salida",
+        type=Path,
+        help="Directorio de salida (emite ingesta_por_unidad.csv, diccionario.csv, manifest.json y roles.yaml) o fichero .csv",
+    )
+    p_lote.add_argument("--manifiesto", type=Path, help="Ruta JSON de manifiesto SHA-256 (por defecto en --salida)")
+    p_lote.add_argument("--hoja", default=None, help="Nombre o índice de hoja Excel (por defecto autoselecciona o usa 0)")
     p_lote.add_argument("--columna-id", default="unit_id", help="Columna del identificador (defecto unit_id)")
-    p_lote.add_argument("--columna-visita", default=None, help="Columna opcional de visita/tiempo")
-    p_lote.add_argument("--peso", type=float, default=70.0, help="Peso por defecto (kg) si no hay columna peso_kg")
+    p_lote.add_argument("--columna-momento", default=None, help="Columna opcional de momento/visita")
+    p_lote.add_argument("--columna-visita", default=None, help="Alias retrocompatible de --columna-momento")
+    p_lote.add_argument("--peso", type=float, default=None, help="Peso por defecto (kg) si no hay columna peso_kg")
     p_lote.add_argument("--ventana", choices=("1_ano", "8_semanas"), default="1_ano")
     p_lote.add_argument("--catalogo", default="base", help="base (v1.0) o ampliado")
+    p_lote.add_argument("--estricto", action="store_true", help="Devuelve código de error 2 si alguna fila es rechazada")
     _add_sandbox_args(p_lote)
 
     p_reo = sub.add_parser("reoptimizar", help="Fija, quita o cambia alimentos de un menú y reoptimiza el resto (T44)")
@@ -406,28 +424,52 @@ def main(argv: list[str] | None = None) -> int:
             in_res = a.entrada.resolve()
             read_roots = a.read_roots or [str(in_res.parent)]
             write_roots = list(a.write_roots)
+            out_is_csv = bool(a.salida and a.salida.suffix.lower() == ".csv" and not a.salida.is_dir())
             if not write_roots:
                 if a.salida:
-                    write_roots.append(str(a.salida.resolve().parent))
+                    out_res = a.salida.resolve()
+                    write_roots.append(str(out_res.parent if out_is_csv else out_res))
                 if a.manifiesto:
                     write_roots.append(str(a.manifiesto.resolve().parent))
             sb_lote = PathSandbox.from_args(read_roots=read_roots, write_roots=write_roots)
+            if a.tipo:
+                tipo_req = normalizar_tipo(a.tipo)
+            elif a.modo == "encuesta":
+                tipo_req = "encuesta"
+            elif a.modo == "adherencia":
+                tipo_req = "adherencia_auto"
+            else:
+                tipo_req = "auto"
             payload: dict[str, object] = {
                 "input_path": str(in_res),
-                "tipo": normalizar_tipo(a.tipo),
-                "sheet": int(a.hoja) if str(a.hoja).isdigit() else str(a.hoja),
+                "tipo": tipo_req,
                 "id_col": a.columna_id,
-                "peso_kg_defecto": a.peso,
                 "ventana": a.ventana,
                 "catalogo": a.catalogo,
+                "estricto": bool(a.estricto),
             }
+            if a.hoja is not None:
+                payload["sheet"] = int(a.hoja) if str(a.hoja).isdigit() else str(a.hoja)
+            if a.peso is not None:
+                payload["peso_kg_defecto"] = a.peso
             if a.salida:
-                payload["output_csv"] = str(a.salida.resolve())
+                if out_is_csv:
+                    payload["output_csv"] = str(a.salida.resolve())
+                else:
+                    payload["output_dir"] = str(a.salida.resolve())
             if a.manifiesto:
                 payload["manifest_json"] = str(a.manifiesto.resolve())
-            if a.columna_visita:
-                payload["visit_col"] = a.columna_visita
-            _emit(dispatch("survey.batch", payload, sb_lote), True)
+            mom_col = a.columna_momento or a.columna_visita
+            if mom_col:
+                payload["momento_col"] = mom_col
+            res = dispatch("survey.batch", payload, sb_lote)
+            if res.get("filas_rechazadas"):
+                print(
+                    f"Error parcial: {len(res['filas_rechazadas'])} fila(s) rechazada(s) "
+                    f"(registradas en manifest.json): " + "; ".join(res.get("errores", [])[:5]),
+                    file=sys.stderr,
+                )
+            _emit(res, True)
             return 0
 
         if a.orden == "adherencia":

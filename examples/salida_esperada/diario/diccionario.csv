@@ -1,0 +1,22 @@
+variable,tipo,unidad,descripcion
+unit_id,string,id,"Identificador de unidad experimental (participante), preservado sin modificar"
+momento,string,momento,Visita o momento temporal del estudio
+tipo_encuesta,category,categoria,"Tipo de encuesta dietetica procesada (diary, ffq, medas14, adherence)"
+dias_n,integer,dias,Numero de dias con registro valido en el diario dietetico
+energia_kcal,numeric,kcal/dia,Ingesta energetica media diaria
+proteina_g,numeric,g/dia,Ingesta proteica total media diaria
+proteina_g_kg,numeric,g/kg/dia,Ingesta proteica media diaria por kg de peso corporal
+leu_mg,numeric,mg/dia,Ingesta media diaria de leucina
+ile_mg,numeric,mg/dia,Ingesta media diaria de isoleucina
+val_mg,numeric,mg/dia,Ingesta media diaria de valina
+bcaa_total_mg,numeric,mg/dia,Ingesta media diaria total de BCAA (Leu + Ile + Val)
+leu_mg_kg,numeric,mg/kg/dia,Ingesta media diaria de leucina por kg de peso corporal
+ile_mg_kg,numeric,mg/kg/dia,Ingesta media diaria de isoleucina por kg de peso corporal
+val_mg_kg,numeric,mg/kg/dia,Ingesta media diaria de valina por kg de peso corporal
+bcaa_total_mg_kg,numeric,mg/kg/dia,Ingesta media diaria total de BCAA por kg de peso corporal
+grasa_g,numeric,g/dia,Ingesta media diaria de grasa total
+hc_g,numeric,g/dia,Ingesta media diaria de hidratos de carbono
+fibra_g,numeric,g/dia,Ingesta media diaria de fibra dietetica
+sodio_mg,numeric,mg/dia,Ingesta media diaria de sodio
+potasio_mg,numeric,mg/dia,Ingesta media diaria de potasio
+fosforo_mg,numeric,mg/dia,Ingesta media diaria de fosforo

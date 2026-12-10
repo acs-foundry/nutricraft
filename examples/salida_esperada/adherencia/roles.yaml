@@ -1,0 +1,12 @@
+# Roles para `oa import <proyecto> ingesta_por_unidad.csv --capa <capa> --formato mixed --roles roles.yaml`
+columns:
+  unit_id: unit_id
+  momento: design:time
+  brazo: clinical:covariate
+  adherencia_clase: clinical:covariate
+  proteina_media_g_kg: clinical:covariate
+  proteina_ok: clinical:covariate
+  maroni_proteina_g: clinical:covariate
+  maroni_ok: clinical:covariate
+  medas14: clinical:covariate
+  medas14_categoria: clinical:covariate

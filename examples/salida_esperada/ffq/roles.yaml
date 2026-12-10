@@ -1,0 +1,23 @@
+# Roles para `oa import <proyecto> ingesta_por_unidad.csv --capa <capa> --formato mixed --roles roles.yaml`
+columns:
+  unit_id: unit_id
+  momento: design:time
+  tipo_encuesta: clinical:covariate
+  items_activos_n: clinical:covariate
+  energia_kcal: clinical:covariate
+  proteina_g: clinical:covariate
+  proteina_g_kg: clinical:covariate
+  leu_mg: clinical:covariate
+  ile_mg: clinical:covariate
+  val_mg: clinical:covariate
+  bcaa_total_mg: clinical:covariate
+  leu_mg_kg: clinical:covariate
+  ile_mg_kg: clinical:covariate
+  val_mg_kg: clinical:covariate
+  bcaa_total_mg_kg: clinical:covariate
+  grasa_g: clinical:covariate
+  hc_g: clinical:covariate
+  fibra_g: clinical:covariate
+  sodio_mg: clinical:covariate
+  potasio_mg: clinical:covariate
+  fosforo_mg: clinical:covariate

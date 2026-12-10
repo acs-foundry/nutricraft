@@ -118,8 +118,9 @@ nutricraft-cli receta calcular my_recipes.json --estricto
 # Household JSON v1 menu (uses built-in 33 MIT recipes by default; add --recetas data/recetas_ampliadas.json for 109)
 nutricraft-cli menu --entrada docs/ejemplos/entrada_hogar_sintetico.json --salida menu.json
 
-# Batch dietary surveys (N participants in XLSX/CSV/TSV -> oa import CSV + SHA-256 manifest)
-nutricraft-cli lote --tipo diary --entrada diario_3d.xlsx --salida dieta_oa.csv --manifiesto dieta_oa.json
+# Batch dietary surveys (N participants in XLSX/CSV/TSV -> oa import bundle: CSV + dictionary + roles.yaml + SHA-256 manifest)
+nutricraft-cli lote encuesta --entrada examples/lote_sintetico.xlsx --hoja diario --salida ./out_diario/
+nutricraft-cli lote adherencia --entrada examples/lote_sintetico.xlsx --salida ./out_adherencia/
 ```
 
 ### 3. Hardened MCP Server (STDIO JSON-RPC 2.0)
