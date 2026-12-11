@@ -109,21 +109,18 @@ def main() -> int:
             )
 
         val_out = _run([args.oa_python, "-m", "oa", "validate", str(proj)], oa_env, "oa validate")
-        r_check = _run(
-            [
-                "Rscript", "-e",
-                f'cl <- as.data.frame(nanoparquet::read_parquet("{proj}/data/clinical.parquet")); '
-                'stopifnot(nrow(cl) == 40L, sum(is.na(cl)) == 0L); '
-                'stopifnot(all(c("diario_energia_kcal", "diario_leu_mg", "ffq_energia_kcal", "ffq_leu_mg", '
-                '"adherencia_medas14", "adherencia_maroni_proteina_g", "adherencia_proteina_ok") %in% names(cl))); '
-                'stopifnot(abs(cl$diario_energia_kcal[1] - 1467.41) < 1e-6, '
-                'abs(cl$ffq_energia_kcal[1] - 1559.50) < 1e-6, '
-                'as.integer(cl$adherencia_medas14[1]) == 13L); '
-                'cat("THREE_TABLES_SAME_OA_PROJECT_OK:", nrow(cl), "samples x", ncol(cl), "cols; NAs:", sum(is.na(cl)), "\\n")',
-            ],
-            oa_env,
-            "verify clinical.parquet",
+        r_expr = (
+            f'cl <- as.data.frame(nanoparquet::read_parquet("{proj}/data/clinical.parquet")); '
+            "stopifnot(nrow(cl) == 40L, sum(is.na(cl)) == 0L); "
+            'stopifnot(all(c("diario_energia_kcal", "diario_leu_mg", "ffq_energia_kcal", "ffq_leu_mg", '
+            '"adherencia_medas14", "adherencia_maroni_proteina_g", "adherencia_proteina_ok") %in% names(cl))); '
+            "stopifnot(abs(cl$diario_energia_kcal[1] - 1467.41) < 1e-6, "
+            "abs(cl$ffq_energia_kcal[1] - 1559.50) < 1e-6, "
+            "as.integer(cl$adherencia_medas14[1]) == 13L); "
+            'cat("THREE_TABLES_SAME_OA_PROJECT_OK:", nrow(cl), "samples x", ncol(cl), '
+            '"cols; NAs:", sum(is.na(cl)), "\\n")'
         )
+        r_check = _run(["Rscript", "-e", r_expr], oa_env, "verify clinical.parquet")
         print(val_out.strip())
         print(r_check.strip())
     return 0

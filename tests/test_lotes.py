@@ -430,3 +430,200 @@ def test_c4_cli_y_mcp_survey_batch_sandbox_hijos_y_sin_rows(
     assert not (secret / "pwn.csv").exists()
     assert lines[3]["result"]["isError"] is True
     assert "outside allowed roots" in lines[3]["result"]["content"][0]["text"]
+
+
+# ---------------------------------------------------------------------------
+# Revisión I0b (segunda ronda) · Bloque C
+# ---------------------------------------------------------------------------
+
+_MEDAS_COMPLETO = {
+    "aove_grasa_principal": True, "aove_cucharadas_dia": 4, "verdura_raciones_dia": 2, "fruta_raciones_dia": 3,
+    "carne_roja_raciones_dia": 0, "mantequilla_raciones_dia": 0, "bebidas_azucaradas_dia": 0,
+    "vino_copas_semana": 7, "legumbres_raciones_semana": 3, "pescado_marisco_semana": 3,
+    "bolleria_comercial_semana": 0, "frutos_secos_semana": 3, "prefiere_ave_sobre_roja": True,
+    "sofrito_semana": 2,
+}
+
+
+def test_i0b_medas14_item_vacio_deja_puntuacion_vacia_y_avisa_por_participante(tmp_path: Path) -> None:
+    """Conviene I0b: un ítem MEDAS-14 vacío NO cuenta como «no cumple»: `medas14` queda vacío y avisa."""
+    filas = [
+        {"unit_id": "SYN_OK", "peso_kg": 70, "nuu_g_dia": 8.0, **_MEDAS_COMPLETO},
+        {"unit_id": "SYN_HUECO", "peso_kg": 70, "nuu_g_dia": 8.0, **{**_MEDAS_COMPLETO, "fruta_raciones_dia": ""}},
+    ]
+    csv_in = tmp_path / "medas.csv"
+    pd.DataFrame(filas).to_csv(csv_in, index=False)
+    for modo_tipo in ("medas14", "adherence"):
+        out_dir = tmp_path / f"out_{modo_tipo}"
+        res = lotes.procesar_lote_encuestas(csv_in, modo_tipo, salida_dir=out_dir)
+        df_out = pd.read_csv(out_dir / "ingesta_por_unidad.csv", dtype={"unit_id": str})
+        ok = df_out[df_out["unit_id"] == "SYN_OK"].iloc[0]
+        hueco = df_out[df_out["unit_id"] == "SYN_HUECO"].iloc[0]
+        assert int(ok["medas14"]) == 14
+        assert pd.isna(hueco["medas14"]), modo_tipo
+        assert pd.isna(hueco["medas14_categoria"]), modo_tipo
+        assert any("SYN_HUECO" in a and "fruta_raciones_dia" in a for a in res["avisos"]), res["avisos"]
+        assert not any("SYN_OK" in a and "MEDAS" in a for a in res["avisos"])
+
+
+def test_i0b_enteros_con_vacios_se_escriben_sin_decimales(tmp_path: Path) -> None:
+    """Conviene I0b: con algún vacío en la columna, `proteina_ok`/`maroni_ok`/`medas14` no salen como «1.0»."""
+    csv_in = tmp_path / "adh.csv"
+    pd.DataFrame([
+        {"unit_id": "SYN_1", "brazo": "mediterranea", "peso_kg": 70, "proteina_d1_g": 70, "kcal_d1": 2000,
+         "nuu_g_dia": 8.0, "medas14_puntos": 9},
+        {"unit_id": "SYN_2", "brazo": "", "peso_kg": "", "proteina_d1_g": "", "kcal_d1": "",
+         "nuu_g_dia": "", "medas14_puntos": 10},
+    ]).to_csv(csv_in, index=False)
+    out_dir = tmp_path / "out"
+    lotes.procesar_lote_encuestas(csv_in, "adherence", salida_dir=out_dir)
+    lineas = (out_dir / "ingesta_por_unidad.csv").read_text(encoding="utf-8").splitlines()
+    cab = lineas[0].split(",")
+    fila1 = dict(zip(cab, lineas[1].split(","), strict=True))
+    fila2 = dict(zip(cab, lineas[2].split(","), strict=True))
+    assert fila1["medas14"] == "9" and fila2["medas14"] == "10"
+    assert fila1["proteina_ok"] in ("0", "1") and fila2["proteina_ok"] == ""
+    assert fila1["maroni_ok"] in ("0", "1") and fila2["maroni_ok"] == ""
+
+
+def test_i0b_run_cmd_survey_batch_propaga_exit_code(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Conviene I0b: `run --cmd survey.batch=…` devuelve 3 (parcial) y 2 (bloqueado), no 0."""
+    csv_in = tmp_path / "ffq.csv"
+    pd.DataFrame([
+        {"unit_id": "SYN_OK", "alimento": "aove", "racion_g": 10, "frecuencia": "2-3/dia", "peso_kg": 70},
+        {"unit_id": "SYN_BAD", "alimento": "aove", "racion_g": 10, "frecuencia": "a_veces", "peso_kg": 70},
+    ]).to_csv(csv_in, index=False)
+    roots = ["--automation-read-root", str(tmp_path), "--automation-write-root", str(tmp_path)]
+    spec = "survey.batch=" + json.dumps(
+        {"input_path": str(csv_in), "tipo": "ffq", "output_dir": str(tmp_path / "o1")}
+    )
+    rc = cli.main(["run", *roots, "--cmd", spec])
+    assert rc == lotes.EXIT_PARTIAL_REJECTED
+    assert json.loads(capsys.readouterr().out)["exit_code"] == 3
+    spec_estricto = "survey.batch=" + json.dumps({"input_path": str(csv_in), "tipo": "ffq", "estricto": True})
+    rc2 = cli.main(["run", *roots, "--cmd", spec_estricto])
+    assert rc2 == lotes.EXIT_BLOCKED
+
+
+def _mcp_llamar(tmp_path: Path, args: dict[str, object]) -> tuple[list[dict[str, object]], dict[str, object]]:
+    sb = PathSandbox.from_args(read_roots=[str(tmp_path)], write_roots=[str(tmp_path)])
+    reqs = [
+        {"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+         "params": {"name": "nutricraft_survey_batch", "arguments": args}},
+    ]
+    out_buf = io.BytesIO()
+    mcp.serve_stdio(sb, io.BytesIO("".join(json.dumps(r) + "\n" for r in reqs).encode()), out_buf)
+    lines = [json.loads(x) for x in out_buf.getvalue().decode().splitlines() if x.strip()]
+    return lines[0]["result"]["tools"], lines[1]["result"]
+
+
+def test_i0b_mcp_bloqueo_devuelve_exit_code_2_manifest_path_y_sin_valor(tmp_path: Path) -> None:
+    """Conviene I0b + menor: el error MCP de bloqueo trae exit_code 2 y manifest_path; sin `valor` crudo;
+    la herramienta documenta exit_code/estado."""
+    in_csv = tmp_path / "bad.csv"
+    pd.DataFrame([
+        {"unit_id": "SYN_BAD", "alimento": "aove", "racion_g": 10, "frecuencia": "SECRETO_XYZ"},
+    ]).to_csv(in_csv, index=False)
+    tools, res = _mcp_llamar(
+        tmp_path, {"input_path": str(in_csv), "tipo": "ffq", "output_dir": str(tmp_path / "o")}
+    )
+    tool = next(t for t in tools if t["name"] == "nutricraft_survey_batch")
+    assert "exit_code" in tool["description"] and "estado" in tool["description"]
+    assert res["isError"] is True
+    payload = json.loads(res["content"][0]["text"])
+    assert payload["exit_code"] == 2
+    assert payload["manifest_path"] and Path(payload["manifest_path"]).is_file()
+    assert payload["filas_rechazadas"] and "valor" not in payload["filas_rechazadas"][0]
+
+
+def test_i0b_mcp_parcial_no_devuelve_valor_en_filas_rechazadas(tmp_path: Path) -> None:
+    in_csv = tmp_path / "parcial.csv"
+    pd.DataFrame([
+        {"unit_id": "SYN_OK", "alimento": "aove", "racion_g": 10, "frecuencia": "2-3/dia"},
+        {"unit_id": "SYN_BAD", "alimento": "aove", "racion_g": 10, "frecuencia": "SECRETO_XYZ"},
+    ]).to_csv(in_csv, index=False)
+    _, res = _mcp_llamar(
+        tmp_path, {"input_path": str(in_csv), "tipo": "ffq", "output_dir": str(tmp_path / "o")}
+    )
+    assert res["isError"] is False
+    payload = json.loads(res["content"][0]["text"])
+    assert payload["exit_code"] == 3 and payload["estado"] == "parcial_con_rechazos"
+    assert "valor" not in payload["filas_rechazadas"][0]
+
+
+def test_i0b_cabeceras_duplicadas_tras_limpiar_espacios_error_claro(tmp_path: Path) -> None:
+    csv_in = tmp_path / "dup_cab.csv"
+    csv_in.write_text("unit_id,alimento,gramos,gramos \nSYN_1,avena,50,60\n", encoding="utf-8")
+    with pytest.raises(ValueError, match=r"[Cc]abeceras duplicadas.*gramos"):
+        lotes.procesar_lote_encuestas(csv_in, "diary")
+    xlsx_in = tmp_path / "dup_cab.xlsx"
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    assert ws is not None
+    ws.append(["unit_id", "alimento", "gramos", " gramos"])
+    ws.append(["SYN_1", "avena", 50, 60])
+    wb.save(xlsx_in)
+    wb.close()
+    with pytest.raises(ValueError, match=r"[Cc]abeceras duplicadas.*gramos"):
+        lotes.procesar_lote_encuestas(xlsx_in, "diary")
+
+
+def test_i0b_csv_con_bom_utf8_sig_se_lee(tmp_path: Path) -> None:
+    csv_in = tmp_path / "bom.csv"
+    csv_in.write_bytes("unit_id,alimento,gramos\n001,avena,50\n".encode("utf-8-sig"))
+    out_dir = tmp_path / "out"
+    res = lotes.procesar_lote_encuestas(csv_in, "diary", salida_dir=out_dir)
+    assert res["columns"][0] == "unit_id"
+    assert list(pd.read_csv(out_dir / "ingesta_por_unidad.csv", dtype=str)["unit_id"]) == ["001"]
+    tsv_in = tmp_path / "bom.tsv"
+    tsv_in.write_bytes("unit_id\talimento\tgramos\n002\tavena\t50\n".encode("utf-8-sig"))
+    res_t = lotes.procesar_lote_encuestas(tsv_in, "diary")
+    assert res_t["columns"][0] == "unit_id"
+
+
+def test_i0b_fila_en_csv_cuenta_lineas_en_blanco(tmp_path: Path) -> None:
+    csv_in = tmp_path / "blancos.csv"
+    csv_in.write_text("unit_id,alimento,gramos\nSYN_1,avena,50\n\nSYN_2,avena,xx\n", encoding="utf-8")
+    res = lotes.procesar_lote_encuestas(csv_in, "diary", salida_dir=tmp_path / "o")
+    assert res["filas_rechazadas"][0]["fila"] == 4  # línea física real del fichero
+
+
+def test_i0b_dia_se_compara_numericamente_en_duplicados_diario(tmp_path: Path) -> None:
+    csv_in = tmp_path / "dia.csv"
+    csv_in.write_text(
+        "unit_id,dia,comida,alimento,gramos\nSYN_1,1,D,avena,50\nSYN_1,01,D,avena,30\n", encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match=r"duplicado en diario.*\[2, 3\]"):
+        lotes.procesar_lote_encuestas(csv_in, "diary")
+
+
+def test_i0b_medas14_categoria_desde_puntos_sin_proteinas(tmp_path: Path) -> None:
+    csv_in = tmp_path / "puntos.csv"
+    pd.DataFrame([
+        {"unit_id": "SYN_A", "peso_kg": "", "nuu_g_dia": "", "proteina_d1_g": "", "medas14_puntos": 10},
+        {"unit_id": "SYN_B", "peso_kg": "", "nuu_g_dia": "", "proteina_d1_g": "", "medas14_puntos": 8},
+        {"unit_id": "SYN_C", "peso_kg": "", "nuu_g_dia": "", "proteina_d1_g": "", "medas14_puntos": 3},
+    ]).to_csv(csv_in, index=False)
+    out_dir = tmp_path / "o"
+    lotes.procesar_lote_encuestas(csv_in, "adherence", salida_dir=out_dir)
+    df_out = pd.read_csv(out_dir / "ingesta_por_unidad.csv", dtype={"unit_id": str}).set_index("unit_id")
+    assert df_out.loc["SYN_A", "medas14_categoria"] == "adherente"
+    assert df_out.loc["SYN_B", "medas14_categoria"] == "parcial"
+    assert df_out.loc["SYN_C", "medas14_categoria"] == "no_adherente"
+
+
+def test_i0b_roles_yaml_tipo_encuesta_ignore_y_contrato_documenta_codigos(tmp_path: Path) -> None:
+    csv_in = tmp_path / "ffq.csv"
+    pd.DataFrame([
+        {"unit_id": "SYN_1", "momento": "T0", "alimento": "aove", "racion_g": 10, "frecuencia": "2-3/dia"},
+    ]).to_csv(csv_in, index=False)
+    out_dir = tmp_path / "o"
+    res = lotes.procesar_lote_encuestas(csv_in, "ffq", salida_dir=out_dir, prefijo="ffq")
+    roles = (out_dir / "roles.yaml").read_text(encoding="utf-8")
+    assert "  ffq_tipo_encuesta: ignore" in roles
+    assert "  ffq_energia_kcal: clinical:covariate" in roles
+    contrato = res["oa_import_contract"]
+    assert contrato["prefijo"] == "ffq"
+    assert set(contrato["exit_codes"]) == {"0", "2", "3"}
+    assert contrato["design_reserved_columns"] == ["unit_id", "momento"]

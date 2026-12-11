@@ -14,7 +14,7 @@ import json
 import sys
 from typing import Any, BinaryIO
 
-from . import __version__
+from . import __version__, lotes
 from .commands import COMMANDS, dispatch
 from .sandbox import PathSandbox, SandboxError
 
@@ -92,6 +92,8 @@ def handle_request(req: dict[str, Any], sandbox: PathSandbox) -> dict[str, Any] 
         try:
             cid = _cmd_id_from_tool(name)
             result = dispatch(cid, arguments, sandbox)
+            if cid == "survey.batch":
+                result = lotes.redactar_valores(result)
             return {
                 "jsonrpc": "2.0",
                 "id": req_id,
@@ -102,6 +104,19 @@ def handle_request(req: dict[str, Any], sandbox: PathSandbox) -> dict[str, Any] 
             }
         except KeyError as e:
             return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": str(e)}}
+        except lotes.LoteRechazadoError as e:
+            payload = {
+                "error": str(e),
+                "exit_code": lotes.EXIT_BLOCKED,
+                "estado": "bloqueado",
+                "manifest_path": e.manifest_path,
+                "filas_rechazadas": lotes.redactar_valores({"filas_rechazadas": e.filas_rechazadas})["filas_rechazadas"],
+            }
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "result": {"content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}], "isError": True},
+            }
         except (SandboxError, ValueError, FileNotFoundError, RuntimeError) as e:
             return {
                 "jsonrpc": "2.0",

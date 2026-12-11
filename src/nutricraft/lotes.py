@@ -157,6 +157,14 @@ def _format_rechazo(r: dict[str, Any]) -> str:
     return f"Fila {r['fila']} (unit_id={r['unit_id']}{mom_txt}, campo={r['campo']}): {r['motivo']}"
 
 
+def redactar_valores(result: dict[str, Any]) -> dict[str, Any]:
+    """Copia del resultado sin el `valor` crudo de las filas rechazadas (para devolver por MCP)."""
+    out = dict(result)
+    if "filas_rechazadas" in out:
+        out["filas_rechazadas"] = [{k: v for k, v in r.items() if k != "valor"} for r in out["filas_rechazadas"]]
+    return out
+
+
 def _col_alias(df: pd.DataFrame, *cands: str) -> str | None:
     lower_map = {c.lower(): c for c in df.columns}
     for cand in cands:
@@ -258,6 +266,21 @@ def _cell_to_text(val: Any) -> str:
     return str(val)
 
 
+def _comprobar_cabeceras_unicas(headers: list[str]) -> None:
+    """Falla con un mensaje claro si dos cabeceras coinciden tras limpiar espacios."""
+    vistas: dict[str, int] = {}
+    dups: list[str] = []
+    for i, h in enumerate(headers, start=1):
+        if h in vistas:
+            dups.append(f"«{h}» (columnas {vistas[h]} y {i})")
+        else:
+            vistas[h] = i
+    if dups:
+        raise ValueError(
+            "Cabeceras duplicadas tras limpiar espacios: " + "; ".join(dups) + ". Renombra o elimina la columna repetida."
+        )
+
+
 def _leer_xlsx_como_texto(
     entrada: Path, hoja: str | int | None, tipo_hint: str
 ) -> tuple[pd.DataFrame, list[int], str, dict[str, list[int]]]:
@@ -273,6 +296,7 @@ def _leer_xlsx_como_texto(
         headers = [_cell_to_text(c.value).strip() for c in header_cells]
         while headers and not headers[-1]:
             headers.pop()
+        _comprobar_cabeceras_unicas(headers)
         n_cols = len(headers)
         data_rows: list[list[str]] = []
         row_nums: list[int] = []
@@ -306,15 +330,29 @@ def _leer_tabla_lote(
     if ext == ".xls":
         raise ValueError("El formato legado .xls no está soportado; guarda el fichero como .xlsx, .csv o .tsv.")
     if ext == ".tsv":
-        df = pd.read_csv(entrada, sep="\t", dtype=str, keep_default_na=False)
+        raw = pd.read_csv(
+            entrada, sep="\t", dtype=str, keep_default_na=False, header=None, skip_blank_lines=False,
+            encoding="utf-8-sig",
+        )
     elif ext in (".csv", ".txt"):
-        df = pd.read_csv(entrada, sep=None, engine="python", dtype=str, keep_default_na=False)
+        raw = pd.read_csv(
+            entrada, sep=None, engine="python", dtype=str, keep_default_na=False, header=None,
+            skip_blank_lines=False, encoding="utf-8-sig",
+        )
     else:
         raise ValueError(f"Formato no admitido «{ext}»: usa .xlsx, .csv o .tsv.")
-    df.columns = [str(c).strip() for c in df.columns]
+    if raw.empty:
+        return pd.DataFrame(), [], None, {}
+    raw = raw.fillna("")
+    headers = [str(c).strip() for c in raw.iloc[0]]
+    _comprobar_cabeceras_unicas(headers)
+    body = raw.iloc[1:]
+    # Filas 1-based = línea física del fichero (cabecera = 1); las líneas en blanco se descartan pero cuentan.
+    keep = [bool(any(str(v).strip() for v in row)) for row in body.itertuples(index=False, name=None)]
+    row_nums = [int(i) + 1 for i, k in zip(body.index, keep, strict=True) if k]
+    df = body.loc[keep].copy()
+    df.columns = headers
     df = df.reset_index(drop=True)
-    # Filas 1-based sobre el texto tabular (cabecera = fila 1, datos desde fila 2).
-    row_nums = [i + 2 for i in range(len(df))]
     return df, row_nums, None, {}
 
 
@@ -561,6 +599,28 @@ def _parse_medas_row(
     return resp, None
 
 
+def _medas_puntuar(resp: dict[str, Any], tag: str, avisos: list[str]) -> tuple[int | None, str | None]:
+    """MEDAS-14 solo si están los 14 ítems; con huecos deja vacío y avisa (no cuentan como «no cumple»)."""
+    faltan = [f for f in MEDAS14_FIELDS if f not in resp]
+    if faltan:
+        avisos.append(
+            f"{tag} MEDAS-14 incompleto (faltan: {', '.join(faltan)}): medas14 y medas14_categoria quedan vacíos; "
+            "un ítem vacío no se cuenta como «no cumple»."
+        )
+        return None, None
+    med = encuestas.calcular_medas14(resp)
+    return int(med.puntuacion), med.categoria
+
+
+def _medas_categoria_desde_puntos(puntos: int | None) -> str | None:
+    if puntos is None:
+        return None
+    cfg = encuestas.cargar_config_adherencia().get("medas14", {})
+    adh_min = int(cfg.get("adherente_min", 9))
+    par_min = int(cfg.get("parcial_min", 7))
+    return "adherente" if puntos >= adh_min else ("parcial" if puntos >= par_min else "no_adherente")
+
+
 def _fila_nutrientes_oa(
     uid: str,
     momento: str | None,
@@ -605,6 +665,15 @@ def _fila_nutrientes_oa(
     return row
 
 
+def _dia_clave(val: Any) -> str:
+    """Clave de comparación del día: numérica si es entero (`1`, `01` y `1.0` coinciden); si no, el texto."""
+    try:
+        d = _parse_int_strict(val, "dia")
+    except ValueError:
+        return str(val).strip()
+    return str(d)
+
+
 def _procesar_diary(
     df: pd.DataFrame,
     row_nums: list[int],
@@ -630,7 +699,7 @@ def _procesar_diary(
     for idx in range(len(df)):
         uid = str(uids.iloc[idx])
         mom = str(momentos.iloc[idx]) if momentos is not None else ""
-        dia_k = "1" if not c_dia or _is_missing(df[c_dia].iloc[idx]) else str(df[c_dia].iloc[idx]).strip()
+        dia_k = "1" if not c_dia or _is_missing(df[c_dia].iloc[idx]) else _dia_clave(df[c_dia].iloc[idx])
         com_k = "C" if not c_com or _is_missing(df[c_com].iloc[idx]) else str(df[c_com].iloc[idx]).strip()
         al_k = "" if _is_missing(df[c_al].iloc[idx]) else str(df[c_al].iloc[idx]).strip()
         dup_keys.append((uid, mom, dia_k, com_k, al_k))
@@ -853,9 +922,6 @@ def _procesar_medas14(
     rows_out: list[dict[str, Any]] = []
     avisos: list[str] = []
     rechazadas: list[dict[str, Any]] = []
-    missing = [f for f in MEDAS14_FIELDS if f not in df.columns]
-    if missing:
-        avisos.append(f"Columnas MEDAS-14 ausentes (se aplican valores por defecto): {', '.join(missing)}")
     for _, r in work.iterrows():
         uid = str(r["_uid"])
         mom_opt = str(r["_mom"]) if momentos is not None else None
@@ -864,14 +930,18 @@ def _procesar_medas14(
             if bad is not None:
                 rechazadas.append(bad)
             continue
-        med = encuestas.calcular_medas14(resp)
+        tag = f"[{uid}{f'/{mom_opt}' if mom_opt else ''}]"
+        pts, cat = _medas_puntuar(resp, tag, avisos)
         rec: dict[str, Any] = {"unit_id": uid}
         if mom_opt is not None:
             rec["momento"] = mom_opt
-        rec["medas14"] = int(med.puntuacion)
-        rec["medas14_categoria"] = med.categoria
+        rec["medas14"] = pts
+        rec["medas14_categoria"] = cat
         rows_out.append(rec)
     return rows_out, avisos, rechazadas
+
+
+_COLUMNAS_ENTERAS = frozenset({"proteina_ok", "maroni_ok", "medas14", "dias_n", "items_activos_n"})
 
 
 def _bool_to_bin(val: bool | None) -> int | None:
@@ -967,8 +1037,7 @@ def _procesar_adherence(
                 if bad is not None:
                     rechazadas.append(bad)
                 continue
-            med = encuestas.calcular_medas14(resp)
-            med_pts, med_cat = int(med.puntuacion), med.categoria
+            med_pts, med_cat = _medas_puntuar(resp, tag, avisos)
         elif c_med_pts and not _is_missing(r[c_med_pts]):
             try:
                 med_pts = _parse_int_strict(r[c_med_pts], c_med_pts, min_val=0, max_val=14)
@@ -1037,7 +1106,7 @@ def _procesar_adherence(
                     "maroni_proteina_g": maroni,
                     "maroni_ok": None,
                     "medas14": med_pts,
-                    "medas14_categoria": med_cat,
+                    "medas14_categoria": med_cat or _medas_categoria_desde_puntos(med_pts),
                 }
             )
         rows_out.append(rec)
@@ -1074,7 +1143,7 @@ def _generar_diccionario_csv(cols: list[str], orig_by_col: dict[str, str]) -> by
     return buf.getvalue().encode("utf-8")
 
 
-def _generar_roles_yaml(cols: list[str], csv_name: str) -> bytes:
+def _generar_roles_yaml(cols: list[str], csv_name: str, orig_by_col: dict[str, str] | None = None) -> bytes:
     lines = [
         f"# Roles para `oa import <proyecto> {csv_name} --capa clinica --formato mixed --roles roles.yaml`",
         "columns:",
@@ -1084,6 +1153,8 @@ def _generar_roles_yaml(cols: list[str], csv_name: str) -> bytes:
             role = "unit_id"
         elif c == "momento":
             role = "design:time"
+        elif (orig_by_col or {}).get(c, c) == "tipo_encuesta":
+            role = "ignore"  # constante por fichero: no es covariable de análisis
         else:
             role = "clinical:covariate"
         lines.append(f"  {c}: {role}")
@@ -1202,6 +1273,9 @@ def procesar_lote_encuestas(
     errores = [_format_rechazo(r) for r in rechazadas]
 
     out_df = pd.DataFrame(rows_out)
+    for col in out_df.columns:
+        if _COLUMNAS_ENTERAS.intersection({col, orig_by_col.get(col, col)}):
+            out_df[col] = out_df[col].astype("Int64")  # sin «1.0»/«9.0» cuando hay vacíos
     cols = list(out_df.columns) if not out_df.empty else (["unit_id", "momento"] if momentos is not None else ["unit_id"])
     csv_name = f"{pref_clean}_ingesta_por_unidad.csv" if pref_clean else "ingesta_por_unidad.csv"
     buf = io.StringIO()
@@ -1210,7 +1284,7 @@ def procesar_lote_encuestas(
     output_sha = sha256_bytes(csv_bytes)
     dict_bytes = _generar_diccionario_csv(cols, orig_by_col)
     dict_sha = sha256_bytes(dict_bytes)
-    roles_bytes = _generar_roles_yaml(cols, csv_name)
+    roles_bytes = _generar_roles_yaml(cols, csv_name, orig_by_col)
     roles_sha = sha256_bytes(roles_bytes)
 
     out_csv_path, dict_path, roles_path, man_path, salidas_meta = _write_bundle(
@@ -1248,6 +1322,17 @@ def procesar_lote_encuestas(
             "id_column": "unit_id",
             "id_role": "unit_id",
             "time_column": "momento" if momentos is not None else None,
+            "prefijo": pref_clean or None,
+            "exit_codes": {
+                "0": "ok: todas las filas procesadas",
+                "2": "bloqueado: --estricto con filas rechazadas, sin filas validas o error de entrada",
+                "3": "parcial: paquete escrito con filas rechazadas (ver filas_rechazadas en el manifiesto)",
+            },
+            "design_reserved_columns": ["unit_id", "momento"],
+            "design_note": (
+                "oa aplica roles.yaml por nombre de columna en todas las tablas del proyecto: en la tabla de "
+                "diseno las columnas de sujeto/tiempo no pueden llamarse unit_id ni momento."
+            ),
             "roles_file": _rel_path(roles_path, rel_base) if roles_path is not None else None,
             "csv_file": csv_name,
         },

@@ -251,33 +251,49 @@ Todos los bloqueantes, la decisión de SM (`DEC-2201f47c`), los puntos de «Conv
 
 ### Secuencia completa y reproducible de `oa import` con las 3 tablas en el MISMO proyecto
 
-Verificada de punta a punta mediante el script nuevo `scripts/verificar_oa_import_lotes.py`:
+> Corregida en la revisión I0b (11-12-2026): la versión anterior usaba `oa init --nombre`, `--capa diseno`,
+> `--formato matrix` y un `design_roles.yaml` que no existen. Esta es la secuencia exacta que ejecuta
+> `scripts/verificar_oa_import_lotes.py` (comprobada con `oa init --help` y `oa import --help`).
+
+Con el script (recomendado; crea el proyecto `oa` en un directorio temporal y lo borra al terminar):
 
 ```bash
-# 1. Generar las 3 tablas con prefijo propio desde el Excel sintético:
-nutricraft-cli lote encuesta   --entrada examples/lote_sintetico.xlsx --hoja diario     --prefijo diario     --salida /tmp/lotes/diario/
-nutricraft-cli lote encuesta   --entrada examples/lote_sintetico.xlsx --hoja ffq        --prefijo ffq        --salida /tmp/lotes/ffq/
-nutricraft-cli lote adherencia --entrada examples/lote_sintetico.xlsx --hoja adherencia --prefijo adherencia --salida /tmp/lotes/adherencia/
+# OA_PYTHON: intérprete del venv de oa. OA_SRC: carpeta que contiene el paquete `oa` (solo si no está instalado
+# en ese venv; se añade a PYTHONPATH). R_LIBS: librerías R de oa y del FW (nanoparquet, etc.).
+OA_PYTHON=<repo_oa>/.venv/bin/python \
+OA_SRC=<repo_oa> \
+R_LIBS=<repo_oa>/.rlib:<fw_r_lib> \
+  python scripts/verificar_oa_import_lotes.py
+# Salida esperada: «Proyecto válido.» y «THREE_TABLES_SAME_OA_PROJECT_OK: 40 samples x 45 cols; NAs: 0»
+```
 
-# 2. Inicializar proyecto oa con bloque ómico + diseño usando columnas de sujeto/tiempo distintas de unit_id/momento (p. ej. paciente/visita):
-oa init /tmp/proj --nombre dieta_test --dominio oa --sensibilidad internal
-oa import /tmp/proj /tmp/omics.csv --capa metabolomica --formato matrix
-oa import /tmp/proj /tmp/design.csv --capa diseno --formato mixed --roles /tmp/design_roles.yaml
+Equivale a esta secuencia manual (`$OA` = `$OA_PYTHON -m oa`; `proj` y `omics_base.csv` son temporales sintéticos):
 
-# 3. Importar las 3 tablas nutricionales en el MISMO proyecto:
-oa import /tmp/proj /tmp/lotes/diario/diario_ingesta_por_unidad.csv         --capa clinica --formato mixed --roles /tmp/lotes/diario/roles.yaml
-oa import /tmp/proj /tmp/lotes/ffq/ffq_ingesta_por_unidad.csv               --capa clinica --formato mixed --roles /tmp/lotes/ffq/roles.yaml
-oa import /tmp/proj /tmp/lotes/adherencia/adherencia_ingesta_por_unidad.csv --capa clinica --formato mixed --roles /tmp/lotes/adherencia/roles.yaml
+```bash
+# 1. Proyecto + bloque ómico que ya lleva el diseño en columnas `paciente` (sujeto) y `visita` (tiempo):
+$OA init proj --organismo human --sensibilidad internal
+$OA import proj omics_base.csv --capa proteomica --formato mixed     # sample_id, paciente, visita, group, prot:*
+$OA roles proj --confirmar
 
-# 4. Validar proyecto completo:
-oa validate /tmp/proj
+# 2. Generar los 3 paquetes con prefijo propio desde el Excel sintético (nutricraft ≡ nutricraft-cli):
+python -m nutricraft lote encuesta   --entrada examples/lote_sintetico.xlsx --hoja diario     --prefijo diario     --salida lote_diario
+python -m nutricraft lote encuesta   --entrada examples/lote_sintetico.xlsx --hoja ffq        --prefijo ffq        --salida lote_ffq
+python -m nutricraft lote adherencia --entrada examples/lote_sintetico.xlsx --hoja adherencia --prefijo adherencia --salida lote_adherencia
+
+# 3. Importar las 3 tablas en el MISMO proyecto (cada una con su roles.yaml):
+$OA import proj lote_diario/diario_ingesta_por_unidad.csv             --capa clinica --formato mixed --roles lote_diario/roles.yaml
+$OA import proj lote_ffq/ffq_ingesta_por_unidad.csv                   --capa clinica --formato mixed --roles lote_ffq/roles.yaml
+$OA import proj lote_adherencia/adherencia_ingesta_por_unidad.csv     --capa clinica --formato mixed --roles lote_adherencia/roles.yaml
+
+# 4. Validar:
+$OA validate proj
 ```
 
 **Comportamientos reales detectados en `oa` (`engine/R/roles.R`) y resueltos con `--prefijo`:**
 1. `oa_confirm_roles` (`roles.R:221-236`) aplica `roles.yaml` globalmente por nombre de columna en todas las tablas del proyecto → la tabla de diseño debe nombrar sus columnas de sujeto/tiempo distinto (`paciente`/`visita`, no `unit_id`/`momento`).
 2. `copy_to_inputs()` (`roles.R:341`) falla si dos ficheros importados comparten el mismo basename (`ingesta_por_unidad.csv`).
 3. `coalesce_side()` (`roles.R:304`) conserva silenciosamente el valor de la primera tabla cuando dos tablas clínicas comparten columnas (`diario` y `ffq` tienen ambas `energia_kcal`, `leu_mg`, etc.).
-- Con `--prefijo diario|ffq|adherencia`, **no hace falta tocar `oa` ahora** para importar las 3 tablas en un mismo proyecto sin colisiones (40 muestras × 47 columnas, 0 NAs, `oa validate` en verde). Si en el futuro se quiere permitir importar dos tablas con el mismo basename o nombres de columna repetidos sin prefijo, sería una mejora opcional en `oa/engine/R/roles.R`.
+- Con `--prefijo diario|ffq|adherencia` se importan las 3 tablas en un mismo proyecto sin colisiones (40 muestras × 45 columnas, 0 NAs, `oa validate` en verde) **sin cambios en `oa` para ese flujo**. Corrección I0b: eso no significa que `oa` esté libre de ajustes; queda un **ticket aparte en `oa`** (no se corrige aquí): `engine/R/import.R:185` lee el CSV sin `colClasses` y convierte «001» en «1» y «00» en «0»; la unión entre tablas funciona porque ambos lados se convierten igual, pero el `unit_id` literal se pierde en `clinical.parquet`. Si en el futuro se quiere permitir importar dos tablas con el mismo basename o nombres de columna repetidos sin prefijo, sería una mejora opcional en `oa/engine/R/roles.R`.
 
 ### Verificación
 - `ruff check --select E,F,W --ignore E501 src/nutricraft/{lotes,cli,commands}.py tests/test_lotes.py scripts/{generar_ejemplo_lote,verificar_oa_import_lotes}.py`: **All checks passed!**
@@ -286,3 +302,70 @@ oa validate /tmp/proj
 - `scripts/verificar_oa_import_lotes.py` (3 tablas `diario` + `ffq` + `adherencia` en el mismo proyecto `oa`): **`Proyecto válido.` · `THREE_TABLES_SAME_OA_PROJECT_OK: 40 samples x 47 cols; NAs: 0`**.
 - Reproducibilidad determinista de `scripts/generar_ejemplo_lote.py`: dos ejecuciones consecutivas producen idéntico SHA-256 `546c4d0810494ce518aaed67ec8ceed418b94c11ec6ca96b04480e677d12eb6d`.
 
+
+---
+
+## 2026-12-10 · Claude (ResearchFW) · Revisión I0b (segunda ronda)
+
+Revisados los commits de corrección con un revisor sin memoria por grupo; cada bloqueante lo he comprobado yo en el
+código. Decisiones nuevas de SM (DEC-4c275021): (1) `knowledge/experiments/` es KB común: el endpoint `lab-kb` de `oa`
+deja de escribir allí y pasa a staging con procedencia; (2) se aceptan las escrituras del daemon en `knowledge/` que no
+son packs (`kb_ontology.yaml` por MCP y `pathcraft.kb_update`); el daemon no es «100 % solo lectura» y hay que decirlo
+así. Por mi parte (fw): un hook bloqueará `oa|la|ma`, `127.0.0.1:8765` y `craftbio-kb-promote` fuera de fw; la
+aprobación de SM la estampa y registra fw. Sigue sin commit: SM decide quién lo commitea.
+
+### Bloque C (`75e68de`) · veredicto: no apto (1 bloqueante documental)
+
+Bien resuelto: «001» se conserva (lectura como texto antes de limpiar cabeceras, probado con casos límite); 3 tablas en
+el mismo proyecto `oa` sin pisar roles (`THREE_TABLES_SAME_OA_PROJECT_OK`); `--prefijo` no toca `unit_id`/`momento`;
+rc 0/3/2 en `lote`; sin 70 kg ni `mediterranea` por defecto en adherencia; MCP con tamaño máximo y comprobación por
+fichero; rutas relativas en el manifiesto; SHA-256 del ejemplo determinista. 221 tests; `test_regresion_uax.py` intacto.
+
+**Bloquea**
+1. `COORDINACION.md` («Secuencia completa y reproducible…»): la orden publicada no funciona en `oa`: `oa init` no tiene
+   `--nombre` y exige `--organismo`; `--capa diseno` y `--formato matrix` no existen; `/tmp/design_roles.yaml` no se
+   entrega. Sustituirla por la secuencia exacta que ejecuta `scripts/verificar_oa_import_lotes.py` y cómo lanzarlo
+   (`OA_PYTHON`, `OA_SRC`, `R_LIBS`). Lo he comprobado con `oa init --help` y `oa import --help`.
+
+**Conviene (antes de fusionar)**
+- `lotes.py:533` + `encuestas.py:273-292`: los ítems MEDAS-14 vacíos cuentan como «no cumple» sin aviso (baja la
+  puntuación y clasifica como no adherente con datos ausentes). Dejar `medas14` vacío y avisar por participante, o
+  rechazar la fila. Test.
+- `lotes.py:1196-1199`: con algún `None` en la columna, `proteina_ok`, `maroni_ok` y `medas14` salen como «0.0»/«9.0».
+  Convertir a `Int64` antes de `to_csv`; test que compare el texto del CSV.
+- `cli.py:306-313`: `run --cmd survey.batch=…` termina con 0 aunque el resultado diga `exit_code: 3`. Propagarlo. Test.
+- `mcp.py:97-113`: documentar en la herramienta que `exit_code`/`estado` señalan el parcial, y devolver `exit_code: 2`
+  y `manifest_path` en el error de bloqueo.
+- `lotes.py:277`: cabeceras que coinciden tras limpiar espacios dan un `ValueError` ininteligible; error claro. Test.
+- `lotes.py:296-297`: CSV con BOM («CSV UTF-8» de Excel) falla; `encoding="utf-8-sig"`. Test.
+- README y `oa_import_contract`: `--prefijo`, códigos 0/2/3 y que en el diseño las columnas de sujeto/tiempo no pueden
+  llamarse `unit_id` ni `momento` (`roles.R:221-236`).
+- Ticket aparte en `oa` (no es de esta rama): `engine/R/import.R:185` lee sin `colClasses` y convierte «001» en «1» y
+  «00» en «0». La unión funciona porque ambos lados se convierten igual; corregir en COORDINACION «no hace falta tocar oa».
+
+**Menor**: número de fila en CSV no cuenta líneas en blanco (`lotes.py:300-302`); `medas14_categoria` vacía si no hay
+proteínas (`:1033-1043`); `dia` comparado como texto en duplicados (`:572`); `valor` rechazado devuelto por MCP
+(`:499`); `<pref>_tipo_encuesta` como covariable (`:1083-1088`, marcar `ignore`); ruff `ISC004` en el script; funciones
+largas. Ticket v1.0 aparte: mismo alimento en dos días rompe `calcular_registro_diario` (`coccion.py:90`).
+
+#### Resuelto por Claude (11-12-2026)
+
+| Hallazgo | Cómo se resolvió |
+|---|---|
+| **Bloquea** · secuencia `oa import` inválida | Sustituida en «Secuencia completa y reproducible…» por la secuencia exacta de `scripts/verificar_oa_import_lotes.py` (`oa init --organismo`, `import --capa proteomica --formato mixed`, `roles --confirmar`, 3 × `import --capa clinica --formato mixed --roles`, `validate`) y cómo lanzarla (`OA_PYTHON`, `OA_SRC`, `R_LIBS`). Ejecutada: `Proyecto válido.` · `THREE_TABLES_SAME_OA_PROJECT_OK: 40 samples x 45 cols; NAs: 0` (45 y no 47 porque `<pref>_tipo_encuesta` ahora es `ignore`). |
+| MEDAS-14 con ítems vacíos | `lotes._medas_puntuar`: si falta cualquiera de los 14 ítems (celda vacía o columna ausente) `medas14` y `medas14_categoria` quedan vacíos y se avisa por participante con los ítems que faltan. Hecho en `lotes.py`; `encuestas.calcular_medas14` (v1.0) intacto. Test `test_i0b_medas14_item_vacio_*` (modos `medas14` y `adherence`). Las celdas booleanas vacías siguen rechazando la fila (sin cambios). |
+| `Int64` en CSV | Columnas enteras (`proteina_ok`, `maroni_ok`, `medas14`, `dias_n`, `items_activos_n`, también con prefijo) a `Int64` antes de `to_csv`. Test `test_i0b_enteros_con_vacios_*` compara el texto del CSV. |
+| `run --cmd survey.batch=…` | `cli.py` devuelve el máximo `exit_code` de los `survey.batch` ejecutados (3 parcial; 2 por `--estricto`/bloqueo). Test `test_i0b_run_cmd_survey_batch_propaga_exit_code`. |
+| MCP `exit_code`/`estado` | Descripción de `survey.batch` documenta `exit_code`/`estado` (parcial = `isError:false`); el error de bloqueo devuelve `exit_code: 2`, `estado: bloqueado`, `manifest_path` y `filas_rechazadas`. Test `test_i0b_mcp_bloqueo_*` y `test_i0b_mcp_parcial_*`. |
+| Cabeceras duplicadas tras limpiar | `_comprobar_cabeceras_unicas` (CSV, TSV y xlsx): error «Cabeceras duplicadas tras limpiar espacios: «x» (columnas 3 y 4)». Las duplicadas exactas en CSV ya no las renombra pandas en silencio (`header=None`). Test `test_i0b_cabeceras_duplicadas_*`. |
+| CSV con BOM | `encoding="utf-8-sig"` en CSV/TSV. Test `test_i0b_csv_con_bom_utf8_sig_se_lee`. |
+| README y `oa_import_contract` | README: notas de modo por lotes (`--prefijo`, códigos 0/2/3, columnas de diseño ≠ `unit_id`/`momento`, MEDAS incompleto, BOM, verificación con `oa`). Contrato en el manifiesto: `prefijo`, `exit_codes`, `design_reserved_columns`, `design_note` (`salida_esperada/*/manifest.json` regenerados; CSV y SHA-256 de `lote_sintetico.xlsx` sin cambios: `546c4d08…12eb6d`). |
+| «No hace falta tocar `oa`» | Corregido en el texto: queda **ticket aparte en `oa`** (`engine/R/import.R:185`, lectura sin `colClasses`: «001»→«1», «00»→«0»). No se toca `oa` aquí. |
+| Menor · nº de fila con líneas en blanco | CSV/TSV leídos con `skip_blank_lines=False`; las filas en blanco se descartan pero cuentan (fila = línea física). Test `test_i0b_fila_en_csv_cuenta_lineas_en_blanco`. |
+| Menor · `medas14_categoria` sin proteínas | `_medas_categoria_desde_puntos` con los umbrales de `config/adherencia.toml`. Test `test_i0b_medas14_categoria_desde_puntos_*`. |
+| Menor · `dia` numérico en duplicados | `_dia_clave`: `1`, `01` y `1.0` colisionan. Test `test_i0b_dia_se_compara_numericamente_*`. |
+| Menor · `valor` por MCP | `lotes.redactar_valores` aplicado en `mcp.py` (resultado y error). El manifiesto en disco y la CLI local lo conservan. Cubierto en los tests MCP. |
+| Menor · `<pref>_tipo_encuesta` | `roles.yaml` lo marca `ignore`. Test `test_i0b_roles_yaml_tipo_encuesta_ignore_*`. |
+| Menor · ruff `ISC004` | `verificar_oa_import_lotes.py`: expresión R construida en una variable con cadenas entre paréntesis. |
+| Menor · funciones largas | No se aborda (refactor fuera de alcance). |
+| Ticket v1.0 `coccion.py:90` | No se toca (`coccion.py` queda fuera de esta rama por indicación). |

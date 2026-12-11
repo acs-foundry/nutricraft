@@ -751,7 +751,10 @@ COMMANDS: dict[str, CommandSpec] = {
             summary=(
                 "Procesa por lotes un Excel (.xlsx) o CSV/TSV de N participantes (encuesta diario/FFQ o "
                 "adherencia/MEDAS-14), preservando el unit_id literal y emitiendo ingesta_por_unidad.csv, "
-                "diccionario.csv, manifest.json (SHA-256 y filas rechazadas) y roles.yaml para `oa import`."
+                "diccionario.csv, manifest.json (SHA-256 y filas rechazadas) y roles.yaml para `oa import`. "
+                "El resultado trae `exit_code` y `estado`: exit_code 0 = ok; 3 / `parcial_con_rechazos` = paquete "
+                "escrito pero con filas rechazadas (isError=false: revisa `estado` y `filas_rechazadas`); "
+                "2 = bloqueado (--estricto o sin filas validas; isError=true con `manifest_path`)."
             ),
             input_schema={
                 "type": "object",

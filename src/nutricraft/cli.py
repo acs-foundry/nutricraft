@@ -310,7 +310,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Error: {e}", file=sys.stderr)
             return 2
         _emit(results[0]["result"] if len(results) == 1 else results, True)
-        return 0
+        # survey.batch señala parciales (3) por `exit_code`: se propaga el peor código de salida
+        return max(
+            [int(r["result"].get("exit_code", 0)) for r in results if r["command"] == "survey.batch"] or [0]
+        )
 
     # --- Backward compatible `menu` command (exact contract verified by tests/test_api.py & test_criterio_final.py) ---
     if a.orden == "menu":

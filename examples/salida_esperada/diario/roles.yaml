@@ -2,7 +2,7 @@
 columns:
   unit_id: unit_id
   momento: design:time
-  tipo_encuesta: clinical:covariate
+  tipo_encuesta: ignore
   dias_n: clinical:covariate
   energia_kcal: clinical:covariate
   proteina_g: clinical:covariate

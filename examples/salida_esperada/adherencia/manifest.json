@@ -14,6 +14,17 @@
     "id_column": "unit_id",
     "id_role": "unit_id",
     "time_column": "momento",
+    "prefijo": null,
+    "exit_codes": {
+      "0": "ok: todas las filas procesadas",
+      "2": "bloqueado: --estricto con filas rechazadas, sin filas validas o error de entrada",
+      "3": "parcial: paquete escrito con filas rechazadas (ver filas_rechazadas en el manifiesto)"
+    },
+    "design_reserved_columns": [
+      "unit_id",
+      "momento"
+    ],
+    "design_note": "oa aplica roles.yaml por nombre de columna en todas las tablas del proyecto: en la tabla de diseno las columnas de sujeto/tiempo no pueden llamarse unit_id ni momento.",
     "roles_file": "roles.yaml",
     "csv_file": "ingesta_por_unidad.csv"
   },

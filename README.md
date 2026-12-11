@@ -123,6 +123,26 @@ nutricraft-cli lote encuesta --entrada examples/lote_sintetico.xlsx --hoja diari
 nutricraft-cli lote adherencia --entrada examples/lote_sintetico.xlsx --salida ./out_adherencia/
 ```
 
+Batch mode notes:
+
+- `--prefijo <p>` (`prefijo` in `survey.batch`) prefixes the CSV file name and every measure column
+  (`<p>_energia_kcal`, …) but never `unit_id` or `momento`; use one prefix per survey (`diario`, `ffq`, `adherencia`) to
+  import several tables into the **same** `oa` project without file-name or column collisions. The per-file constant
+  `<p>_tipo_encuesta` is marked `ignore` in `roles.yaml`.
+- Exit codes (also `exit_code` in the manifest and in the tool result; `run --cmd survey.batch=…` propagates them):
+  `0` all rows processed; `3` package written but some rows rejected (`estado: parcial_con_rechazos`, see
+  `filas_rechazadas`); `2` blocked (`--estricto` with rejected rows, no valid rows, or invalid input). Over MCP a
+  partial result is `isError: false`, so check `exit_code`/`estado`; a block is `isError: true` with `exit_code: 2` and
+  `manifest_path`. MCP never returns the raw rejected `valor`.
+- `oa` applies `roles.yaml` by column name across all tables of a project: in the design/omics table the subject and
+  time columns must **not** be called `unit_id` or `momento` (use e.g. `paciente`/`visita`).
+- A MEDAS-14 with any empty item leaves `medas14` and `medas14_categoria` empty and adds a per-participant warning
+  (an empty item is never counted as "does not comply"). CSV input may be UTF-8 with BOM; duplicate headers after
+  trimming spaces are rejected with an explicit error.
+- End-to-end check against `oa` (synthetic data only): `OA_PYTHON=<oa_venv>/bin/python OA_SRC=<oa_repo>
+  R_LIBS=<oa_repo>/.rlib:<fw_r_lib> python scripts/verificar_oa_import_lotes.py`
+  (full sequence in `COORDINACION.md`).
+
 ### 3. Hardened MCP Server (STDIO JSON-RPC 2.0)
 
 Compatible with Claude Desktop, Cursor, Antigravity, and `craft_box.py`:

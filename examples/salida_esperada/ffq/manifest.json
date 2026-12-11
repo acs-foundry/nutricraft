@@ -18,6 +18,17 @@
     "id_column": "unit_id",
     "id_role": "unit_id",
     "time_column": "momento",
+    "prefijo": null,
+    "exit_codes": {
+      "0": "ok: todas las filas procesadas",
+      "2": "bloqueado: --estricto con filas rechazadas, sin filas validas o error de entrada",
+      "3": "parcial: paquete escrito con filas rechazadas (ver filas_rechazadas en el manifiesto)"
+    },
+    "design_reserved_columns": [
+      "unit_id",
+      "momento"
+    ],
+    "design_note": "oa aplica roles.yaml por nombre de columna en todas las tablas del proyecto: en la tabla de diseno las columnas de sujeto/tiempo no pueden llamarse unit_id ni momento.",
     "roles_file": "roles.yaml",
     "csv_file": "ingesta_por_unidad.csv"
   },
@@ -44,7 +55,7 @@
     "roles.yaml": {
       "file": "roles.yaml",
       "path": "roles.yaml",
-      "sha256": "01466ba4d777d81e26ef40e6896d1ffcdb204437eebd74a8dece81583e365b9d"
+      "sha256": "868a11d6bf88c09742597df53062ef261a4225a8163d11096ce2ceed8c4f00a4"
     }
   },
   "n_input_rows": 480,
@@ -100,7 +111,7 @@
   "input_sha256": "546c4d0810494ce518aaed67ec8ceed418b94c11ec6ca96b04480e677d12eb6d",
   "output_sha256": "558f22aef0d35522bbfea3d6007189dec3551ed522fd7eb751ef3033bf77b54c",
   "diccionario_sha256": "bff1399353f894717fe0763c11105537305f06b153c60ea142c330b17edac314",
-  "roles_sha256": "01466ba4d777d81e26ef40e6896d1ffcdb204437eebd74a8dece81583e365b9d",
+  "roles_sha256": "868a11d6bf88c09742597df53062ef261a4225a8163d11096ce2ceed8c4f00a4",
   "filas_rechazadas": [],
   "errores": [],
   "avisos": []
