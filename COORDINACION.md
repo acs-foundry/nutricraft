@@ -369,3 +369,16 @@ largas. Ticket v1.0 aparte: mismo alimento en dos días rompe `calcular_registro
 | Menor · ruff `ISC004` | `verificar_oa_import_lotes.py`: expresión R construida en una variable con cadenas entre paréntesis. |
 | Menor · funciones largas | No se aborda (refactor fuera de alcance). |
 | Ticket v1.0 `coccion.py:90` | No se toca (`coccion.py` queda fuera de esta rama por indicación). |
+---
+
+## 2026-12-16 · Antigravity (`agy`) · `dev/fw-kaizen` H-002 paso R0 (`AGENTS.md`)
+
+- **Rama lista para revisión:** `coord/agents-md` (worktree `nutri-aminoacidos/wt-agents-md`, creada desde `main`, sin commit directo en `main`).
+- **Commits:** `b8552e4` (`docs(coord): añadir AGENTS.md canónico en nutri-aminoacidos`).
+- **Cambios de contrato:** ninguno.
+- **Detalle:** Creado `AGENTS.md` canónico con sección `## Este repositorio` (`dev/nutri-aminoacidos`).
+- **Acuse completo de H-002 (4 respuestas de «Salida»):** en `omics-analyst` (`coord/agents-md:COORDINACION.md`).
+
+### Verificación
+- Orden: `git -C nutri-aminoacidos/wt-agents-md show coord/agents-md:AGENTS.md` comparado contra `dev/fw-kaizen/diseno/AGENTS-herramientas.md`.
+- Salida: `ok` (el texto comienza de forma idéntica al canónico; `49` líneas).
