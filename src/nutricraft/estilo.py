@@ -8,7 +8,9 @@ from __future__ import annotations
 import html
 from pathlib import Path
 
-ASSETS = Path(__file__).resolve().parents[2] / "assets"
+from .rutas import raiz_paquete
+
+ASSETS = raiz_paquete() / "assets"
 LOGO = ASSETS / "nutricraft_logo.svg"
 MARCA = ASSETS / "nutricraft_icon.svg"
 FAVICON = ASSETS / "nutricraft_icon.svg"

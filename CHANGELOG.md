@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Añadido
+- Lanzador congelable de escritorio en proceso (`src/nutricraft/lanzador_app.py`) y resolución única de rutas compatible con PyInstaller (`src/nutricraft/rutas.py`).
+- Empaquetado PyInstaller onedir (`packaging/nutricraft.spec`), instalador Windows Inno Setup por usuario (`packaging/nutricraft.iss`), empaquetador macOS `.dmg` (`packaging/crear_dmg.sh`) y flujo de CI con release borrador (`.github/workflows/instaladores.yml`).
+- Guía de instalación y primer arranque sin firma digital en español (`docs/instalar.md`).
+
 ## 1.1.0 · 2026-11-29
 
 Nuevo nombre: **NutriCraft** (antes NutriUAX). Los nombres de la v1.0 siguen funcionando con aviso de obsolescencia.

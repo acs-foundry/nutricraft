@@ -20,8 +20,9 @@ from .commands import COMMANDS, dispatch, parse_cmd_spec
 from .mcp import serve_stdio
 from .sandbox import PathSandbox, SandboxError
 from . import entorno
+from .rutas import raiz_paquete
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = raiz_paquete()
 
 
 def _emit(data: object, as_json: bool = True) -> None:

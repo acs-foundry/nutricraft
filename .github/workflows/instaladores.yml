@@ -1,0 +1,125 @@
+name: Instaladores NutriCraft
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias y PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]" pyinstaller
+      - name: Tests unitarios y regresión clínica v1.0
+        run: python -m pytest -q
+      - name: Construir paquete onedir con PyInstaller
+        run: pyinstaller --noconfirm packaging/nutricraft.spec
+      - name: Probar ejecutables construidos (CLI y salud web)
+        shell: pwsh
+        run: |
+          .\dist\NutriCraft\nutricraft-cli.exe dieta --perfil erc_nd --peso 72 --dias 1 | Out-Null
+          $p = Start-Process -FilePath ".\dist\NutriCraft\NutriCraft.exe" -ArgumentList "--port","8533","--sin-navegador" -PassThru
+          try {
+            $ok = $false
+            for ($i = 0; $i -lt 90; $i++) {
+              try {
+                $r = Invoke-WebRequest -Uri "http://127.0.0.1:8533/_stcore/health" -UseBasicParsing -TimeoutSec 2
+                if ($r.Content -match "ok") { $ok = $true; break }
+              } catch { Start-Sleep -Seconds 1 }
+            }
+            if (-not $ok) { throw "NutriCraft no respondió ok en /_stcore/health en 90 s" }
+          } finally {
+            Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          }
+      - name: Generar instalador Inno Setup (.exe)
+        shell: pwsh
+        run: |
+          $ver = if ($env:GITHUB_REF_NAME -match '^v(.+)$') { $matches[1] } else { "1.1.0" }
+          iscc "/DMyAppVersion=$ver" packaging\nutricraft.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalador-windows-x64
+          path: dist/NutriCraft-*-windows-x64-setup.exe
+
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-14
+            arch: arm64
+          - runner: macos-13
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias y PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]" pyinstaller
+      - name: Tests unitarios y regresión clínica v1.0
+        run: python -m pytest -q
+      - name: Construir paquete onedir con PyInstaller
+        run: pyinstaller --noconfirm packaging/nutricraft.spec
+      - name: Probar ejecutables construidos (CLI y salud web)
+        run: |
+          ./dist/NutriCraft/nutricraft-cli dieta --perfil erc_nd --peso 72 --dias 1 > /dev/null
+          ./dist/NutriCraft/NutriCraft --port 8533 --sin-navegador &
+          PID=$!
+          trap "kill $PID 2>/dev/null || true" EXIT
+          OK=0
+          for i in $(seq 1 90); do
+            if curl -sf http://127.0.0.1:8533/_stcore/health | grep -q ok; then
+              OK=1
+              break
+            fi
+            sleep 1
+          done
+          test "$OK" -eq 1
+      - name: Construir .dmg
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          if [ "$VER" = "$GITHUB_REF_NAME" ]; then VER="1.1.0"; fi
+          bash packaging/crear_dmg.sh "$VER" "${{ matrix.arch }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalador-macos-${{ matrix.arch }}
+          path: dist/NutriCraft-*-macos-${{ matrix.arch }}.dmg
+
+  release-draft:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Calcular SHA256SUMS.txt
+        working-directory: artifacts
+        run: sha256sum NutriCraft-* > SHA256SUMS.txt
+      - name: Crear release borrador
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" artifacts/* \
+            --title "NutriCraft $GITHUB_REF_NAME" \
+            --notes "Instaladores sin firma digital (Windows y macOS). Consulta docs/instalar.md para el primer arranque." \
+            --draft \
+            --prerelease

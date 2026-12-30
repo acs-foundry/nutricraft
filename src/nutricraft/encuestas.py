@@ -27,8 +27,9 @@ except ModuleNotFoundError:  # pragma: no cover
 
 from . import base_fdc, coccion, equivalencias as eq
 from .composicion import AMINOACIDOS, NUTRIENTES, Composicion
+from .rutas import raiz_paquete
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = raiz_paquete()
 
 # Categorías estándar del FFQ PREDIMED-Plus → raciones/día (Fernández-Ballart et al., Br J Nutr 2010)
 FRECUENCIAS_FFQ: dict[str, float] = {

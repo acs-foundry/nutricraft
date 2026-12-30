@@ -15,8 +15,9 @@ except ModuleNotFoundError:  # pragma: no cover - Python 3.10
     import tomli as tomllib
 
 from .objetivos import COMIDAS, Perfil
+from .rutas import raiz_paquete
 
-DIR_PERFILES = Path(__file__).resolve().parents[2] / "config" / "perfiles"
+DIR_PERFILES = raiz_paquete() / "config" / "perfiles"
 AMBITOS = {"estudio", "clinico", "hogar"}
 RANGOS = {"proteina_gkg", "grasa_pct", "hc_pct", "ajuste_pct", "edad"}
 MODOS_ENERGIA = {"mifflin", "eer_iom_2005"}

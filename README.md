@@ -56,6 +56,10 @@ NutriCraft runs **100 % locally** with zero cloud telemetry, zero patient data l
 
 ---
 
+## Descargar e instalar (instaladores sin Python)
+
+Para usuarios finales (Windows y macOS), el flujo `.github/workflows/instaladores.yml` genera instaladores `.exe` (por usuario, sin permisos de administrador) y `.dmg` (Apple Silicon y x86_64) en una release borrador. Consulta la guía paso a paso en español en [docs/instalar.md](docs/instalar.md).
+
 ## Installation
 
 ```bash

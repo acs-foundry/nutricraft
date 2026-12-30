@@ -14,13 +14,14 @@ from pathlib import Path
 
 import pandas as pd
 from . import entorno
+from .rutas import raiz_paquete
 
 try:
     import tomllib
 except ModuleNotFoundError:  # Python 3.10
     import tomli as tomllib
 
-DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+DATA_DIR = raiz_paquete() / "data"
 
 MACROS = ["kcal", "proteina", "grasa", "agsat", "hc", "fibra"]
 MINERALES = ["sodio", "potasio", "fosforo", "calcio"]  # mg/100 g

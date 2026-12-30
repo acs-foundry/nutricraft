@@ -22,8 +22,9 @@ import pandas as pd
 from . import base_fdc
 from . import equivalencias as eq
 from .composicion import AMINOACIDOS, MACROS, MINERALES, NUTRIENTES
+from .rutas import raiz_paquete
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = raiz_paquete()
 
 # alérgenos declarados en la biblioteca → nombres UE-14 de NutriCraft
 ALERGENOS_BIBLIOTECA = {"lacteos": "leche", "leche": "leche", "huevo": "huevo", "gluten": "gluten",

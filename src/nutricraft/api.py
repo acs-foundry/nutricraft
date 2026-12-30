@@ -13,8 +13,9 @@ from pathlib import Path
 
 from . import composicion, equivalencias as eq, hogar as h, recetas as rc
 from .objetivos import PERFILES
+from .rutas import raiz_paquete
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = raiz_paquete()
 VERSION = "1"
 AMBITOS_POR_MODO = {"hogar": {"hogar"}, "consulta": {"hogar", "clinico", "estudio"}, "estudio": {"estudio", "clinico"}}
 

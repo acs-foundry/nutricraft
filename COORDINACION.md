@@ -382,3 +382,21 @@ largas. Ticket v1.0 aparte: mismo alimento en dos días rompe `calcular_registro
 ### Verificación
 - Orden: `git -C nutri-aminoacidos/wt-agents-md show coord/agents-md:AGENTS.md` comparado contra `dev/fw-kaizen/diseno/AGENTS-herramientas.md`.
 - Salida: `ok` (el texto comienza de forma idéntica al canónico; `49` líneas).
+
+
+---
+
+## 2026-12-30 · Antigravity (`agy`) · H-001 (`T56`) · Instaladores Windows (.exe) y macOS (.dmg)
+
+- **Rama y worktree:** `t56-instaladores` (`../wt-t56-instaladores`, creada desde `main` `5efbc8d`; sin fusión ni `git push`).
+- **Desviación menor respecto a `H-001.md`:** `src/nutricraft/lanzador.py` ya existía en el repo (lanzador web systemd de Linux, T30), por lo que el lanzador congelable de escritorio se creó en `src/nutricraft/lanzador_app.py` (junto con `src/nutricraft/rutas.py`) sin tocar `lanzador.py`.
+- **Entregado:**
+  - `src/nutricraft/rutas.py`: `raiz_paquete()` compatible con `sys._MEIPASS` (PyInstaller) y ejecución normal; reutilizado por `composicion.py`, `perfiles.py`, `estilo.py`, `recetas.py`, `encuestas.py`, `api.py` y `cli.py`.
+  - `src/nutricraft/lanzador_app.py`: arranca Streamlit en el mismo proceso (`streamlit.web.bootstrap.run`), escucha solo en `127.0.0.1` en puerto libre, desactiva telemetría (`browser.gatherUsageStats=False`), abre el navegador cuando `/_stcore/health` responde `200` (salvo `--sin-navegador`/`--headless`).
+  - `packaging/nutricraft.spec` (PyInstaller onedir con `NutriCraft` windowed y `nutricraft-cli` console), `packaging/nutricraft.iss` (Inno Setup por usuario, `PrivilegesRequired=lowest`), `packaging/crear_dmg.sh` (`hdiutil` `.dmg` con `/Applications`).
+  - `.github/workflows/instaladores.yml`: `workflow_dispatch` y etiquetas `v*`; `permissions: contents: read` por defecto (`write` solo en `release-draft`); matriz Windows + macOS (`macos-14` arm64, `macos-13` x86_64); `pytest` antes de empaquetar; prueba de CLI (`dieta --perfil erc_nd --peso 72 --dias 1`) y salud web (`/_stcore/health` en `< 90 s`); release borrador (`draft: true`, `prerelease: true`) con `SHA256SUMS.txt`.
+  - `docs/instalar.md` (guía en español con `[captura]`), `README.md`, `CHANGELOG.md` (`Unreleased`), `tickets.md` (`T56`) y `tests/test_lanzador.py`.
+- **Verificación:**
+  - TDD rojo: `6 failed in 0.37s` en `tests/test_lanzador.py`.
+  - TDD verde: `pytest -q tests/test_lanzador.py tests/test_regresion_uax.py tests/test_cli_mcp_sandbox.py` → `14 passed in 24.75s`.
+  - **Sin verificar aún:** ejecución real de GitHub Actions (`.exe` y `.dmg`) y prueba física de doble clic en Windows/Mac (pendiente de autorización de push de la rama `t56-instaladores` por SM).
