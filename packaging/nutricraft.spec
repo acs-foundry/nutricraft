@@ -28,7 +28,7 @@ hiddenimports = (
 block_cipher = None
 
 a_gui = Analysis(
-    [str(RAIZ / "src" / "nutricraft" / "lanzador_app.py")],
+    [str(RAIZ / "packaging" / "entry_app.py")],
     pathex=[str(RAIZ / "src")],
     binaries=[],
     datas=datas,
@@ -54,7 +54,7 @@ exe_gui = EXE(
 )
 
 a_cli = Analysis(
-    [str(RAIZ / "src" / "nutricraft" / "cli.py")],
+    [str(RAIZ / "packaging" / "entry_cli.py")],
     pathex=[str(RAIZ / "src")],
     binaries=[],
     datas=[],
