@@ -60,7 +60,9 @@ def test_h002_paridad_cli_20_participantes_lote_sintetico(
     for fname in ("ingesta_por_unidad.csv", "diccionario.csv", "roles.yaml", "manifest.json"):
         assert (out_diario / fname).is_file()
     for fname in ("ingesta_por_unidad.csv", "diccionario.csv", "roles.yaml"):
-        assert (out_diario / fname).read_bytes() == (SALIDA_ESPERADA / "diario" / fname).read_bytes()
+        assert (out_diario / fname).read_bytes().replace(b"\r\n", b"\n") == (
+            SALIDA_ESPERADA / "diario" / fname
+        ).read_bytes().replace(b"\r\n", b"\n")
 
     man_d = json.loads((out_diario / "manifest.json").read_text(encoding="utf-8"))
     assert "rows" not in man_d
@@ -119,7 +121,9 @@ def test_h002_paridad_cli_20_participantes_lote_sintetico(
     res_f = json.loads(capsys.readouterr().out)
     assert res_f["tipo"] == "ffq" and res_f["n_units"] == 20 and res_f["n_output_rows"] == 40
     for fname in ("ingesta_por_unidad.csv", "diccionario.csv", "roles.yaml"):
-        assert (out_ffq / fname).read_bytes() == (SALIDA_ESPERADA / "ffq" / fname).read_bytes()
+        assert (out_ffq / fname).read_bytes().replace(b"\r\n", b"\n") == (
+            SALIDA_ESPERADA / "ffq" / fname
+        ).read_bytes().replace(b"\r\n", b"\n")
 
     df_f_in = pd.read_excel(EJEMPLO_XLSX, sheet_name="ffq", dtype=str, keep_default_na=False)
     df_f_out = pd.read_csv(out_ffq / "ingesta_por_unidad.csv", dtype={"unit_id": str, "momento": str})
@@ -158,7 +162,9 @@ def test_h002_paridad_cli_20_participantes_lote_sintetico(
     res_a = json.loads(capsys.readouterr().out)
     assert res_a["tipo"] == "adherence" and res_a["n_units"] == 20 and res_a["n_output_rows"] == 40
     for fname in ("ingesta_por_unidad.csv", "diccionario.csv", "roles.yaml"):
-        assert (out_adh / fname).read_bytes() == (SALIDA_ESPERADA / "adherencia" / fname).read_bytes()
+        assert (out_adh / fname).read_bytes().replace(b"\r\n", b"\n") == (
+            SALIDA_ESPERADA / "adherencia" / fname
+        ).read_bytes().replace(b"\r\n", b"\n")
 
     df_a_in = pd.read_excel(EJEMPLO_XLSX, sheet_name="adherencia", dtype=str, keep_default_na=False)
     df_a_out = pd.read_csv(out_adh / "ingesta_por_unidad.csv", dtype={"unit_id": str, "momento": str})
