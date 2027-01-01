@@ -121,6 +121,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" artifacts/* \
+            --repo "${{ github.repository }}" \
             --title "NutriCraft $GITHUB_REF_NAME" \
             --notes "Instaladores sin firma digital (Windows y macOS). Consulta docs/instalar.md para el primer arranque." \
             --draft \
