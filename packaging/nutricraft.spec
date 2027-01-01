@@ -2,7 +2,7 @@
 """Especificación PyInstaller onedir para NutriCraft (T56): genera `NutriCraft` (GUI) y `nutricraft-cli`."""
 from pathlib import Path
 
-from PyInstaller.utils.hooks import collect_data_files, collect_submodules, copy_metadata
+from PyInstaller.utils.hooks import collect_all, collect_data_files, collect_submodules, copy_metadata
 
 RAIZ = Path(SPECPATH).resolve().parent
 
@@ -14,14 +14,16 @@ datas = [
     (str(RAIZ / "assets"), "assets"),
     (str(RAIZ / ".streamlit"), ".streamlit"),
 ]
+highs_datas, highs_binaries, highs_hidden = collect_all("highspy")
 datas += collect_data_files("streamlit")
 datas += copy_metadata("streamlit")
-datas += collect_data_files("highspy")
+datas += highs_datas
 datas += collect_data_files("pulp")
 
 hiddenimports = (
     collect_submodules("nutricraft")
     + collect_submodules("streamlit")
+    + highs_hidden
     + ["highspy", "pulp", "openpyxl", "jsonschema", "pandas"]
 )
 
@@ -30,7 +32,7 @@ block_cipher = None
 a_gui = Analysis(
     [str(RAIZ / "packaging" / "entry_app.py")],
     pathex=[str(RAIZ / "src")],
-    binaries=[],
+    binaries=highs_binaries,
     datas=datas,
     hiddenimports=hiddenimports,
     hookspath=[],
@@ -56,7 +58,7 @@ exe_gui = EXE(
 a_cli = Analysis(
     [str(RAIZ / "packaging" / "entry_cli.py")],
     pathex=[str(RAIZ / "src")],
-    binaries=[],
+    binaries=highs_binaries,
     datas=[],
     hiddenimports=hiddenimports,
     hookspath=[],
