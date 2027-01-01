@@ -28,6 +28,8 @@ jobs:
       - name: Probar ejecutables construidos (CLI y salud web)
         shell: pwsh
         run: |
+          Get-ChildItem -Path ".\dist\NutriCraft\_internal" -Filter "*highs*" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName
+          .\dist\NutriCraft\nutricraft-cli.exe doctor
           .\dist\NutriCraft\nutricraft-cli.exe dieta --perfil erc_nd --peso 72 --dias 1 | Out-Null
           $p = Start-Process -FilePath ".\dist\NutriCraft\NutriCraft.exe" -ArgumentList "--port","8533","--sin-navegador" -PassThru
           try {
