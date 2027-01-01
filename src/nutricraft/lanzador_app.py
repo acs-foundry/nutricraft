@@ -87,7 +87,15 @@ def main(argv: list[str] | None = None) -> int:
     from streamlit.web import bootstrap
 
     app_path = str(ruta_app())
-    bootstrap.run(app_path, False, [], opciones_streamlit(port=port, host=host))
+    opts = opciones_streamlit(port=port, host=host)
+    os.environ["STREAMLIT_SERVER_ADDRESS"] = host
+    os.environ["STREAMLIT_SERVER_PORT"] = str(port)
+    os.environ["STREAMLIT_SERVER_HEADLESS"] = "true"
+    os.environ["STREAMLIT_BROWSER_GATHER_USAGE_STATS"] = "false"
+    os.environ["STREAMLIT_GLOBAL_DEVELOPMENT_MODE"] = "false"
+    if hasattr(bootstrap, "load_config_options"):
+        bootstrap.load_config_options(opts)
+    bootstrap.run(app_path, False, [], opts)
     return 0
 
 

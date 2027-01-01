@@ -147,7 +147,10 @@ def sha256_file(path: Path) -> str:
 
 def _rel_path(target: Path, base_dir: Path | None) -> str:
     if base_dir is not None:
-        return Path(os.path.relpath(target.resolve(), base_dir.resolve())).as_posix()
+        try:
+            return Path(os.path.relpath(target.resolve(), base_dir.resolve())).as_posix()
+        except ValueError:
+            return target.resolve().as_posix()
     return target.name
 
 

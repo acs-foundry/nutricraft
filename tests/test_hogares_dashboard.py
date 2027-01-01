@@ -27,7 +27,8 @@ HOGAR = pd.DataFrame([
 def test_guardar_cargar_y_por_defecto(dir_hogares):
     ruta = hogares.guardar("Familia Sintética", HOGAR)
     assert ruta.parent == dir_hogares and ruta.name == "familia-sintetica.json"
-    assert stat.S_IMODE(os.stat(ruta).st_mode) == 0o600                 # solo el usuario
+    if os.name != "nt":
+        assert stat.S_IMODE(os.stat(ruta).st_mode) == 0o600             # solo el usuario (POSIX)
     assert hogares.listar() == ["Familia Sintética"] and hogares.por_defecto() == "Familia Sintética"
     df = hogares.cargar("Familia Sintética")
     assert list(df.id) == ["papa", "hijo"] and df.loc[1, "peso"] == 58.0
