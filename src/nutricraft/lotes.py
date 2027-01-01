@@ -150,7 +150,7 @@ def _rel_path(target: Path, base_dir: Path | None) -> str:
         try:
             return Path(os.path.relpath(target.resolve(), base_dir.resolve())).as_posix()
         except ValueError:
-            return target.resolve().as_posix()
+            return target.name
     return target.name
 
 
